@@ -84,7 +84,7 @@ export function CompleteScreen({
         >
           {!imgFailed ? (
             <img
-              src="/src/assets/images/praise_sticker_star_1795155565721.jpg"
+              src={`${import.meta.env.BASE_URL}src/assets/images/praise_sticker_star_1795155565721.jpg`}
               alt="황금 별을 든 병아리 칭찬 스티커"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
