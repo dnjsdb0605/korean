@@ -1,0 +1,282 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  CheckCircle2,
+  ChevronRight,
+  Play,
+  Star,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import { ClearedLevelsMap, LearningLevel } from '../types/app';
+import { playPopSound, speakKorean, unlockAudio } from '../utils/audio';
+import { WordIllustration } from './WordIllustration';
+
+interface HomeScreenProps {
+  stars: number;
+  clearedLevels: ClearedLevelsMap;
+  isAudioMuted: boolean;
+  onToggleMute: () => void;
+  onStartLevel: (level: LearningLevel) => void;
+}
+
+interface StageCardData {
+  level: LearningLevel;
+  badgeText: string;
+  title: string;
+  description: string;
+  symbol: string;
+  accentBg: string;
+  accentText: string;
+  borderHover: string;
+}
+
+const STAGES: StageCardData[] = [
+  {
+    level: 1,
+    badgeText: '1단계 · 따라 쓰기',
+    title: '자음·모음 친해지기',
+    description: '소리를 듣고 획순에 맞춰 글자를 따라 써요',
+    symbol: 'ㄱ',
+    accentBg: 'bg-blue-50',
+    accentText: 'text-blue-600',
+    borderHover: 'hover:border-blue-400',
+  },
+  {
+    level: 2,
+    badgeText: '2단계 · 블록 합치기',
+    title: '글자 조립하기',
+    description: '자음, 모음, 받침 블록을 빈칸에 넣어 완성해요',
+    symbol: '가',
+    accentBg: 'bg-orange-50',
+    accentText: 'text-orange-600',
+    borderHover: 'hover:border-orange-400',
+  },
+  {
+    level: 3,
+    badgeText: '3단계 · 소리 퀴즈',
+    title: '낱말 퀴즈',
+    description: '들려주는 낱말에 알맞은 그림 카드를 찾아요',
+    symbol: '🌳',
+    accentBg: 'bg-emerald-50',
+    accentText: 'text-emerald-600',
+    borderHover: 'hover:border-emerald-400',
+  },
+];
+
+const DEMO_TILES = [
+  { label: 'ㄱ', spoken: '기역', color: 'border-blue-200 bg-blue-50 text-blue-700' },
+  { label: 'ㅏ', spoken: '아', color: 'border-orange-200 bg-orange-50 text-orange-700' },
+  { label: '가', spoken: '가', color: 'border-emerald-200 bg-emerald-50 text-emerald-700' },
+];
+
+export function HomeScreen({
+  stars,
+  clearedLevels,
+  isAudioMuted,
+  onToggleMute,
+  onStartLevel,
+}: HomeScreenProps) {
+  const [activeTile, setActiveTile] = useState<string | null>(null);
+
+  // Recommend the first uncleared stage for the primary "학습 시작하기" CTA
+  const recommendedLevel: LearningLevel = !clearedLevels[1]
+    ? 1
+    : !clearedLevels[2]
+    ? 2
+    : !clearedLevels[3]
+    ? 3
+    : 1;
+
+  const clearedCount = [clearedLevels[1], clearedLevels[2], clearedLevels[3]].filter(Boolean).length;
+
+  const handleTileTap = (label: string, spoken: string) => {
+    unlockAudio();
+    playPopSound(isAudioMuted);
+    setActiveTile(label);
+    speakKorean(spoken, { muted: isAudioMuted, rate: 0.85 });
+    window.setTimeout(() => {
+      setActiveTile((prev) => (prev === label ? null : prev));
+    }, 380);
+  };
+
+  const handleStart = (level: LearningLevel) => {
+    unlockAudio();
+    playPopSound(isAudioMuted);
+    onStartLevel(level);
+  };
+
+  return (
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+      {/* Compact Top Bar */}
+      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 px-4 py-3 sm:px-8 sm:py-4">
+        <div className="flex items-center gap-2.5">
+          <span className="font-display text-2xl tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-3xl">
+            한글 놀이터
+          </span>
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0">
+          <div
+            className="flex items-center gap-1.5 text-sm font-bold text-slate-800 sm:text-base"
+            aria-label={`모은 별 ${stars}개`}
+          >
+            <Star className="h-5 w-5 fill-amber-400 text-amber-500" aria-hidden="true" />
+            <span className="tabular-nums">별 {stars}개</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              onToggleMute();
+            }}
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
+            title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
+          >
+            {isAudioMuted ? (
+              <VolumeX className="h-5 w-5 text-slate-400" />
+            ) : (
+              <Volume2 className="h-5 w-5 text-blue-600" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Content Area — fits cleanly in 100dvh across mobile, tablet, desktop */}
+      <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col justify-between gap-4 overflow-y-auto px-4 py-4 sm:justify-center sm:gap-7 sm:px-8 sm:py-6">
+        {/* Welcome Hero Card */}
+        <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-5 card-tactile sm:p-7 md:flex-row md:items-center">
+          <div className="flex flex-col gap-1.5 sm:gap-2">
+            <p className="text-xs font-medium text-slate-500 sm:text-sm">
+              초등 저학년 기초 한글 · 완료한 단계 <span className="tabular-nums font-bold text-slate-700">{clearedCount}/3</span>
+            </p>
+            <h1 className="font-display text-2xl leading-snug text-slate-900 [text-wrap:balance] sm:text-4xl">
+              소리와 놀이로 재미있게 한글을 배워요
+            </h1>
+            <p className="text-sm text-slate-600 sm:text-base">
+              원하는 단계를 고르거나 시작 버튼을 눌러 바로 연습해 보세요.
+            </p>
+
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleStart(recommendedLevel)}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <Play className="h-5 w-5 fill-current" />
+                <span>학습 시작하기</span>
+              </button>
+              <span className="text-xs font-medium text-slate-500 sm:text-sm">
+                추천: {recommendedLevel}단계 · 5문제 1세트
+              </span>
+            </div>
+          </div>
+
+          {/* Interactive Mini Hangul Sound Tiles */}
+          <div className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-50 px-4 py-3 md:w-auto md:shrink-0 md:px-5 md:py-4">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              animate={activeTile === 'ㄱ' ? { scale: [1, 1.14, 1] } : { scale: 1 }}
+              onClick={() => handleTileTap(DEMO_TILES[0].label, DEMO_TILES[0].spoken)}
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 font-display text-3xl sm:h-16 sm:w-16 sm:text-4xl ${DEMO_TILES[0].color}`}
+              aria-label="기역 소리 듣기"
+            >
+              ㄱ
+            </motion.button>
+            <span className="font-display text-xl text-slate-400" aria-hidden="true">
+              +
+            </span>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              animate={activeTile === 'ㅏ' ? { scale: [1, 1.14, 1] } : { scale: 1 }}
+              onClick={() => handleTileTap(DEMO_TILES[1].label, DEMO_TILES[1].spoken)}
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 font-display text-3xl sm:h-16 sm:w-16 sm:text-4xl ${DEMO_TILES[1].color}`}
+              aria-label="아 소리 듣기"
+            >
+              ㅏ
+            </motion.button>
+            <span className="font-display text-xl text-slate-400" aria-hidden="true">
+              =
+            </span>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              animate={activeTile === '가' ? { scale: [1, 1.14, 1] } : { scale: 1 }}
+              onClick={() => handleTileTap(DEMO_TILES[2].label, DEMO_TILES[2].spoken)}
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 font-display text-3xl sm:h-16 sm:w-16 sm:text-4xl ${DEMO_TILES[2].color}`}
+              aria-label="가 소리 듣기"
+            >
+              가
+            </motion.button>
+          </div>
+        </section>
+
+        {/* 3 Stage Selection Cards */}
+        <section aria-label="학습 단계 선택" className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+          {STAGES.map((stage) => {
+            const isCleared = clearedLevels[stage.level];
+
+            return (
+              <motion.button
+                key={stage.level}
+                type="button"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => handleStart(stage.level)}
+                className={`group flex min-h-[88px] w-full items-center justify-between gap-4 rounded-3xl border-2 border-slate-200 bg-white p-4 text-left transition-colors card-tactile ${stage.borderHover} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:min-h-[210px] md:flex-col md:items-start md:justify-between md:p-6`}
+              >
+                <div className="flex items-center gap-4 md:w-full md:flex-col md:items-start md:gap-4">
+                  <div className="flex items-center justify-between md:w-full">
+                    <div
+                      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-3xl sm:h-16 sm:w-16 sm:text-4xl ${stage.accentBg} ${stage.accentText}`}
+                      aria-hidden="true"
+                    >
+                      {stage.level === 3 ? (
+                        <WordIllustration wordId="l3-namu" label="나무" className="h-11 w-11 sm:h-12 sm:w-12" />
+                      ) : (
+                        stage.symbol
+                      )}
+                    </div>
+
+                    {isCleared && (
+                      <div className="hidden items-center gap-1 text-xs font-bold text-emerald-600 md:flex">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>완료</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+                      <span>{stage.badgeText}</span>
+                      {isCleared && (
+                        <span className="inline-flex items-center gap-0.5 font-bold text-emerald-600 md:hidden">
+                          · <CheckCircle2 className="h-3.5 w-3.5" /> 완료
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="mt-0.5 font-display text-xl text-slate-900 sm:text-2xl">
+                      {stage.title}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      {stage.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1 text-sm font-bold text-slate-400 transition-colors group-hover:text-slate-800 md:w-full md:justify-end">
+                  <span className="hidden md:inline">시작하기</span>
+                  <ChevronRight className="h-5 w-5" />
+                </div>
+              </motion.button>
+            );
+          })}
+        </section>
+      </main>
+    </div>
+  );
+}

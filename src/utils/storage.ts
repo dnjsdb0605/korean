@@ -1,0 +1,46 @@
+import { ClearedLevelsMap } from '../types/app';
+
+const STORAGE_KEY = 'hangul_playground_state_v1';
+
+export interface PersistedProgress {
+  stars: number;
+  clearedLevels: ClearedLevelsMap;
+  isAudioMuted: boolean;
+}
+
+const DEFAULT_PROGRESS: PersistedProgress = {
+  stars: 0,
+  clearedLevels: {
+    1: false,
+    2: false,
+    3: false,
+  },
+  isAudioMuted: false,
+};
+
+export function loadProgress(): PersistedProgress {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_PROGRESS, clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels } };
+    const parsed = JSON.parse(raw) as Partial<PersistedProgress>;
+    return {
+      stars: typeof parsed.stars === 'number' && Number.isFinite(parsed.stars) ? Math.max(0, Math.floor(parsed.stars)) : 0,
+      clearedLevels: {
+        1: Boolean(parsed.clearedLevels?.[1]),
+        2: Boolean(parsed.clearedLevels?.[2]),
+        3: Boolean(parsed.clearedLevels?.[3]),
+      },
+      isAudioMuted: Boolean(parsed.isAudioMuted),
+    };
+  } catch {
+    return { ...DEFAULT_PROGRESS, clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels } };
+  }
+}
+
+export function saveProgress(progress: PersistedProgress): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota or private mode errors gracefully
+  }
+}

@@ -1,0 +1,570 @@
+import React from 'react';
+
+interface WordIllustrationProps {
+  wordId: string;
+  label: string;
+  className?: string;
+}
+
+const STROKE = '#334155';
+
+function renderIllustration(wordId: string): React.ReactNode {
+  switch (wordId) {
+    // ===== LEVEL 3: 낱말 퀴즈 (14) =====
+    case 'l3-namu': // 나무
+      return (
+        <g>
+          <ellipse cx="60" cy="102" rx="34" ry="8" fill="#DCFCE7" />
+          <path
+            d="M52 100 L54 64 L66 64 L68 100 Z"
+            fill="#A16207"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M56 76 L45 64" stroke="#A16207" strokeWidth="5" strokeLinecap="round" />
+          <path d="M64 74 L75 63" stroke="#A16207" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="40" cy="52" r="20" fill="#22C55E" stroke={STROKE} strokeWidth="3" />
+          <circle cx="80" cy="52" r="20" fill="#16A34A" stroke={STROKE} strokeWidth="3" />
+          <circle cx="60" cy="34" r="23" fill="#4ADE80" stroke={STROKE} strokeWidth="3" />
+          <circle cx="60" cy="54" r="20" fill="#22C55E" />
+          <circle cx="48" cy="46" r="4.5" fill="#EF4444" />
+          <circle cx="72" cy="49" r="4.5" fill="#EF4444" />
+          <circle cx="60" cy="29" r="4.5" fill="#EF4444" />
+        </g>
+      );
+
+    case 'l3-gureum': // 구름
+      return (
+        <g>
+          <rect x="8" y="14" width="104" height="92" rx="24" fill="#E0F2FE" />
+          <path
+            d="M34 84 H86 C96 84 103 77 103 68 C103 59 96 52 87 52 C85 38 74 28 60 28 C48 28 38 36 35 47 C25 48 17 56 17 66 C17 76 24 84 34 84 Z"
+            fill="#FFFFFF"
+            stroke="#38BDF8"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="48" cy="61" r="3" fill={STROKE} />
+          <circle cx="72" cy="61" r="3" fill={STROKE} />
+          <ellipse cx="42" cy="67" rx="4.5" ry="2.5" fill="#FDA4AF" />
+          <ellipse cx="78" cy="67" rx="4.5" ry="2.5" fill="#FDA4AF" />
+          <path d="M54 66 Q60 72 66 66" fill="none" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-subak': // 수박
+      return (
+        <g>
+          <path
+            d="M16 52 A46 46 0 0 0 104 52 Z"
+            fill="#15803D"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M22 52 A40 40 0 0 0 98 52 Z"
+            fill="#ECFCCB"
+          />
+          <path
+            d="M27 52 A35 35 0 0 0 93 52 Z"
+            fill="#F43F5E"
+            stroke={STROKE}
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <ellipse cx="44" cy="63" rx="2.6" ry="4.5" transform="rotate(-20 44 63)" fill="#1E293B" />
+          <ellipse cx="60" cy="68" rx="2.6" ry="4.5" fill="#1E293B" />
+          <ellipse cx="76" cy="63" rx="2.6" ry="4.5" transform="rotate(20 76 63)" fill="#1E293B" />
+          <ellipse cx="52" cy="76" rx="2.4" ry="4" transform="rotate(-10 52 76)" fill="#1E293B" />
+          <ellipse cx="68" cy="76" rx="2.4" ry="4" transform="rotate(10 68 76)" fill="#1E293B" />
+        </g>
+      );
+
+    case 'l3-tokki': // 토끼
+      return (
+        <g>
+          <ellipse cx="44" cy="34" rx="11" ry="25" transform="rotate(-8 44 34)" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="44" cy="35" rx="5.5" ry="16" transform="rotate(-8 44 35)" fill="#FBCFE8" />
+          <ellipse cx="76" cy="34" rx="11" ry="25" transform="rotate(8 76 34)" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="76" cy="35" rx="5.5" ry="16" transform="rotate(8 76 35)" fill="#FBCFE8" />
+          <ellipse cx="60" cy="74" rx="34" ry="29" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          <circle cx="47" cy="70" r="3.8" fill={STROKE} />
+          <circle cx="73" cy="70" r="3.8" fill={STROKE} />
+          <circle cx="45.8" cy="68.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="71.8" cy="68.5" r="1.2" fill="#FFFFFF" />
+          <ellipse cx="38" cy="78" rx="5.5" ry="3.2" fill="#FDA4AF" />
+          <ellipse cx="82" cy="78" rx="5.5" ry="3.2" fill="#FDA4AF" />
+          <polygon points="56,76 64,76 60,81" fill="#F472B6" />
+          <path d="M54 84 Q60 89 66 84" fill="none" stroke={STROKE} strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-horangi': // 호랑이
+      return (
+        <g>
+          <circle cx="30" cy="34" r="13" fill="#F59E0B" stroke={STROKE} strokeWidth="3" />
+          <circle cx="30" cy="34" r="6" fill="#FDE68A" />
+          <circle cx="90" cy="34" r="13" fill="#F59E0B" stroke={STROKE} strokeWidth="3" />
+          <circle cx="90" cy="34" r="6" fill="#FDE68A" />
+          <ellipse cx="60" cy="64" rx="37" ry="34" fill="#F59E0B" stroke={STROKE} strokeWidth="3" />
+          {/* Forehead stripes */}
+          <path d="M52 32 L54 44 M60 30 L60 45 M68 32 L66 44" stroke="#451A03" strokeWidth="4" strokeLinecap="round" />
+          {/* Cheek stripes */}
+          <path d="M24 58 L35 60 M25 68 L35 68" stroke="#451A03" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M96 58 L85 60 M95 68 L85 68" stroke="#451A03" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="60" cy="77" rx="17" ry="13" fill="#FEF3C7" />
+          <circle cx="46" cy="58" r="4" fill={STROKE} />
+          <circle cx="74" cy="58" r="4" fill={STROKE} />
+          <polygon points="54,68 66,68 60,75" fill="#78350F" />
+          <path d="M52 80 Q60 86 68 80" fill="none" stroke="#451A03" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-usan': // 우산
+      return (
+        <g>
+          {/* Raindrops */}
+          <circle cx="24" cy="26" r="3" fill="#38BDF8" />
+          <circle cx="95" cy="24" r="3" fill="#38BDF8" />
+          <circle cx="101" cy="38" r="2.5" fill="#38BDF8" />
+          {/* Handle */}
+          <path
+            d="M60 20 L60 90 C60 98 50 100 46 94 C44 91 44 87 46 85"
+            fill="none"
+            stroke="#92400E"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          {/* Canopy */}
+          <path
+            d="M16 62 C16 34 36 22 60 22 C84 22 104 34 104 62 Q90 54 75 62 Q60 54 45 62 Q30 54 16 62 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M42 60 C44 35 51 22 60 22 C69 22 76 35 78 60 Q69 54 60 59 Q51 54 42 60 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="2.5"
+          />
+        </g>
+      );
+
+    case 'l3-jadongcha': // 자동차
+      return (
+        <g>
+          <ellipse cx="60" cy="96" rx="46" ry="6" fill="#E2E8F0" />
+          <path
+            d="M24 62 L35 38 C38 33 43 31 49 31 H74 C80 31 85 34 88 39 L98 62 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M42 40 H58 V58 H32 Z" fill="#BAE6FD" stroke={STROKE} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M64 40 H79 L88 58 H64 Z" fill="#BAE6FD" stroke={STROKE} strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="14" y="58" width="92" height="27" rx="11" fill="#EF4444" stroke={STROKE} strokeWidth="3" />
+          <rect x="96" y="64" width="9" height="8" rx="3" fill="#FDE047" stroke={STROKE} strokeWidth="2" />
+          <circle cx="35" cy="86" r="12" fill="#334155" stroke="#0F172A" strokeWidth="2.5" />
+          <circle cx="35" cy="86" r="5" fill="#CBD5E1" />
+          <circle cx="85" cy="86" r="12" fill="#334155" stroke="#0F172A" strokeWidth="2.5" />
+          <circle cx="85" cy="86" r="5" fill="#CBD5E1" />
+        </g>
+      );
+
+    case 'l3-yeonpil': // 연필
+      return (
+        <g transform="rotate(-40 60 60)">
+          <rect x="46" y="16" width="28" height="16" rx="5" fill="#F472B6" stroke={STROKE} strokeWidth="3" />
+          <rect x="46" y="29" width="28" height="10" fill="#CBD5E1" stroke={STROKE} strokeWidth="3" />
+          <rect x="46" y="39" width="28" height="46" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <line x1="55" y1="39" x2="55" y2="85" stroke="#CA8A04" strokeWidth="2.5" />
+          <line x1="65" y1="39" x2="65" y2="85" stroke="#CA8A04" strokeWidth="2.5" />
+          <polygon points="46,85 74,85 60,108" fill="#FDE68A" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <polygon points="55,99 65,99 60,108" fill="#1E293B" />
+        </g>
+      );
+
+    case 'l3-chaekgabang': // 책가방
+      return (
+        <g>
+          <path d="M46 28 C46 16 74 16 74 28" fill="none" stroke="#1D4ED8" strokeWidth="6" strokeLinecap="round" />
+          <rect x="24" y="28" width="72" height="74" rx="22" fill="#2563EB" stroke={STROKE} strokeWidth="3" />
+          <path d="M24 52 C40 60 80 60 96 52" fill="none" stroke="#1E40AF" strokeWidth="3.5" />
+          <rect x="34" y="64" width="52" height="28" rx="10" fill="#FACC15" stroke={STROKE} strokeWidth="2.8" />
+          <line x1="42" y1="73" x2="78" y2="73" stroke="#92400E" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="60" cy="73" r="3.2" fill="#FFFFFF" stroke={STROKE} strokeWidth="2" />
+          <rect x="52" y="42" width="16" height="10" rx="4" fill="#93C5FD" stroke={STROKE} strokeWidth="2" />
+        </g>
+      );
+
+    case 'l3-mujigae': // 무지개
+      return (
+        <g>
+          <path d="M16 80 A44 44 0 0 1 104 80" fill="none" stroke="#EF4444" strokeWidth="8" strokeLinecap="round" />
+          <path d="M24 80 A36 36 0 0 1 96 80" fill="none" stroke="#F97316" strokeWidth="8" strokeLinecap="round" />
+          <path d="M32 80 A28 28 0 0 1 88 80" fill="none" stroke="#FACC15" strokeWidth="8" strokeLinecap="round" />
+          <path d="M40 80 A20 20 0 0 1 80 80" fill="none" stroke="#22C55E" strokeWidth="8" strokeLinecap="round" />
+          <path d="M48 80 A12 12 0 0 1 72 80" fill="none" stroke="#3B82F6" strokeWidth="8" strokeLinecap="round" />
+          {/* Left cloud */}
+          <path
+            d="M14 94 H42 C47 94 50 90 50 86 C50 82 47 78 42 78 C40 72 34 69 28 70 C22 71 18 75 17 79 C12 80 9 83 9 87 C9 91 11 94 14 94 Z"
+            fill="#FFFFFF"
+            stroke="#94A3B8"
+            strokeWidth="2.5"
+          />
+          {/* Right cloud */}
+          <path
+            d="M78 94 H106 C109 94 111 91 111 87 C111 83 108 80 103 79 C102 75 98 71 92 70 C86 69 80 72 78 78 C73 78 70 82 70 86 C70 90 73 94 78 94 Z"
+            fill="#FFFFFF"
+            stroke="#94A3B8"
+            strokeWidth="2.5"
+          />
+        </g>
+      );
+
+    case 'l3-ttalgi': // 딸기
+      return (
+        <g>
+          <path
+            d="M60 99 C40 99 24 72 28 48 C31 33 44 28 60 28 C76 28 89 33 92 48 C96 72 80 99 60 99 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3.2"
+          />
+          {/* Leafy crown */}
+          <path
+            d="M36 33 Q48 18 60 28 Q72 18 84 33 Q72 38 60 32 Q48 38 36 33 Z"
+            fill="#22C55E"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path d="M60 26 L60 16" stroke="#15803D" strokeWidth="4" strokeLinecap="round" />
+          {/* Seeds */}
+          <ellipse cx="44" cy="48" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="60" cy="46" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="76" cy="48" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="40" cy="65" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="54" cy="63" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="68" cy="63" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="80" cy="65" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="50" cy="81" rx="2.2" ry="3.5" fill="#FDE047" />
+          <ellipse cx="66" cy="81" rx="2.2" ry="3.5" fill="#FDE047" />
+        </g>
+      );
+
+    case 'l3-geobugi': // 거북이
+      return (
+        <g>
+          {/* Legs */}
+          <rect x="30" y="76" width="14" height="17" rx="7" fill="#4ADE80" stroke={STROKE} strokeWidth="2.8" />
+          <rect x="68" y="76" width="14" height="17" rx="7" fill="#4ADE80" stroke={STROKE} strokeWidth="2.8" />
+          {/* Tail */}
+          <path d="M22 72 L12 76 L24 79 Z" fill="#4ADE80" stroke={STROKE} strokeWidth="2.5" strokeLinejoin="round" />
+          {/* Head */}
+          <circle cx="94" cy="59" r="15" fill="#4ADE80" stroke={STROKE} strokeWidth="3" />
+          <circle cx="98" cy="56" r="3" fill={STROKE} />
+          <path d="M93 65 Q98 69 103 65" fill="none" stroke={STROKE} strokeWidth="2.4" strokeLinecap="round" />
+          {/* Shell */}
+          <path
+            d="M20 77 C20 44 38 32 56 32 C74 32 88 46 88 77 Z"
+            fill="#15803D"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <polygon points="46,45 64,45 71,58 64,69 46,69 39,58" fill="#22C55E" stroke="#14532D" strokeWidth="2.5" />
+          <rect x="18" y="74" width="72" height="9" rx="4.5" fill="#BEF264" stroke={STROKE} strokeWidth="2.6" />
+        </g>
+      );
+
+    case 'l3-bihaenggi': // 비행기
+      return (
+        <g>
+          <rect x="8" y="14" width="104" height="92" rx="24" fill="#E0F2FE" />
+          <path d="M52 52 L34 26 L50 26 L70 50 Z" fill="#3B82F6" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M26 56 L18 40 L29 40 L40 56 Z" fill="#EF4444" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path
+            d="M20 62 C20 53 32 50 56 50 H86 C98 50 106 56 106 62 C106 68 98 73 86 73 H34 C24 73 20 68 20 62 Z"
+            fill="#FFFFFF"
+            stroke={STROKE}
+            strokeWidth="3"
+          />
+          <path d="M54 67 L38 92 L54 92 L72 68 Z" fill="#2563EB" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="84" cy="60" r="4" fill="#38BDF8" stroke={STROKE} strokeWidth="2" />
+          <circle cx="71" cy="60" r="4" fill="#38BDF8" stroke={STROKE} strokeWidth="2" />
+          <circle cx="58" cy="60" r="4" fill="#38BDF8" stroke={STROKE} strokeWidth="2" />
+        </g>
+      );
+
+    case 'l3-haebaragi': // 해바라기
+      return (
+        <g>
+          <path d="M60 72 L60 106" stroke="#16A34A" strokeWidth="6" strokeLinecap="round" />
+          <path d="M60 92 Q42 86 38 75 Q52 76 60 88 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.5" />
+          <path d="M60 94 Q78 88 82 77 Q68 78 60 90 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.5" />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <ellipse
+              key={i}
+              cx="60"
+              cy="24"
+              rx="7.5"
+              ry="16"
+              fill={i % 2 === 0 ? '#FACC15' : '#F59E0B'}
+              stroke={STROKE}
+              strokeWidth="2.2"
+              transform={`rotate(${i * 30} 60 48)`}
+            />
+          ))}
+          <circle cx="60" cy="48" r="18" fill="#78350F" stroke={STROKE} strokeWidth="3" />
+          <circle cx="54" cy="44" r="2.2" fill="#FDE68A" />
+          <circle cx="66" cy="44" r="2.2" fill="#FDE68A" />
+          <circle cx="60" cy="52" r="2.2" fill="#FDE68A" />
+          <circle cx="52" cy="53" r="2" fill="#FDE68A" />
+          <circle cx="68" cy="53" r="2" fill="#FDE68A" />
+        </g>
+      );
+
+    // ===== LEVEL 2: 글자 조립하기 (14) =====
+    case 'l2-sagwa': // 사과
+      return (
+        <g>
+          <path d="M60 32 Q62 18 70 16" fill="none" stroke="#78350F" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M62 28 Q78 14 86 24 Q74 34 62 28 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.5" />
+          <path
+            d="M60 34 C46 26 24 34 24 60 C24 85 42 100 54 98 C58 97 62 97 66 98 C78 100 96 85 96 60 C96 34 74 26 60 34 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3.2"
+          />
+          <ellipse cx="42" cy="52" rx="6" ry="12" transform="rotate(-18 42 52)" fill="#FCA5A5" opacity="0.7" />
+        </g>
+      );
+
+    case 'l2-nabi': // 나비
+      return (
+        <g>
+          <ellipse cx="36" cy="46" rx="22" ry="19" fill="#FB923C" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="84" cy="46" rx="22" ry="19" fill="#FB923C" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="40" cy="76" rx="16" ry="15" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="80" cy="76" rx="16" ry="15" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <circle cx="34" cy="45" r="6" fill="#FEF08A" />
+          <circle cx="86" cy="45" r="6" fill="#FEF08A" />
+          <rect x="54" y="34" width="12" height="54" rx="6" fill="#334155" />
+          <path d="M56 35 Q48 20 42 22" fill="none" stroke="#334155" strokeWidth="3" strokeLinecap="round" />
+          <path d="M64 35 Q72 20 78 22" fill="none" stroke="#334155" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-ori': // 오리
+      return (
+        <g>
+          <path d="M14 88 Q36 80 60 88 Q84 96 106 88 L106 104 L14 104 Z" fill="#BAE6FD" />
+          <ellipse cx="58" cy="74" rx="30" ry="20" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <circle cx="76" cy="44" r="19" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <path d="M92 42 L108 46 L92 52 Z" fill="#F97316" stroke={STROKE} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="81" cy="41" r="3.4" fill={STROKE} />
+          <path d="M40 72 Q56 64 68 74 Q54 84 40 72 Z" fill="#EAB308" stroke={STROKE} strokeWidth="2.4" />
+        </g>
+      );
+
+    case 'l2-podo': // 포도
+      return (
+        <g>
+          <path d="M60 16 L60 32" stroke="#78350F" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M60 24 Q78 12 86 24 Q72 32 60 24 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.5" />
+          {[
+            [42, 42], [60, 42], [78, 42],
+            [36, 58], [52, 58], [68, 58], [84, 58],
+            [44, 74], [60, 74], [76, 74],
+            [52, 89], [68, 89],
+            [60, 100],
+          ].map(([cx, cy], idx) => (
+            <g key={idx}>
+              <circle cx={cx} cy={cy} r="10.5" fill="#9333EA" stroke={STROKE} strokeWidth="2.4" />
+              <circle cx={cx - 3} cy={cy - 3} r="2.5" fill="#D8B4FE" />
+            </g>
+          ))}
+        </g>
+      );
+
+    case 'l2-gorae': // 고래
+      return (
+        <g>
+          <path d="M58 26 Q50 14 42 18 M58 26 Q66 14 74 18" fill="none" stroke="#38BDF8" strokeWidth="4" strokeLinecap="round" />
+          <path
+            d="M22 68 C22 42 42 32 66 36 C82 38 90 50 92 64 L106 50 C108 60 104 70 96 74 L106 82 C96 86 88 82 84 76 C74 84 54 88 38 86 C26 84 22 76 22 68 Z"
+            fill="#3B82F6"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M26 74 C38 72 56 74 68 82 C54 86 34 86 26 74 Z" fill="#DBEAFE" />
+          <circle cx="40" cy="58" r="3.8" fill={STROKE} />
+        </g>
+      );
+
+    case 'l2-dubu': // 두부
+      return (
+        <g>
+          <ellipse cx="60" cy="86" rx="44" ry="15" fill="#D1FAE5" stroke="#059669" strokeWidth="2.8" />
+          <polygon points="28,50 60,34 92,50 60,66" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <polygon points="28,50 60,66 60,86 28,70" fill="#F1F5F9" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <polygon points="92,50 60,66 60,86 92,70" fill="#E2E8F0" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="55" cy="48" r="3.5" fill="#22C55E" />
+          <circle cx="65" cy="51" r="3" fill="#16A34A" />
+        </g>
+      );
+
+    case 'l2-moja': // 모자
+      return (
+        <g>
+          <path
+            d="M24 72 C24 42 40 28 62 28 C84 28 96 44 96 72 Z"
+            fill="#2563EB"
+            stroke={STROKE}
+            strokeWidth="3.2"
+          />
+          <path d="M22 72 Q68 64 108 76 Q76 88 22 78 Z" fill="#FACC15" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="62" cy="25" r="5" fill="#FACC15" stroke={STROKE} strokeWidth="2.5" />
+          <circle cx="60" cy="50" r="8" fill="#FFFFFF" opacity="0.9" />
+        </g>
+      );
+
+    case 'l2-banana': // 바나나
+      return (
+        <g>
+          <path
+            d="M26 78 C46 96 84 86 96 42 C98 34 94 28 88 26 C84 56 58 74 30 68 C24 67 22 74 26 78 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M20 62 C40 80 76 70 88 30 C90 22 86 18 80 18 C76 46 50 60 24 54 C18 53 16 58 20 62 Z"
+            fill="#FDE047"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <rect x="81" y="14" width="9" height="8" rx="3" fill="#78350F" />
+        </g>
+      );
+
+    case 'l2-haneul': // 하늘
+      return (
+        <g>
+          <rect x="10" y="14" width="100" height="92" rx="24" fill="#7DD3FC" />
+          <circle cx="38" cy="40" r="14" fill="#FACC15" stroke="#F59E0B" strokeWidth="3" />
+          <path
+            d="M44 82 H90 C97 82 102 77 102 71 C102 65 97 60 91 60 C89 50 81 44 71 44 C62 44 55 49 52 57 C45 58 39 63 39 70 C39 77 41 82 44 82 Z"
+            fill="#FFFFFF"
+            stroke="#38BDF8"
+            strokeWidth="2.8"
+          />
+        </g>
+      );
+
+    case 'l2-gom': // 곰
+      return (
+        <g>
+          <circle cx="31" cy="34" r="14" fill="#92400E" stroke={STROKE} strokeWidth="3" />
+          <circle cx="31" cy="34" r="6.5" fill="#FDE68A" />
+          <circle cx="89" cy="34" r="14" fill="#92400E" stroke={STROKE} strokeWidth="3" />
+          <circle cx="89" cy="34" r="6.5" fill="#FDE68A" />
+          <ellipse cx="60" cy="66" rx="36" ry="33" fill="#B45309" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="60" cy="76" rx="16" ry="13" fill="#FDE68A" />
+          <circle cx="46" cy="58" r="4" fill={STROKE} />
+          <circle cx="74" cy="58" r="4" fill={STROKE} />
+          <ellipse cx="60" cy="70" rx="6" ry="4.5" fill="#451A03" />
+          <path d="M53 79 Q60 85 67 79" fill="none" stroke="#451A03" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-san': // 산
+      return (
+        <g>
+          <rect x="10" y="14" width="100" height="92" rx="24" fill="#E0F2FE" />
+          <circle cx="86" cy="34" r="10" fill="#FACC15" />
+          <polygon points="14,96 48,36 82,96" fill="#22C55E" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <polygon points="46,96 76,46 106,96" fill="#16A34A" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <polygon points="48,36 39,52 48,48 57,52" fill="#FFFFFF" />
+        </g>
+      );
+
+    case 'l2-byeol': // 별
+      return (
+        <g>
+          <polygon
+            points="60,16 73,43 103,47 81,68 86,98 60,84 34,98 39,68 17,47 47,43"
+            fill="#FACC15"
+            stroke="#B45309"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="51" cy="56" r="3.2" fill="#78350F" />
+          <circle cx="69" cy="56" r="3.2" fill="#78350F" />
+          <path d="M54 66 Q60 71 66 66" fill="none" stroke="#78350F" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-dal': // 달
+      return (
+        <g>
+          <rect x="10" y="14" width="100" height="92" rx="24" fill="#1E293B" />
+          <path
+            d="M72 30 C52 32 38 48 40 68 C42 86 58 96 76 92 C60 88 54 74 56 58 C58 45 64 36 72 30 Z"
+            fill="#FDE047"
+            stroke="#F59E0B"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="82" cy="40" r="3" fill="#FEF08A" />
+          <circle cx="32" cy="36" r="2.2" fill="#FEF08A" />
+          <circle cx="88" cy="64" r="2.2" fill="#FEF08A" />
+        </g>
+      );
+
+    case 'l2-gong': // 공
+      return (
+        <g>
+          <circle cx="60" cy="60" r="40" fill="#FFFFFF" stroke={STROKE} strokeWidth="3.5" />
+          <polygon points="60,44 74,54 69,70 51,70 46,54" fill="#1E293B" />
+          <line x1="60" y1="44" x2="60" y2="21" stroke={STROKE} strokeWidth="2.8" />
+          <line x1="74" y1="54" x2="96" y2="46" stroke={STROKE} strokeWidth="2.8" />
+          <line x1="69" y1="70" x2="84" y2="90" stroke={STROKE} strokeWidth="2.8" />
+          <line x1="51" y1="70" x2="36" y2="90" stroke={STROKE} strokeWidth="2.8" />
+          <line x1="46" y1="54" x2="24" y2="46" stroke={STROKE} strokeWidth="2.8" />
+        </g>
+      );
+
+    default:
+      return (
+        <g>
+          <circle cx="60" cy="60" r="40" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="3" />
+          <text x="60" y="72" textAnchor="middle" fontSize="42" fill="#1E293B">
+            {wordId}
+          </text>
+        </g>
+      );
+  }
+}
+
+export function WordIllustration({ wordId, label, className = 'h-20 w-20' }: WordIllustrationProps) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label={`${label} 그림`}
+      className={`shrink-0 select-none ${className}`}
+    >
+      {renderIllustration(wordId)}
+    </svg>
+  );
+}

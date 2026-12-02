@@ -1,0 +1,261 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
+import { CompleteScreen } from './components/CompleteScreen';
+import { HomeScreen } from './components/HomeScreen';
+import { Level1Tracing } from './components/Level1Tracing';
+import { Level2Assembly } from './components/Level2Assembly';
+import { Level3Quiz } from './components/Level3Quiz';
+import { StarBurst } from './components/StarBurst';
+import { pickRandomQuestions } from './data/hangulData';
+import { AppState, ClearedLevelsMap, LearningLevel, ScreenView, WordItem } from './types/app';
+import { stopSpeaking, unlockAudio } from './utils/audio';
+import { loadProgress, saveProgress } from './utils/storage';
+
+const QUESTIONS_PER_SET = 5;
+
+const STAGE_TITLES: Record<LearningLevel, string> = {
+  1: '1단계 · 자음·모음 따라 쓰기',
+  2: '2단계 · 글자 조립하기',
+  3: '3단계 · 낱말 퀴즈',
+};
+
+export default function App() {
+  const [initialProgress] = useState(() => loadProgress());
+
+  const [appState, setAppState] = useState<AppState>({
+    currentLevel: 1,
+    questionIndex: 0,
+    stars: initialProgress.stars,
+    isAudioMuted: initialProgress.isAudioMuted,
+  });
+
+  const [clearedLevels, setClearedLevels] = useState<ClearedLevelsMap>(
+    initialProgress.clearedLevels
+  );
+  const [screen, setScreen] = useState<ScreenView>('home');
+  const [questions, setQuestions] = useState<WordItem[]>([]);
+  const [showStarBurst, setShowStarBurst] = useState<boolean>(false);
+
+  // Persist stars, clearedLevels, and mute setting to localStorage
+  useEffect(() => {
+    saveProgress({
+      stars: appState.stars,
+      clearedLevels,
+      isAudioMuted: appState.isAudioMuted,
+    });
+  }, [appState.stars, appState.isAudioMuted, clearedLevels]);
+
+  const startLevel = useCallback((level: LearningLevel) => {
+    unlockAudio();
+    stopSpeaking();
+    const picked = pickRandomQuestions(level, QUESTIONS_PER_SET);
+    setQuestions(picked);
+    setAppState((prev) => ({
+      ...prev,
+      currentLevel: level,
+      questionIndex: 0,
+    }));
+    setShowStarBurst(false);
+    setScreen('play');
+  }, []);
+
+  const handleToggleMute = useCallback(() => {
+    setAppState((prev) => {
+      const nextMuted = !prev.isAudioMuted;
+      if (nextMuted) {
+        stopSpeaking();
+      }
+      return { ...prev, isAudioMuted: nextMuted };
+    });
+  }, []);
+
+  const handleQuestionSuccess = useCallback(() => {
+    setShowStarBurst(true);
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+
+    window.setTimeout(() => {
+      setShowStarBurst(false);
+      setAppState((prev) => {
+        const nextIndex = prev.questionIndex + 1;
+        if (nextIndex >= QUESTIONS_PER_SET) {
+          setClearedLevels((cleared) => ({
+            ...cleared,
+            [prev.currentLevel]: true,
+          }));
+          setScreen('complete');
+          return prev;
+        }
+        return {
+          ...prev,
+          questionIndex: nextIndex,
+        };
+      });
+    }, 850);
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('home');
+  }, []);
+
+  const handleNextLevel = useCallback(() => {
+    const nextLevel = Math.min(3, appState.currentLevel + 1) as LearningLevel;
+    startLevel(nextLevel);
+  }, [appState.currentLevel, startLevel]);
+
+  const currentQuestion = questions[appState.questionIndex];
+
+  if (screen === 'home') {
+    return (
+      <HomeScreen
+        stars={appState.stars}
+        clearedLevels={clearedLevels}
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onStartLevel={startLevel}
+      />
+    );
+  }
+
+  if (screen === 'complete') {
+    return (
+      <CompleteScreen
+        level={appState.currentLevel}
+        earnedStars={QUESTIONS_PER_SET}
+        totalStars={appState.stars}
+        isAudioMuted={appState.isAudioMuted}
+        onRetry={() => startLevel(appState.currentLevel)}
+        onNextLevel={handleNextLevel}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  return (
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+      {/* Compact Learning Top Bar (<= 64px height to respect mobile sticky budget) */}
+      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
+        <button
+          type="button"
+          onClick={handleGoHome}
+          className="flex h-12 min-w-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          aria-label="처음 화면으로 돌아가기"
+        >
+          <ArrowLeft className="h-5 w-5" />
+          <span className="hidden sm:inline">처음으로</span>
+        </button>
+
+        {/* Center Progress Indicator */}
+        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1">
+          <span className="truncate text-xs font-bold text-slate-600 sm:text-sm">
+            {STAGE_TITLES[appState.currentLevel]}
+          </span>
+          <div className="flex items-center gap-1.5" aria-label={`진행도 ${appState.questionIndex + 1} / ${QUESTIONS_PER_SET}`}>
+            {Array.from({ length: QUESTIONS_PER_SET }).map((_, idx) => {
+              const isCompleted = idx < appState.questionIndex;
+              const isCurrent = idx === appState.questionIndex;
+              return (
+                <div
+                  key={idx}
+                  className={`flex h-5 w-5 items-center justify-center rounded-full transition-colors ${
+                    isCompleted
+                      ? 'text-amber-500'
+                      : isCurrent
+                      ? 'scale-110 text-blue-600'
+                      : 'text-slate-300'
+                  }`}
+                >
+                  <Star
+                    className={`h-4 w-4 ${
+                      isCompleted
+                        ? 'fill-amber-400 text-amber-500'
+                        : isCurrent
+                        ? 'fill-blue-100 text-blue-600'
+                        : 'fill-slate-100 text-slate-300'
+                    }`}
+                  />
+                </div>
+              );
+            })}
+            <span className="ml-1 text-xs font-bold text-slate-500 tabular-nums">
+              {appState.questionIndex + 1}/{QUESTIONS_PER_SET}
+            </span>
+          </div>
+        </div>
+
+        {/* Right Star Tally + Mute Toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div
+            className="hidden items-center gap-1 text-sm font-bold text-slate-800 sm:flex"
+            aria-label={`누적 별 ${appState.stars}개`}
+          >
+            <Star className="h-4 w-4 fill-amber-400 text-amber-500" aria-hidden="true" />
+            <span className="tabular-nums">{appState.stars}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              handleToggleMute();
+            }}
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            aria-label={appState.isAudioMuted ? '소리 켜기' : '소리 끄기'}
+            title={appState.isAudioMuted ? '소리 켜기' : '소리 끄기'}
+          >
+            {appState.isAudioMuted ? (
+              <VolumeX className="h-5 w-5 text-slate-400" />
+            ) : (
+              <Volume2 className="h-5 w-5 text-blue-600" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Interactive Learning Stage */}
+      <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center overflow-hidden px-4 py-3 sm:px-8 sm:py-5">
+        <AnimatePresence mode="wait">
+          {currentQuestion && (
+            <motion.div
+              key={`${appState.currentLevel}-${currentQuestion.id}-${appState.questionIndex}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-full min-h-0 w-full items-center justify-center"
+            >
+              {appState.currentLevel === 1 && (
+                <Level1Tracing
+                  item={currentQuestion}
+                  isAudioMuted={appState.isAudioMuted}
+                  onSuccess={handleQuestionSuccess}
+                />
+              )}
+              {appState.currentLevel === 2 && (
+                <Level2Assembly
+                  item={currentQuestion}
+                  isAudioMuted={appState.isAudioMuted}
+                  onSuccess={handleQuestionSuccess}
+                />
+              )}
+              {appState.currentLevel === 3 && (
+                <Level3Quiz
+                  item={currentQuestion}
+                  isAudioMuted={appState.isAudioMuted}
+                  onSuccess={handleQuestionSuccess}
+                />
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+
+      <StarBurst visible={showStarBurst} />
+    </div>
+  );
+}

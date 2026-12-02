@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jua", "Noto Sans KR", sans-serif;
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #fbfbf8;
+    color: #1e293b;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+  }
+
+  #root {
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Tactile wooden/flashcard subtle bevel */
+.card-tactile {
+  box-shadow: 0 3px 0 0 #e2e8f0;
+}
+
+.btn-tactile-blue {
+  box-shadow: 0 4px 0 0 #1d4ed8;
+}
+
+.btn-tactile-blue:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #1d4ed8;
+}
+
+.btn-tactile-orange {
+  box-shadow: 0 4px 0 0 #c2410c;
+}
+
+.btn-tactile-orange:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #c2410c;
+}
+
+.btn-tactile-emerald {
+  box-shadow: 0 4px 0 0 #047857;
+}
+
+.btn-tactile-emerald:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #047857;
+}
+
+.btn-tactile-slate {
+  box-shadow: 0 3px 0 0 #cbd5e1;
+}
+
+.btn-tactile-slate:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #cbd5e1;
+}
+
+/* Writing notebook grid paper guide */
+.notebook-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

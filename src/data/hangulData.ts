@@ -1,0 +1,525 @@
+import { LearningLevel, WordItem } from '../types/app';
+
+export type Point2D = [number, number];
+
+export interface JamoStrokeInfo {
+  jamo: string;
+  name: string;
+  spokenText: string;
+  category: '자음' | '모음';
+  sampleWord: string;
+  strokes: Point2D[][];
+}
+
+export interface AssemblySlot {
+  value: string | null; // null represents the blank slot [ ? ]
+  role: '초성' | '중성' | '종성';
+}
+
+export interface AssemblyPuzzleConfig {
+  wordId: string;
+  targetSyllable: string;
+  highlightIndex: number; // Which syllable index in WordItem.word is being assembled
+  slots: AssemblySlot[];
+  correctJamo: string;
+  choices: string[]; // 4 jamo tiles
+}
+
+function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Point2D[] {
+  const pts: Point2D[] = [];
+  // Counter-clockwise from top (12 o'clock) — standard Korean ㅇ stroke order
+  for (let i = 0; i <= steps; i++) {
+    const angle = -Math.PI / 2 - (i / steps) * Math.PI * 2;
+    pts.push([
+      Number((cx + Math.cos(angle) * r).toFixed(3)),
+      Number((cy + Math.sin(angle) * r).toFixed(3)),
+    ]);
+  }
+  return pts;
+}
+
+/**
+ * 42 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ */
+export const HANGUL_WORDS: WordItem[] = [
+  // ===== Level 1: 자음·모음 친해지기 (14 items) =====
+  { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
+  { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
+  { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
+  { id: 'l1-rieul', level: 1, word: 'ㄹ', jamo: ['ㄹ'], emoji: '📻', hintText: '라디오의 ㄹ' },
+  { id: 'l1-mieum', level: 1, word: 'ㅁ', jamo: ['ㅁ'], emoji: '🧢', hintText: '모자의 ㅁ' },
+  { id: 'l1-bieup', level: 1, word: 'ㅂ', jamo: ['ㅂ'], emoji: '🍌', hintText: '바나나의 ㅂ' },
+  { id: 'l1-siot', level: 1, word: 'ㅅ', jamo: ['ㅅ'], emoji: '🍎', hintText: '사과의 ㅅ' },
+  { id: 'l1-ieung', level: 1, word: 'ㅇ', jamo: ['ㅇ'], emoji: '🦆', hintText: '오리의 ㅇ' },
+  { id: 'l1-jieut', level: 1, word: 'ㅈ', jamo: ['ㅈ'], emoji: '🚗', hintText: '자동차의 ㅈ' },
+  { id: 'l1-hieut', level: 1, word: 'ㅎ', jamo: ['ㅎ'], emoji: '🐯', hintText: '호랑이의 ㅎ' },
+  { id: 'l1-a', level: 1, word: 'ㅏ', jamo: ['ㅏ'], emoji: '👶', hintText: '아기의 ㅏ' },
+  { id: 'l1-eo', level: 1, word: 'ㅓ', jamo: ['ㅓ'], emoji: '🤱', hintText: '어머니의 ㅓ' },
+  { id: 'l1-o', level: 1, word: 'ㅗ', jamo: ['ㅗ'], emoji: '🥒', hintText: '오이의 ㅗ' },
+  { id: 'l1-u', level: 1, word: 'ㅜ', jamo: ['ㅜ'], emoji: '🥛', hintText: '우유의 ㅜ' },
+
+  // ===== Level 2: 글자 조립하기 (14 items, CV + 받침) =====
+  { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
+  { id: 'l2-nabi', level: 2, word: '나비', jamo: ['ㄴ', 'ㅏ'], emoji: '🦋', hintText: '예쁜 날개로 팔랑팔랑 날아요' },
+  { id: 'l2-ori', level: 2, word: '오리', jamo: ['ㅇ', 'ㅗ'], emoji: '🦆', hintText: '연못에서 꽥꽥 헤엄쳐요' },
+  { id: 'l2-podo', level: 2, word: '포도', jamo: ['ㅍ', 'ㅗ'], emoji: '🍇', hintText: '보라색 알갱이가 송이송이' },
+  { id: 'l2-gorae', level: 2, word: '고래', jamo: ['ㄱ', 'ㅗ'], emoji: '🐳', hintText: '넓은 바다에 사는 커다란 동물' },
+  { id: 'l2-dubu', level: 2, word: '두부', jamo: ['ㄷ', 'ㅜ'], emoji: '🧈', hintText: '하얗고 부드러운 콩 음식' },
+  { id: 'l2-moja', level: 2, word: '모자', jamo: ['ㅁ', 'ㅗ'], emoji: '🧢', hintText: '햇볕을 가릴 때 머리에 써요' },
+  { id: 'l2-banana', level: 2, word: '바나나', jamo: ['ㅂ', 'ㅏ'], emoji: '🍌', hintText: '노랗고 길쭉한 달콤한 과일' },
+  { id: 'l2-haneul', level: 2, word: '하늘', jamo: ['ㅎ', 'ㅏ'], emoji: '🌤️', hintText: '파랗고 드높은 구름 위 세상' },
+  { id: 'l2-gom', level: 2, word: '곰', jamo: ['ㄱ', 'ㅗ', 'ㅁ'], emoji: '🐻', hintText: '숲속에 사는 듬직한 동물' },
+  { id: 'l2-san', level: 2, word: '산', jamo: ['ㅅ', 'ㅏ', 'ㄴ'], emoji: '⛰️', hintText: '나무가 가득하고 높이 솟아 있어요' },
+  { id: 'l2-byeol', level: 2, word: '별', jamo: ['ㅂ', 'ㅕ', 'ㄹ'], emoji: '⭐', hintText: '밤하늘에서 반짝반짝 빛나요' },
+  { id: 'l2-dal', level: 2, word: '달', jamo: ['ㄷ', 'ㅏ', 'ㄹ'], emoji: '🌙', hintText: '밤하늘에 둥글게 떠 있어요' },
+  { id: 'l2-gong', level: 2, word: '공', jamo: ['ㄱ', 'ㅗ', 'ㅇ'], emoji: '⚽', hintText: '통통 튀기며 차고 놀아요' },
+
+  // ===== Level 3: 낱말 맞추기 퀴즈 (14 items) =====
+  { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
+  { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
+  { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
+  { id: 'l3-tokki', level: 3, word: '토끼', jamo: ['ㅌ', 'ㅗ', 'ㄲ', 'ㅣ'], emoji: '🐰', hintText: '긴 귀를 쫑긋하며 깡충 뛰어요' },
+  { id: 'l3-horangi', level: 3, word: '호랑이', jamo: ['ㅎ', 'ㅗ', 'ㄹ', 'ㅏ', 'ㅇ', 'ㅇ', 'ㅣ'], emoji: '🐯', hintText: '어흥! 줄무늬가 멋진 동물' },
+  { id: 'l3-usan', level: 3, word: '우산', jamo: ['ㅇ', 'ㅜ', 'ㅅ', 'ㅏ', 'ㄴ'], emoji: '☂️', hintText: '비가 내릴 때 펼쳐서 써요' },
+  { id: 'l3-jadongcha', level: 3, word: '자동차', jamo: ['ㅈ', 'ㅏ', 'ㄷ', 'ㅗ', 'ㅇ', 'ㅊ', 'ㅏ'], emoji: '🚗', hintText: '부릉부릉 도로 위를 달려요' },
+  { id: 'l3-yeonpil', level: 3, word: '연필', jamo: ['ㅇ', 'ㅕ', 'ㄴ', 'ㅍ', 'ㅣ', 'ㄹ'], emoji: '✏️', hintText: '공책에 글씨를 또박또박 써요' },
+  { id: 'l3-chaekgabang', level: 3, word: '책가방', jamo: ['ㅊ', 'ㅐ', 'ㄱ', 'ㄱ', 'ㅏ', 'ㅂ', 'ㅏ', 'ㅇ'], emoji: '🎒', hintText: '학교에 갈 때 어깨에 메요' },
+  { id: 'l3-mujigae', level: 3, word: '무지개', jamo: ['ㅁ', 'ㅜ', 'ㅈ', 'ㅣ', 'ㄱ', 'ㅐ'], emoji: '🌈', hintText: '비 온 뒤 하늘에 뜨는 일곱 색깔 다리' },
+  { id: 'l3-ttalgi', level: 3, word: '딸기', jamo: ['ㄸ', 'ㅏ', 'ㄹ', 'ㄱ', 'ㅣ'], emoji: '🍓', hintText: '작은 씨가 콕콕 박힌 새콤달콤 과일' },
+  { id: 'l3-geobugi', level: 3, word: '거북이', jamo: ['ㄱ', 'ㅓ', 'ㅂ', 'ㅜ', 'ㄱ', 'ㅇ', 'ㅣ'], emoji: '🐢', hintText: '등껍질을 지고 천천히 걸어요' },
+  { id: 'l3-bihaenggi', level: 3, word: '비행기', jamo: ['ㅂ', 'ㅣ', 'ㅎ', 'ㅐ', 'ㅇ', 'ㄱ', 'ㅣ'], emoji: '✈️', hintText: '구름 위로 슝 날아가는 탈것' },
+  { id: 'l3-haebaragi', level: 3, word: '해바라기', jamo: ['ㅎ', 'ㅐ', 'ㅂ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㄱ', 'ㅣ'], emoji: '🌻', hintText: '해님을 바라보며 활짝 피는 노란 꽃' },
+];
+
+export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
+  ㄱ: {
+    jamo: 'ㄱ',
+    name: '기역',
+    spokenText: '기역. 기린의 기역',
+    category: '자음',
+    sampleWord: '기린',
+    strokes: [
+      [
+        [0.22, 0.25],
+        [0.76, 0.25],
+        [0.76, 0.78],
+      ],
+    ],
+  },
+  ㄴ: {
+    jamo: 'ㄴ',
+    name: '니은',
+    spokenText: '니은. 나비의 니은',
+    category: '자음',
+    sampleWord: '나비',
+    strokes: [
+      [
+        [0.26, 0.23],
+        [0.26, 0.76],
+        [0.78, 0.76],
+      ],
+    ],
+  },
+  ㄷ: {
+    jamo: 'ㄷ',
+    name: '디귿',
+    spokenText: '디귿. 다람쥐의 디귿',
+    category: '자음',
+    sampleWord: '다람쥐',
+    strokes: [
+      [
+        [0.24, 0.25],
+        [0.76, 0.25],
+      ],
+      [
+        [0.24, 0.25],
+        [0.24, 0.76],
+        [0.78, 0.76],
+      ],
+    ],
+  },
+  ㄹ: {
+    jamo: 'ㄹ',
+    name: '리을',
+    spokenText: '리을. 라디오의 리을',
+    category: '자음',
+    sampleWord: '라디오',
+    strokes: [
+      [
+        [0.24, 0.22],
+        [0.76, 0.22],
+        [0.76, 0.5],
+      ],
+      [
+        [0.24, 0.5],
+        [0.76, 0.5],
+      ],
+      [
+        [0.24, 0.5],
+        [0.24, 0.78],
+        [0.78, 0.78],
+      ],
+    ],
+  },
+  ㅁ: {
+    jamo: 'ㅁ',
+    name: '미음',
+    spokenText: '미음. 모자의 미음',
+    category: '자음',
+    sampleWord: '모자',
+    strokes: [
+      [
+        [0.25, 0.24],
+        [0.25, 0.76],
+      ],
+      [
+        [0.25, 0.24],
+        [0.75, 0.24],
+        [0.75, 0.76],
+      ],
+      [
+        [0.25, 0.76],
+        [0.75, 0.76],
+      ],
+    ],
+  },
+  ㅂ: {
+    jamo: 'ㅂ',
+    name: '비읍',
+    spokenText: '비읍. 바나나의 비읍',
+    category: '자음',
+    sampleWord: '바나나',
+    strokes: [
+      [
+        [0.26, 0.2],
+        [0.26, 0.78],
+      ],
+      [
+        [0.74, 0.2],
+        [0.74, 0.78],
+      ],
+      [
+        [0.26, 0.5],
+        [0.74, 0.5],
+      ],
+      [
+        [0.26, 0.78],
+        [0.74, 0.78],
+      ],
+    ],
+  },
+  ㅅ: {
+    jamo: 'ㅅ',
+    name: '시옷',
+    spokenText: '시옷. 사과의 시옷',
+    category: '자음',
+    sampleWord: '사과',
+    strokes: [
+      [
+        [0.5, 0.2],
+        [0.44, 0.48],
+        [0.22, 0.8],
+      ],
+      [
+        [0.47, 0.44],
+        [0.78, 0.8],
+      ],
+    ],
+  },
+  ㅇ: {
+    jamo: 'ㅇ',
+    name: '이응',
+    spokenText: '이응. 오리의 이응',
+    category: '자음',
+    sampleWord: '오리',
+    strokes: [createCircleStroke(0.5, 0.5, 0.27)],
+  },
+  ㅈ: {
+    jamo: 'ㅈ',
+    name: '지읒',
+    spokenText: '지읒. 자동차의 지읒',
+    category: '자음',
+    sampleWord: '자동차',
+    strokes: [
+      [
+        [0.24, 0.25],
+        [0.76, 0.25],
+        [0.48, 0.54],
+        [0.22, 0.8],
+      ],
+      [
+        [0.5, 0.5],
+        [0.78, 0.8],
+      ],
+    ],
+  },
+  ㅎ: {
+    jamo: 'ㅎ',
+    name: '히읗',
+    spokenText: '히읗. 호랑이의 히읗',
+    category: '자음',
+    sampleWord: '호랑이',
+    strokes: [
+      [
+        [0.41, 0.16],
+        [0.59, 0.16],
+      ],
+      [
+        [0.22, 0.3],
+        [0.78, 0.3],
+      ],
+      createCircleStroke(0.5, 0.62, 0.2),
+    ],
+  },
+  ㅏ: {
+    jamo: 'ㅏ',
+    name: '아',
+    spokenText: '아. 아기의 아',
+    category: '모음',
+    sampleWord: '아기',
+    strokes: [
+      [
+        [0.42, 0.16],
+        [0.42, 0.84],
+      ],
+      [
+        [0.42, 0.5],
+        [0.74, 0.5],
+      ],
+    ],
+  },
+  ㅓ: {
+    jamo: 'ㅓ',
+    name: '어',
+    spokenText: '어. 어머니의 어',
+    category: '모음',
+    sampleWord: '어머니',
+    strokes: [
+      [
+        [0.26, 0.5],
+        [0.58, 0.5],
+      ],
+      [
+        [0.58, 0.16],
+        [0.58, 0.84],
+      ],
+    ],
+  },
+  ㅗ: {
+    jamo: 'ㅗ',
+    name: '오',
+    spokenText: '오. 오이의 오',
+    category: '모음',
+    sampleWord: '오이',
+    strokes: [
+      [
+        [0.5, 0.26],
+        [0.5, 0.6],
+      ],
+      [
+        [0.18, 0.6],
+        [0.82, 0.6],
+      ],
+    ],
+  },
+  ㅜ: {
+    jamo: 'ㅜ',
+    name: '우',
+    spokenText: '우. 우유의 우',
+    category: '모음',
+    sampleWord: '우유',
+    strokes: [
+      [
+        [0.18, 0.4],
+        [0.82, 0.4],
+      ],
+      [
+        [0.5, 0.4],
+        [0.5, 0.76],
+      ],
+    ],
+  },
+};
+
+export const ASSEMBLY_CONFIGS: Record<string, AssemblyPuzzleConfig> = {
+  'l2-sagwa': {
+    wordId: 'l2-sagwa',
+    targetSyllable: '사',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅅ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅏ',
+    choices: ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ'],
+  },
+  'l2-nabi': {
+    wordId: 'l2-nabi',
+    targetSyllable: '나',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+    ],
+    correctJamo: 'ㄴ',
+    choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'],
+  },
+  'l2-ori': {
+    wordId: 'l2-ori',
+    targetSyllable: '오',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅇ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅗ',
+    choices: ['ㅏ', 'ㅗ', 'ㅜ', 'ㅣ'],
+  },
+  'l2-podo': {
+    wordId: 'l2-podo',
+    targetSyllable: '포',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅍ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅗ',
+    choices: ['ㅓ', 'ㅗ', 'ㅜ', 'ㅡ'],
+  },
+  'l2-gorae': {
+    wordId: 'l2-gorae',
+    targetSyllable: '고',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅗ',
+    choices: ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ'],
+  },
+  'l2-dubu': {
+    wordId: 'l2-dubu',
+    targetSyllable: '두',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄷ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅜ',
+    choices: ['ㅏ', 'ㅗ', 'ㅜ', 'ㅣ'],
+  },
+  'l2-moja': {
+    wordId: 'l2-moja',
+    targetSyllable: '모',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅗ', role: '중성' },
+    ],
+    correctJamo: 'ㅁ',
+    choices: ['ㄴ', 'ㄷ', 'ㅁ', 'ㅂ'],
+  },
+  'l2-banana': {
+    wordId: 'l2-banana',
+    targetSyllable: '바',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅂ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅏ',
+    choices: ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ'],
+  },
+  'l2-haneul': {
+    wordId: 'l2-haneul',
+    targetSyllable: '하',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+    ],
+    correctJamo: 'ㅎ',
+    choices: ['ㄱ', 'ㅅ', 'ㅈ', 'ㅎ'],
+  },
+  'l2-gom': {
+    wordId: 'l2-gom',
+    targetSyllable: '곰',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: 'ㅗ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅁ',
+    choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'],
+  },
+  'l2-san': {
+    wordId: 'l2-san',
+    targetSyllable: '산',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅅ', role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㄴ',
+    choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅂ'],
+  },
+  'l2-byeol': {
+    wordId: 'l2-byeol',
+    targetSyllable: '별',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅂ', role: '초성' },
+      { value: 'ㅕ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㄹ',
+    choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'],
+  },
+  'l2-dal': {
+    wordId: 'l2-dal',
+    targetSyllable: '달',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄷ', role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㄹ',
+    choices: ['ㄱ', 'ㄴ', 'ㄹ', 'ㅁ'],
+  },
+  'l2-gong': {
+    wordId: 'l2-gong',
+    targetSyllable: '공',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: 'ㅗ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅇ',
+    choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'],
+  },
+};
+
+export function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function pickRandomQuestions(level: LearningLevel, count = 5): WordItem[] {
+  const pool = HANGUL_WORDS.filter((item) => item.level === level);
+  return shuffleArray(pool).slice(0, count);
+}
+
+export function buildQuizChoices(target: WordItem): WordItem[] {
+  const distractors = shuffleArray(
+    HANGUL_WORDS.filter((item) => item.level === 3 && item.id !== target.id)
+  ).slice(0, 2);
+  return shuffleArray([target, ...distractors]);
+}
