@@ -271,9 +271,12 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
 
       // Animated demo dot if "순서 보기" is playing
       if (demoProgress !== null && currentSampled.length > 0) {
-        const idx = Math.min(
-          currentSampled.length - 1,
-          Math.floor(demoProgress * (currentSampled.length - 1))
+        const idx = Math.max(
+          0,
+          Math.min(
+            currentSampled.length - 1,
+            Math.floor(demoProgress * (currentSampled.length - 1))
+          )
         );
         const dp = currentSampled[idx];
         ctx.save();
@@ -447,7 +450,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
     const duration = 950;
 
     const tick = (now: number) => {
-      const t = (now - startTime) / duration;
+      const t = Math.max(0, (now - startTime) / duration);
       if (t >= 1) {
         setDemoProgress(null);
         return;

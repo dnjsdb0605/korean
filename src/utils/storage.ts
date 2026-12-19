@@ -6,6 +6,7 @@ export interface PersistedProgress {
   stars: number;
   clearedLevels: ClearedLevelsMap;
   isAudioMuted: boolean;
+  bestMatchSeconds?: number | null;
 }
 
 const DEFAULT_PROGRESS: PersistedProgress = {
@@ -17,6 +18,7 @@ const DEFAULT_PROGRESS: PersistedProgress = {
     4: false,
   },
   isAudioMuted: false,
+  bestMatchSeconds: null,
 };
 
 export function loadProgress(): PersistedProgress {
@@ -33,6 +35,12 @@ export function loadProgress(): PersistedProgress {
         4: Boolean(parsed.clearedLevels?.[4]),
       },
       isAudioMuted: Boolean(parsed.isAudioMuted),
+      bestMatchSeconds:
+        typeof parsed.bestMatchSeconds === 'number' &&
+        Number.isFinite(parsed.bestMatchSeconds) &&
+        parsed.bestMatchSeconds >= 0
+          ? Math.floor(parsed.bestMatchSeconds)
+          : null,
     };
   } catch {
     return { ...DEFAULT_PROGRESS, clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels } };

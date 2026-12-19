@@ -8,6 +8,7 @@ import { Level1Tracing } from './components/Level1Tracing';
 import { Level2Assembly } from './components/Level2Assembly';
 import { Level3Quiz } from './components/Level3Quiz';
 import { Level4Batchim } from './components/Level4Batchim';
+import { MatchingGame } from './components/MatchingGame';
 import { StarBurst } from './components/StarBurst';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
 import { AppState, ClearedLevelsMap, LearningLevel, ScreenView, WordItem } from './types/app';
@@ -36,19 +37,23 @@ export default function App() {
   const [clearedLevels, setClearedLevels] = useState<ClearedLevelsMap>(
     initialProgress.clearedLevels
   );
+  const [bestMatchSeconds, setBestMatchSeconds] = useState<number | null>(
+    initialProgress.bestMatchSeconds ?? null
+  );
   const [screen, setScreen] = useState<ScreenView>('home');
   const [questions, setQuestions] = useState<WordItem[]>([]);
   const [batchimPuzzles, setBatchimPuzzles] = useState<BatchimPuzzle[]>([]);
   const [showStarBurst, setShowStarBurst] = useState<boolean>(false);
 
-  // Persist stars, clearedLevels, and mute setting to localStorage
+  // Persist stars, clearedLevels, mute setting, and bestMatchSeconds to localStorage
   useEffect(() => {
     saveProgress({
       stars: appState.stars,
       clearedLevels,
       isAudioMuted: appState.isAudioMuted,
+      bestMatchSeconds,
     });
-  }, [appState.stars, appState.isAudioMuted, clearedLevels]);
+  }, [appState.stars, appState.isAudioMuted, clearedLevels, bestMatchSeconds]);
 
   const startLevel = useCallback((level: LearningLevel) => {
     unlockAudio();
@@ -124,6 +129,23 @@ export default function App() {
     setScreen('chart');
   }, []);
 
+  const handleOpenMatch = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('match');
+  }, []);
+
+  const handleMatchComplete = useCallback((elapsedSeconds: number) => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setBestMatchSeconds((prev) =>
+      prev === null || elapsedSeconds < prev ? elapsedSeconds : prev
+    );
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -132,10 +154,12 @@ export default function App() {
       <HomeScreen
         stars={appState.stars}
         clearedLevels={clearedLevels}
+        bestMatchSeconds={bestMatchSeconds}
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onStartLevel={startLevel}
         onOpenChart={handleOpenChart}
+        onOpenMatch={handleOpenMatch}
       />
     );
   }
@@ -145,6 +169,18 @@ export default function App() {
       <GanadaChart
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'match') {
+    return (
+      <MatchingGame
+        bestMatchSeconds={bestMatchSeconds}
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleMatchComplete}
         onGoHome={handleGoHome}
       />
     );
