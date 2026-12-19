@@ -39,10 +39,10 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 64 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 69 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
-  // ===== Level 1: 자음·모음 친해지기 (24 items) =====
+  // ===== Level 1: 자음·모음 친해지기 (29 items) =====
   { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
   { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
   { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
@@ -57,6 +57,11 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-tieut', level: 1, word: 'ㅌ', jamo: ['ㅌ'], emoji: '🍅', hintText: '토마토의 ㅌ' },
   { id: 'l1-pieup', level: 1, word: 'ㅍ', jamo: ['ㅍ'], emoji: '🍇', hintText: '포도의 ㅍ' },
   { id: 'l1-hieut', level: 1, word: 'ㅎ', jamo: ['ㅎ'], emoji: '🐯', hintText: '호랑이의 ㅎ' },
+  { id: 'l1-ssanggiyeok', level: 1, word: 'ㄲ', jamo: ['ㄲ'], emoji: '🌸', hintText: '꽃의 ㄲ' },
+  { id: 'l1-ssangdigeut', level: 1, word: 'ㄸ', jamo: ['ㄸ'], emoji: '🍓', hintText: '딸기의 ㄸ' },
+  { id: 'l1-ssangbieup', level: 1, word: 'ㅃ', jamo: ['ㅃ'], emoji: '🍞', hintText: '빵의 ㅃ' },
+  { id: 'l1-ssangsiot', level: 1, word: 'ㅆ', jamo: ['ㅆ'], emoji: '🌱', hintText: '씨앗의 ㅆ' },
+  { id: 'l1-ssangjieut', level: 1, word: 'ㅉ', jamo: ['ㅉ'], emoji: '🍜', hintText: '짜장면의 ㅉ' },
   { id: 'l1-a', level: 1, word: 'ㅏ', jamo: ['ㅏ'], emoji: '👶', hintText: '아기의 ㅏ' },
   { id: 'l1-ya', level: 1, word: 'ㅑ', jamo: ['ㅑ'], emoji: '⚾', hintText: '야구의 ㅑ' },
   { id: 'l1-eo', level: 1, word: 'ㅓ', jamo: ['ㅓ'], emoji: '🤱', hintText: '어머니의 ㅓ' },
@@ -379,6 +384,149 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
         [0.78, 0.3],
       ],
       createCircleStroke(0.5, 0.62, 0.2),
+    ],
+  },
+  ㄲ: {
+    jamo: 'ㄲ',
+    name: '쌍기역',
+    spokenText: '쌍기역. 꽃의 쌍기역',
+    category: '자음',
+    sampleWord: '꽃',
+    strokes: [
+      [
+        [0.14, 0.25],
+        [0.44, 0.25],
+        [0.44, 0.78],
+      ],
+      [
+        [0.56, 0.25],
+        [0.86, 0.25],
+        [0.86, 0.78],
+      ],
+    ],
+  },
+  ㄸ: {
+    jamo: 'ㄸ',
+    name: '쌍디귿',
+    spokenText: '쌍디귿. 딸기의 쌍디귿',
+    category: '자음',
+    sampleWord: '딸기',
+    strokes: [
+      [
+        [0.14, 0.25],
+        [0.44, 0.25],
+      ],
+      [
+        [0.14, 0.25],
+        [0.14, 0.76],
+        [0.45, 0.76],
+      ],
+      [
+        [0.55, 0.25],
+        [0.85, 0.25],
+      ],
+      [
+        [0.55, 0.25],
+        [0.55, 0.76],
+        [0.86, 0.76],
+      ],
+    ],
+  },
+  ㅃ: {
+    jamo: 'ㅃ',
+    name: '쌍비읍',
+    spokenText: '쌍비읍. 빵의 쌍비읍',
+    category: '자음',
+    sampleWord: '빵',
+    strokes: [
+      [
+        [0.15, 0.2],
+        [0.15, 0.78],
+      ],
+      [
+        [0.43, 0.2],
+        [0.43, 0.78],
+      ],
+      [
+        [0.15, 0.5],
+        [0.43, 0.5],
+      ],
+      [
+        [0.15, 0.78],
+        [0.43, 0.78],
+      ],
+      [
+        [0.57, 0.2],
+        [0.57, 0.78],
+      ],
+      [
+        [0.85, 0.2],
+        [0.85, 0.78],
+      ],
+      [
+        [0.57, 0.5],
+        [0.85, 0.5],
+      ],
+      [
+        [0.57, 0.78],
+        [0.85, 0.78],
+      ],
+    ],
+  },
+  ㅆ: {
+    jamo: 'ㅆ',
+    name: '쌍시옷',
+    spokenText: '쌍시옷. 씨앗의 쌍시옷',
+    category: '자음',
+    sampleWord: '씨앗',
+    strokes: [
+      [
+        [0.29, 0.2],
+        [0.26, 0.48],
+        [0.13, 0.8],
+      ],
+      [
+        [0.28, 0.44],
+        [0.45, 0.8],
+      ],
+      [
+        [0.71, 0.2],
+        [0.68, 0.48],
+        [0.55, 0.8],
+      ],
+      [
+        [0.7, 0.44],
+        [0.87, 0.8],
+      ],
+    ],
+  },
+  ㅉ: {
+    jamo: 'ㅉ',
+    name: '쌍지읒',
+    spokenText: '쌍지읒. 짜장면의 쌍지읒',
+    category: '자음',
+    sampleWord: '짜장면',
+    strokes: [
+      [
+        [0.14, 0.25],
+        [0.44, 0.25],
+        [0.28, 0.54],
+        [0.13, 0.8],
+      ],
+      [
+        [0.29, 0.5],
+        [0.45, 0.8],
+      ],
+      [
+        [0.56, 0.25],
+        [0.86, 0.25],
+        [0.7, 0.54],
+        [0.55, 0.8],
+      ],
+      [
+        [0.71, 0.5],
+        [0.87, 0.8],
+      ],
     ],
   },
   ㅏ: {
