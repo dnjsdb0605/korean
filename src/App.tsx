@@ -11,6 +11,7 @@ import { Level3Quiz } from './components/Level3Quiz';
 import { Level4Batchim } from './components/Level4Batchim';
 import { MatchingGame } from './components/MatchingGame';
 import { MimeticGame } from './components/MimeticGame';
+import { SentenceGame } from './components/SentenceGame';
 import { StarBurst } from './components/StarBurst';
 import { WordCardPrint } from './components/WordCardPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
@@ -184,6 +185,20 @@ export default function App() {
     }));
   }, []);
 
+  const handleOpenSentence = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('sentence');
+  }, []);
+
+  const handleSentenceComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -201,6 +216,7 @@ export default function App() {
         onOpenDictation={handleOpenDictation}
         onOpenCards={handleOpenCards}
         onOpenMimetic={handleOpenMimetic}
+        onOpenSentence={handleOpenSentence}
       />
     );
   }
@@ -253,6 +269,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleMimeticComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'sentence') {
+    return (
+      <SentenceGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleSentenceComplete}
         onGoHome={handleGoHome}
       />
     );

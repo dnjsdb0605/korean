@@ -1258,3 +1258,21 @@ export const MIMETIC_PUZZLES: MimeticPuzzle[] = [
   { wordId: 'l2-nabi', answer: '팔랑팔랑', sentence: '나비가 ___ 날아요' },
   { wordId: 'l2-gicha', answer: '칙칙폭폭', sentence: '기차가 ___ 달려요' },
 ];
+
+export interface SentencePuzzle {
+  wordId: string;
+  parts: string[];
+}
+
+export const SENTENCE_PUZZLES: SentencePuzzle[] = [
+  { wordId: 'l3-tokki', parts: ['토끼가', '깡충깡충', '뛰어요.'] },
+  { wordId: 'l3-geobugi', parts: ['거북이가', '엉금엉금', '기어가요.'] },
+  { wordId: 'l2-nabi', parts: ['나비가', '꽃 위로', '날아요.'] },
+  { wordId: 'l2-gicha', parts: ['기차가', '칙칙폭폭', '달려요.'] },
+  { wordId: 'l3-usan', parts: ['비가 와서', '우산을', '써요.'] },
+  { wordId: 'l2-sagwa', parts: ['나는', '빨간 사과를', '먹어요.'] },
+  { wordId: 'l3-chaekgabang', parts: ['나는', '책가방을 메고', '학교에', '가요.'] },
+  { wordId: 'l2-gong', parts: ['친구와', '공을', '차요.'] },
+  { wordId: 'l3-halmeoni', parts: ['할머니께', '인사를', '드려요.'] },
+  { wordId: 'l2-dal', parts: ['밤하늘에', '달이', '떠요.'] },
+];
