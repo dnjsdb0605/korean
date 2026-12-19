@@ -1,6 +1,6 @@
 export type LearningLevel = 1 | 2 | 3 | 4;
 
-export type ScreenView = 'home' | 'play' | 'complete' | 'chart' | 'match' | 'dictation' | 'cards';
+export type ScreenView = 'home' | 'play' | 'complete' | 'chart' | 'match' | 'dictation' | 'cards' | 'mimetic';
 
 export interface WordItem {
   id: string;

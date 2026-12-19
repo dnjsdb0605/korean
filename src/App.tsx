@@ -10,6 +10,7 @@ import { Level2Assembly } from './components/Level2Assembly';
 import { Level3Quiz } from './components/Level3Quiz';
 import { Level4Batchim } from './components/Level4Batchim';
 import { MatchingGame } from './components/MatchingGame';
+import { MimeticGame } from './components/MimeticGame';
 import { StarBurst } from './components/StarBurst';
 import { WordCardPrint } from './components/WordCardPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
@@ -169,6 +170,20 @@ export default function App() {
     setScreen('cards');
   }, []);
 
+  const handleOpenMimetic = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('mimetic');
+  }, []);
+
+  const handleMimeticComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -185,6 +200,7 @@ export default function App() {
         onOpenMatch={handleOpenMatch}
         onOpenDictation={handleOpenDictation}
         onOpenCards={handleOpenCards}
+        onOpenMimetic={handleOpenMimetic}
       />
     );
   }
@@ -226,6 +242,17 @@ export default function App() {
     return (
       <WordCardPrint
         isAudioMuted={appState.isAudioMuted}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'mimetic') {
+    return (
+      <MimeticGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleMimeticComplete}
         onGoHome={handleGoHome}
       />
     );

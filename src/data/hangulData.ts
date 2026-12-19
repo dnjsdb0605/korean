@@ -1127,3 +1127,20 @@ export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {
 export function getWordById(wordId: string): WordItem | undefined {
   return HANGUL_WORDS.find((item) => item.id === wordId);
 }
+
+export interface MimeticPuzzle {
+  wordId: string;
+  answer: string;
+  sentence: string;
+}
+
+export const MIMETIC_PUZZLES: MimeticPuzzle[] = [
+  { wordId: 'l3-tokki', answer: '깡충깡충', sentence: '토끼가 ___ 뛰어요' },
+  { wordId: 'l3-geobugi', answer: '엉금엉금', sentence: '거북이가 ___ 기어가요' },
+  { wordId: 'l2-byeol', answer: '반짝반짝', sentence: '밤하늘에 별이 ___ 빛나요' },
+  { wordId: 'l2-ori', answer: '꽥꽥', sentence: '오리가 ___ 울어요' },
+  { wordId: 'l3-horangi', answer: '어흥', sentence: '호랑이가 ___ 하고 울어요' },
+  { wordId: 'l2-gong', answer: '데굴데굴', sentence: '공이 ___ 굴러가요' },
+  { wordId: 'l2-nabi', answer: '팔랑팔랑', sentence: '나비가 ___ 날아요' },
+  { wordId: 'l2-gicha', answer: '칙칙폭폭', sentence: '기차가 ___ 달려요' },
+];

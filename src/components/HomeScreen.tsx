@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Headphones,
   Layers,
+  MessageCircle,
   Play,
   Printer,
   Star,
@@ -27,6 +28,7 @@ interface HomeScreenProps {
   onOpenMatch: () => void;
   onOpenDictation: () => void;
   onOpenCards: () => void;
+  onOpenMimetic: () => void;
 }
 
 interface StageCardData {
@@ -100,6 +102,7 @@ export function HomeScreen({
   onOpenMatch,
   onOpenDictation,
   onOpenCards,
+  onOpenMimetic,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
 
@@ -352,6 +355,20 @@ export function HomeScreen({
             >
               <Headphones className="h-4 w-4 text-sky-600" aria-hidden="true" />
               <span>받아쓰기</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenMimetic();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              <span>흉내 내는 말</span>
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
           </div>
