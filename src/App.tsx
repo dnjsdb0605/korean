@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
 import { CompleteScreen } from './components/CompleteScreen';
+import { DictationGame } from './components/DictationGame';
 import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
 import { Level1Tracing } from './components/Level1Tracing';
@@ -146,6 +147,20 @@ export default function App() {
     );
   }, []);
 
+  const handleOpenDictation = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('dictation');
+  }, []);
+
+  const handleDictationComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -160,6 +175,7 @@ export default function App() {
         onStartLevel={startLevel}
         onOpenChart={handleOpenChart}
         onOpenMatch={handleOpenMatch}
+        onOpenDictation={handleOpenDictation}
       />
     );
   }
@@ -181,6 +197,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleMatchComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'dictation') {
+    return (
+      <DictationGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleDictationComplete}
         onGoHome={handleGoHome}
       />
     );

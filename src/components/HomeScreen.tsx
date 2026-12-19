@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   CheckCircle2,
   ChevronRight,
+  Headphones,
   Layers,
   Play,
   Star,
@@ -23,6 +24,7 @@ interface HomeScreenProps {
   onStartLevel: (level: LearningLevel) => void;
   onOpenChart: () => void;
   onOpenMatch: () => void;
+  onOpenDictation: () => void;
 }
 
 interface StageCardData {
@@ -94,6 +96,7 @@ export function HomeScreen({
   onStartLevel,
   onOpenChart,
   onOpenMatch,
+  onOpenDictation,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
 
@@ -302,7 +305,7 @@ export function HomeScreen({
           })}
         </section>
 
-        {/* Bonus Play Section: Matching Game */}
+        {/* Bonus Play Section: Matching Game & Dictation */}
         <section
           aria-label="더 놀기"
           className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3 sm:justify-start sm:gap-4 sm:pt-4"
@@ -310,29 +313,45 @@ export function HomeScreen({
           <h2 className="text-xs font-semibold text-slate-500 sm:text-sm">
             더 놀기
           </h2>
-          <button
-            type="button"
-            onClick={() => {
-              unlockAudio();
-              playPopSound(isAudioMuted);
-              onOpenMatch();
-            }}
-            className="flex min-h-[48px] items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            <Layers className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            <span>짝 맞추기</span>
-            {bestMatchSeconds !== null && (
-              <>
-                <span aria-hidden="true" className="text-slate-300">
-                  ·
-                </span>
-                <span className="text-xs font-bold text-amber-700 tabular-nums">
-                  최고 {bestMatchSeconds}초
-                </span>
-              </>
-            )}
-            <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenMatch();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <Layers className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              <span>짝 맞추기</span>
+              {bestMatchSeconds !== null && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300">
+                    ·
+                  </span>
+                  <span className="text-xs font-bold text-amber-700 tabular-nums">
+                    최고 {bestMatchSeconds}초
+                  </span>
+                </>
+              )}
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenDictation();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-sky-200/90 bg-sky-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-sky-300 hover:bg-sky-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <Headphones className="h-4 w-4 text-sky-600" aria-hidden="true" />
+              <span>받아쓰기</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+          </div>
         </section>
 
         {/* Quiet Teacher Tools Section */}

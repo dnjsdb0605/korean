@@ -131,7 +131,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-chilpan', level: 3, word: '칠판', jamo: ['ㅊ', 'ㅣ', 'ㄹ', 'ㅍ', 'ㅏ', 'ㄴ'], emoji: '🟩', hintText: '선생님이 분필로 글씨를 쓰는 초록 판이에요' },
   { id: 'l3-gongchaek', level: 3, word: '공책', jamo: ['ㄱ', 'ㅗ', 'ㅇ', 'ㅊ', 'ㅐ', 'ㄱ'], emoji: '📓', hintText: '연필로 글씨와 숙제를 적어요' },
   { id: 'l3-jiugae', level: 3, word: '지우개', jamo: ['ㅈ', 'ㅣ', 'ㅇ', 'ㅜ', 'ㄱ', 'ㅐ'], emoji: '🧽', hintText: '틀린 연필 글씨를 깨끗이 지워요' },
-  { id: 'l3-eomma', level: 3, word: '엄마', jamo: ['ㅇ', 'ㅓ', 'ㅁ', 'ㅁ', 'ㅏ'], emoji: '👩', hintText: '나를 낳아 주시고 사랑으로 길러 주시는 분이에요' },
+  { id: 'l3-eomma', level: 3, word: '엄마', jamo: ['ㅇ', 'ㅓ', 'ㅁ', 'ㅁ', 'ㅏ'], emoji: '👩', hintText: '나를 사랑으로 돌봐 주시는 분이에요' },
   { id: 'l3-appa', level: 3, word: '아빠', jamo: ['ㅇ', 'ㅏ', 'ㅃ', 'ㅏ'], emoji: '👨', hintText: '우리 가족을 든든하게 지켜 주시는 분이에요' },
   { id: 'l3-halmeoni', level: 3, word: '할머니', jamo: ['ㅎ', 'ㅏ', 'ㄹ', 'ㅁ', 'ㅓ', 'ㄴ', 'ㅣ'], emoji: '👵', hintText: '하얀 머리에 안경을 쓰신 다정한 어른이에요' },
   { id: 'l3-dongsaeng', level: 3, word: '동생', jamo: ['ㄷ', 'ㅗ', 'ㅇ', 'ㅅ', 'ㅐ', 'ㅇ'], emoji: '🧒', hintText: '나보다 나이가 어리고 귀여운 가족이에요' },
