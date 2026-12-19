@@ -18,6 +18,7 @@ const LEVEL_NAMES: Record<LearningLevel, string> = {
   1: '1단계 자음·모음 친해지기',
   2: '2단계 글자 조립하기',
   3: '3단계 낱말 퀴즈',
+  4: '4단계 받침 찾기',
 };
 
 const PRAISE_MESSAGES: Record<LearningLevel, { title: string; subtitle: string; spoken: string }> = {
@@ -36,6 +37,11 @@ const PRAISE_MESSAGES: Record<LearningLevel, { title: string; subtitle: string; 
     subtitle: '소리를 듣고 낱말을 모두 정확하게 맞혔어요.',
     spoken: '축하해요! 한글 퀴즈를 모두 맞혔어요!',
   },
+  4: {
+    title: '받침 박사님!',
+    subtitle: '그림과 소리를 듣고 받침을 척척 찾아냈어요.',
+    spoken: '정말 대단해요! 받침 찾기를 모두 완료했어요!',
+  },
 };
 
 export function CompleteScreen({
@@ -49,7 +55,7 @@ export function CompleteScreen({
 }: CompleteScreenProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const praise = PRAISE_MESSAGES[level];
-  const hasNextLevel = level < 3;
+  const hasNextLevel = level < 4;
 
   useEffect(() => {
     playFanfareSound(isAudioMuted);

@@ -14,6 +14,7 @@ const DEFAULT_PROGRESS: PersistedProgress = {
     1: false,
     2: false,
     3: false,
+    4: false,
   },
   isAudioMuted: false,
 };
@@ -29,6 +30,7 @@ export function loadProgress(): PersistedProgress {
         1: Boolean(parsed.clearedLevels?.[1]),
         2: Boolean(parsed.clearedLevels?.[2]),
         3: Boolean(parsed.clearedLevels?.[3]),
+        4: Boolean(parsed.clearedLevels?.[4]),
       },
       isAudioMuted: Boolean(parsed.isAudioMuted),
     };

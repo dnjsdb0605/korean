@@ -1,4 +1,4 @@
-export type LearningLevel = 1 | 2 | 3;
+export type LearningLevel = 1 | 2 | 3 | 4;
 
 export type ScreenView = 'home' | 'play' | 'complete';
 
@@ -15,6 +15,7 @@ export interface ClearedLevelsMap {
   1: boolean;
   2: boolean;
   3: boolean;
+  4: boolean;
 }
 
 export interface AppState {

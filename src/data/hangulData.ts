@@ -25,6 +25,13 @@ export interface AssemblyPuzzleConfig {
   choices: string[]; // 4 jamo tiles
 }
 
+export interface BatchimPuzzle {
+  wordId: string;
+  syllableIndex: number;
+  answer: string;
+  choices: string[];
+}
+
 function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Point2D[] {
   const pts: Point2D[] = [];
   // Counter-clockwise from top (12 o'clock) — standard Korean ㅇ stroke order
@@ -956,4 +963,33 @@ export function buildQuizChoices(target: WordItem): WordItem[] {
     HANGUL_WORDS.filter((item) => item.level === 3 && item.id !== target.id)
   ).slice(0, 2);
   return shuffleArray([target, ...distractors]);
+}
+
+export const BATCHIM_PUZZLES: BatchimPuzzle[] = [
+  { wordId: 'l2-gom', syllableIndex: 0, answer: 'ㅁ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l2-san', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄱ', 'ㄴ', 'ㄹ', 'ㅅ'] },
+  { wordId: 'l2-byeol', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅂ'] },
+  { wordId: 'l2-dal', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄱ', 'ㄹ', 'ㅅ', 'ㅇ'] },
+  { wordId: 'l2-gong', syllableIndex: 0, answer: 'ㅇ', choices: ['ㄴ', 'ㅁ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l2-haneul', syllableIndex: 1, answer: 'ㄹ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅅ'] },
+  { wordId: 'l3-subak', syllableIndex: 1, answer: 'ㄱ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l3-gureum', syllableIndex: 1, answer: 'ㅁ', choices: ['ㄱ', 'ㄹ', 'ㅁ', 'ㅂ'] },
+  { wordId: 'l3-usan', syllableIndex: 1, answer: 'ㄴ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l3-yeonpil', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄱ', 'ㄴ', 'ㄹ', 'ㅇ'] },
+  { wordId: 'l3-ttalgi', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅅ'] },
+  { wordId: 'l3-horangi', syllableIndex: 1, answer: 'ㅇ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l3-jadongcha', syllableIndex: 1, answer: 'ㅇ', choices: ['ㄱ', 'ㄹ', 'ㅅ', 'ㅇ'] },
+  { wordId: 'l3-chaekgabang', syllableIndex: 2, answer: 'ㅇ', choices: ['ㄴ', 'ㅁ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l3-hakgyo', syllableIndex: 0, answer: 'ㄱ', choices: ['ㄱ', 'ㄴ', 'ㄹ', 'ㅅ'] },
+  { wordId: 'l3-chingu', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅂ'] },
+  { wordId: 'l3-chilpan', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄱ', 'ㄹ', 'ㅁ', 'ㅅ'] },
+  { wordId: 'l3-gongchaek', syllableIndex: 0, answer: 'ㅇ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅇ'] },
+];
+
+export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {
+  return shuffleArray(BATCHIM_PUZZLES).slice(0, count);
+}
+
+export function getWordById(wordId: string): WordItem | undefined {
+  return HANGUL_WORDS.find((item) => item.id === wordId);
 }

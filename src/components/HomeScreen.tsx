@@ -62,6 +62,16 @@ const STAGES: StageCardData[] = [
     accentText: 'text-emerald-600',
     borderHover: 'hover:border-emerald-400',
   },
+  {
+    level: 4,
+    badgeText: '4단계 · 받침 놓기',
+    title: '받침 찾기',
+    description: '그림을 보고 글자 아래 받침을 찾아요',
+    symbol: '받',
+    accentBg: 'bg-violet-50',
+    accentText: 'text-violet-600',
+    borderHover: 'hover:border-violet-400',
+  },
 ];
 
 const DEMO_TILES = [
@@ -86,9 +96,16 @@ export function HomeScreen({
     ? 2
     : !clearedLevels[3]
     ? 3
+    : !clearedLevels[4]
+    ? 4
     : 1;
 
-  const clearedCount = [clearedLevels[1], clearedLevels[2], clearedLevels[3]].filter(Boolean).length;
+  const clearedCount = [
+    clearedLevels[1],
+    clearedLevels[2],
+    clearedLevels[3],
+    clearedLevels[4],
+  ].filter(Boolean).length;
 
   const handleTileTap = (label: string, spoken: string) => {
     unlockAudio();
@@ -150,7 +167,7 @@ export function HomeScreen({
         <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-5 card-tactile sm:p-7 md:flex-row md:items-center">
           <div className="flex flex-col gap-1.5 sm:gap-2">
             <p className="text-xs font-medium text-slate-500 sm:text-sm">
-              초등 저학년 기초 한글 · 완료한 단계 <span className="tabular-nums font-bold text-slate-700">{clearedCount}/3</span>
+              초등 저학년 기초 한글 · 완료한 단계 <span className="tabular-nums font-bold text-slate-700">{clearedCount}/4</span>
             </p>
             <h1 className="font-display text-2xl leading-snug text-slate-900 [text-wrap:balance] sm:text-4xl">
               소리와 놀이로 재미있게 한글을 배워요
@@ -215,8 +232,8 @@ export function HomeScreen({
           </div>
         </section>
 
-        {/* 3 Stage Selection Cards */}
-        <section aria-label="학습 단계 선택" className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+        {/* 4 Stage Selection Cards */}
+        <section aria-label="학습 단계 선택" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {STAGES.map((stage) => {
             const isCleared = clearedLevels[stage.level];
 
@@ -227,7 +244,7 @@ export function HomeScreen({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleStart(stage.level)}
-                className={`group flex min-h-[88px] w-full items-center justify-between gap-4 rounded-3xl border-2 border-slate-200 bg-white p-4 text-left transition-colors card-tactile ${stage.borderHover} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:min-h-[210px] md:flex-col md:items-start md:justify-between md:p-6`}
+                className={`group flex min-h-[84px] w-full items-center justify-between gap-4 rounded-3xl border-2 border-slate-200 bg-white p-4 text-left transition-colors card-tactile ${stage.borderHover} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:min-h-[196px] md:flex-col md:items-start md:justify-between md:p-5`}
               >
                 <div className="flex items-center gap-4 md:w-full md:flex-col md:items-start md:gap-4">
                   <div className="flex items-center justify-between md:w-full">

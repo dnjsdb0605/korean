@@ -6,8 +6,9 @@ import { HomeScreen } from './components/HomeScreen';
 import { Level1Tracing } from './components/Level1Tracing';
 import { Level2Assembly } from './components/Level2Assembly';
 import { Level3Quiz } from './components/Level3Quiz';
+import { Level4Batchim } from './components/Level4Batchim';
 import { StarBurst } from './components/StarBurst';
-import { pickRandomQuestions } from './data/hangulData';
+import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
 import { AppState, ClearedLevelsMap, LearningLevel, ScreenView, WordItem } from './types/app';
 import { stopSpeaking, unlockAudio } from './utils/audio';
 import { loadProgress, saveProgress } from './utils/storage';
@@ -18,6 +19,7 @@ const STAGE_TITLES: Record<LearningLevel, string> = {
   1: '1단계 · 자음·모음 따라 쓰기',
   2: '2단계 · 글자 조립하기',
   3: '3단계 · 낱말 퀴즈',
+  4: '4단계 · 받침 찾기',
 };
 
 export default function App() {
@@ -35,6 +37,7 @@ export default function App() {
   );
   const [screen, setScreen] = useState<ScreenView>('home');
   const [questions, setQuestions] = useState<WordItem[]>([]);
+  const [batchimPuzzles, setBatchimPuzzles] = useState<BatchimPuzzle[]>([]);
   const [showStarBurst, setShowStarBurst] = useState<boolean>(false);
 
   // Persist stars, clearedLevels, and mute setting to localStorage
@@ -49,8 +52,13 @@ export default function App() {
   const startLevel = useCallback((level: LearningLevel) => {
     unlockAudio();
     stopSpeaking();
-    const picked = pickRandomQuestions(level, QUESTIONS_PER_SET);
-    setQuestions(picked);
+    if (level === 4) {
+      setBatchimPuzzles(pickRandomBatchimPuzzles(QUESTIONS_PER_SET));
+      setQuestions([]);
+    } else {
+      setQuestions(pickRandomQuestions(level, QUESTIONS_PER_SET));
+      setBatchimPuzzles([]);
+    }
     setAppState((prev) => ({
       ...prev,
       currentLevel: level,
@@ -104,11 +112,12 @@ export default function App() {
   }, []);
 
   const handleNextLevel = useCallback(() => {
-    const nextLevel = Math.min(3, appState.currentLevel + 1) as LearningLevel;
+    const nextLevel = Math.min(4, appState.currentLevel + 1) as LearningLevel;
     startLevel(nextLevel);
   }, [appState.currentLevel, startLevel]);
 
   const currentQuestion = questions[appState.questionIndex];
+  const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
   if (screen === 'home') {
     return (
@@ -220,7 +229,23 @@ export default function App() {
       {/* Main Interactive Learning Stage */}
       <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center overflow-hidden px-4 py-3 sm:px-8 sm:py-5">
         <AnimatePresence mode="wait">
-          {currentQuestion && (
+          {appState.currentLevel === 4 && currentBatchimPuzzle && (
+            <motion.div
+              key={`4-${currentBatchimPuzzle.wordId}-${currentBatchimPuzzle.syllableIndex}-${appState.questionIndex}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-full min-h-0 w-full items-center justify-center"
+            >
+              <Level4Batchim
+                puzzle={currentBatchimPuzzle}
+                isAudioMuted={appState.isAudioMuted}
+                onSuccess={handleQuestionSuccess}
+              />
+            </motion.div>
+          )}
+          {appState.currentLevel !== 4 && currentQuestion && (
             <motion.div
               key={`${appState.currentLevel}-${currentQuestion.id}-${appState.questionIndex}`}
               initial={{ opacity: 0, y: 10 }}
