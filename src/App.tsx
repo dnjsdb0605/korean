@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
 import { CompleteScreen } from './components/CompleteScreen';
@@ -11,13 +11,27 @@ import { Level3Quiz } from './components/Level3Quiz';
 import { Level4Batchim } from './components/Level4Batchim';
 import { MatchingGame } from './components/MatchingGame';
 import { MimeticGame } from './components/MimeticGame';
+import { MyRecords } from './components/MyRecords';
 import { SentenceGame } from './components/SentenceGame';
 import { StarBurst } from './components/StarBurst';
 import { WordCardPrint } from './components/WordCardPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
-import { AppState, ClearedLevelsMap, LearningLevel, ScreenView, WordItem } from './types/app';
+import {
+  ActivityKey,
+  ActivityRecords,
+  AppState,
+  ClearedLevelsMap,
+  LearningLevel,
+  ScreenView,
+  WordItem,
+} from './types/app';
 import { stopSpeaking, unlockAudio } from './utils/audio';
-import { loadProgress, saveProgress } from './utils/storage';
+import {
+  createEmptyRecords,
+  getTodayDateString,
+  loadProgress,
+  saveProgress,
+} from './utils/storage';
 
 const QUESTIONS_PER_SET = 5;
 
@@ -27,6 +41,30 @@ const STAGE_TITLES: Record<LearningLevel, string> = {
   3: '3단계 · 낱말 퀴즈',
   4: '4단계 · 받침 찾기',
 };
+
+function getLevelActivityKey(level: LearningLevel): ActivityKey {
+  return `l${level}` as ActivityKey;
+}
+
+function recordRoundCompletion(
+  prev: ActivityRecords,
+  key: ActivityKey,
+  addStar: boolean
+): ActivityRecords {
+  const today = getTodayDateString();
+  const nextTodayRounds = prev.todayDate === today ? prev.todayRounds + 1 : 1;
+  return {
+    stars: addStar
+      ? { ...prev.stars, [key]: prev.stars[key] + 1 }
+      : prev.stars,
+    rounds: {
+      ...prev.rounds,
+      [key]: prev.rounds[key] + 1,
+    },
+    todayDate: today,
+    todayRounds: nextTodayRounds,
+  };
+}
 
 export default function App() {
   const [initialProgress] = useState(() => loadProgress());
@@ -44,24 +82,44 @@ export default function App() {
   const [bestMatchSeconds, setBestMatchSeconds] = useState<number | null>(
     initialProgress.bestMatchSeconds ?? null
   );
+  const [records, setRecords] = useState<ActivityRecords>(
+    () => initialProgress.records ?? createEmptyRecords()
+  );
   const [screen, setScreen] = useState<ScreenView>('home');
   const [questions, setQuestions] = useState<WordItem[]>([]);
   const [batchimPuzzles, setBatchimPuzzles] = useState<BatchimPuzzle[]>([]);
   const [showStarBurst, setShowStarBurst] = useState<boolean>(false);
+  const questionAdvanceTimerRef = useRef<number | null>(null);
 
-  // Persist stars, clearedLevels, mute setting, and bestMatchSeconds to localStorage
+  const clearQuestionAdvanceTimer = useCallback(() => {
+    if (questionAdvanceTimerRef.current !== null) {
+      window.clearTimeout(questionAdvanceTimerRef.current);
+      questionAdvanceTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearQuestionAdvanceTimer();
+    };
+  }, [clearQuestionAdvanceTimer]);
+
+  // Persist stars, clearedLevels, mute setting, bestMatchSeconds, and activity records to localStorage
   useEffect(() => {
     saveProgress({
       stars: appState.stars,
       clearedLevels,
       isAudioMuted: appState.isAudioMuted,
       bestMatchSeconds,
+      records,
     });
-  }, [appState.stars, appState.isAudioMuted, clearedLevels, bestMatchSeconds]);
+  }, [appState.stars, appState.isAudioMuted, clearedLevels, bestMatchSeconds, records]);
 
-  const startLevel = useCallback((level: LearningLevel) => {
-    unlockAudio();
-    stopSpeaking();
+  const startLevel = useCallback(
+    (level: LearningLevel) => {
+      clearQuestionAdvanceTimer();
+      unlockAudio();
+      stopSpeaking();
     if (level === 4) {
       setBatchimPuzzles(pickRandomBatchimPuzzles(QUESTIONS_PER_SET));
       setQuestions([]);
@@ -74,9 +132,11 @@ export default function App() {
       currentLevel: level,
       questionIndex: 0,
     }));
-    setShowStarBurst(false);
-    setScreen('play');
-  }, []);
+      setShowStarBurst(false);
+      setScreen('play');
+    },
+    [clearQuestionAdvanceTimer]
+  );
 
   const handleToggleMute = useCallback(() => {
     setAppState((prev) => {
@@ -89,37 +149,50 @@ export default function App() {
   }, []);
 
   const handleQuestionSuccess = useCallback(() => {
+    const currentLevel = appState.currentLevel;
+    const currentQuestionIndex = appState.questionIndex;
+    const levelKey = getLevelActivityKey(currentLevel);
+
+    clearQuestionAdvanceTimer();
     setShowStarBurst(true);
     setAppState((prev) => ({
       ...prev,
       stars: prev.stars + 1,
     }));
+    setRecords((prev) => ({
+      ...prev,
+      stars: {
+        ...prev.stars,
+        [levelKey]: prev.stars[levelKey] + 1,
+      },
+    }));
 
-    window.setTimeout(() => {
+    questionAdvanceTimerRef.current = window.setTimeout(() => {
+      questionAdvanceTimerRef.current = null;
       setShowStarBurst(false);
-      setAppState((prev) => {
-        const nextIndex = prev.questionIndex + 1;
-        if (nextIndex >= QUESTIONS_PER_SET) {
-          setClearedLevels((cleared) => ({
-            ...cleared,
-            [prev.currentLevel]: true,
-          }));
-          setScreen('complete');
-          return prev;
-        }
-        return {
+      const nextIndex = currentQuestionIndex + 1;
+      if (nextIndex >= QUESTIONS_PER_SET) {
+        setClearedLevels((cleared) => ({
+          ...cleared,
+          [currentLevel]: true,
+        }));
+        setRecords((prev) => recordRoundCompletion(prev, levelKey, false));
+        setScreen('complete');
+      } else {
+        setAppState((prev) => ({
           ...prev,
           questionIndex: nextIndex,
-        };
-      });
+        }));
+      }
     }, 850);
-  }, []);
+  }, [appState.currentLevel, appState.questionIndex, clearQuestionAdvanceTimer]);
 
   const handleGoHome = useCallback(() => {
+    clearQuestionAdvanceTimer();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('home');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleNextLevel = useCallback(() => {
     const nextLevel = Math.min(4, appState.currentLevel + 1) as LearningLevel;
@@ -127,18 +200,20 @@ export default function App() {
   }, [appState.currentLevel, startLevel]);
 
   const handleOpenChart = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('chart');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleOpenMatch = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('match');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleMatchComplete = useCallback((elapsedSeconds: number) => {
     setAppState((prev) => ({
@@ -148,56 +223,72 @@ export default function App() {
     setBestMatchSeconds((prev) =>
       prev === null || elapsedSeconds < prev ? elapsedSeconds : prev
     );
+    setRecords((prev) => recordRoundCompletion(prev, 'match', true));
   }, []);
 
   const handleOpenDictation = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('dictation');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleDictationComplete = useCallback(() => {
     setAppState((prev) => ({
       ...prev,
       stars: prev.stars + 1,
     }));
+    setRecords((prev) => recordRoundCompletion(prev, 'dictation', true));
   }, []);
 
   const handleOpenCards = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('cards');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleOpenMimetic = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('mimetic');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleMimeticComplete = useCallback(() => {
     setAppState((prev) => ({
       ...prev,
       stars: prev.stars + 1,
     }));
+    setRecords((prev) => recordRoundCompletion(prev, 'mimetic', true));
   }, []);
 
   const handleOpenSentence = useCallback(() => {
+    clearQuestionAdvanceTimer();
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
     setScreen('sentence');
-  }, []);
+  }, [clearQuestionAdvanceTimer]);
 
   const handleSentenceComplete = useCallback(() => {
     setAppState((prev) => ({
       ...prev,
       stars: prev.stars + 1,
     }));
+    setRecords((prev) => recordRoundCompletion(prev, 'sentence', true));
   }, []);
+
+  const handleOpenRecords = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('records');
+  }, [clearQuestionAdvanceTimer]);
 
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
@@ -217,6 +308,19 @@ export default function App() {
         onOpenCards={handleOpenCards}
         onOpenMimetic={handleOpenMimetic}
         onOpenSentence={handleOpenSentence}
+        onOpenRecords={handleOpenRecords}
+      />
+    );
+  }
+
+  if (screen === 'records') {
+    return (
+      <MyRecords
+        stars={appState.stars}
+        clearedLevels={clearedLevels}
+        bestMatchSeconds={bestMatchSeconds}
+        records={records}
+        onGoHome={handleGoHome}
       />
     );
   }

@@ -1,12 +1,92 @@
-import { ClearedLevelsMap } from '../types/app';
+import { ActivityKey, ActivityRecords, ClearedLevelsMap } from '../types/app';
 
 const STORAGE_KEY = 'hangul_playground_state_v1';
+
+export const ACTIVITY_KEYS: ActivityKey[] = [
+  'l1',
+  'l2',
+  'l3',
+  'l4',
+  'match',
+  'dictation',
+  'mimetic',
+  'sentence',
+];
+
+export function getTodayDateString(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function createEmptyRecords(): ActivityRecords {
+  return {
+    stars: {
+      l1: 0,
+      l2: 0,
+      l3: 0,
+      l4: 0,
+      match: 0,
+      dictation: 0,
+      mimetic: 0,
+      sentence: 0,
+    },
+    rounds: {
+      l1: 0,
+      l2: 0,
+      l3: 0,
+      l4: 0,
+      match: 0,
+      dictation: 0,
+      mimetic: 0,
+      sentence: 0,
+    },
+    todayDate: '',
+    todayRounds: 0,
+  };
+}
+
+function toSafeCount(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0
+    ? Math.floor(value)
+    : 0;
+}
+
+function parseRecords(rawRecords: unknown): ActivityRecords {
+  const empty = createEmptyRecords();
+  if (!rawRecords || typeof rawRecords !== 'object') {
+    return empty;
+  }
+
+  const rec = rawRecords as Partial<Record<string, unknown>>;
+  const rawStars =
+    rec.stars && typeof rec.stars === 'object'
+      ? (rec.stars as Partial<Record<ActivityKey, unknown>>)
+      : {};
+  const rawRounds =
+    rec.rounds && typeof rec.rounds === 'object'
+      ? (rec.rounds as Partial<Record<ActivityKey, unknown>>)
+      : {};
+
+  for (const key of ACTIVITY_KEYS) {
+    empty.stars[key] = toSafeCount(rawStars[key]);
+    empty.rounds[key] = toSafeCount(rawRounds[key]);
+  }
+
+  empty.todayDate = typeof rec.todayDate === 'string' ? rec.todayDate : '';
+  empty.todayRounds = toSafeCount(rec.todayRounds);
+
+  return empty;
+}
 
 export interface PersistedProgress {
   stars: number;
   clearedLevels: ClearedLevelsMap;
   isAudioMuted: boolean;
   bestMatchSeconds?: number | null;
+  records?: ActivityRecords;
 }
 
 const DEFAULT_PROGRESS: PersistedProgress = {
@@ -19,12 +99,19 @@ const DEFAULT_PROGRESS: PersistedProgress = {
   },
   isAudioMuted: false,
   bestMatchSeconds: null,
+  records: createEmptyRecords(),
 };
 
 export function loadProgress(): PersistedProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS, clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels } };
+    if (!raw) {
+      return {
+        ...DEFAULT_PROGRESS,
+        clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels },
+        records: createEmptyRecords(),
+      };
+    }
     const parsed = JSON.parse(raw) as Partial<PersistedProgress>;
     return {
       stars: typeof parsed.stars === 'number' && Number.isFinite(parsed.stars) ? Math.max(0, Math.floor(parsed.stars)) : 0,
@@ -41,9 +128,14 @@ export function loadProgress(): PersistedProgress {
         parsed.bestMatchSeconds >= 0
           ? Math.floor(parsed.bestMatchSeconds)
           : null,
+      records: parseRecords(parsed.records),
     };
   } catch {
-    return { ...DEFAULT_PROGRESS, clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels } };
+    return {
+      ...DEFAULT_PROGRESS,
+      clearedLevels: { ...DEFAULT_PROGRESS.clearedLevels },
+      records: createEmptyRecords(),
+    };
   }
 }
 

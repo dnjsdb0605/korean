@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  BarChart3,
   CheckCircle2,
   ChevronRight,
   Headphones,
@@ -31,6 +32,7 @@ interface HomeScreenProps {
   onOpenCards: () => void;
   onOpenMimetic: () => void;
   onOpenSentence: () => void;
+  onOpenRecords: () => void;
 }
 
 interface StageCardData {
@@ -106,6 +108,7 @@ export function HomeScreen({
   onOpenCards,
   onOpenMimetic,
   onOpenSentence,
+  onOpenRecords,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
 
@@ -153,14 +156,21 @@ export function HomeScreen({
           </span>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
-          <div
-            className="flex items-center gap-1.5 text-sm font-bold text-slate-800 sm:text-base"
-            aria-label={`모은 별 ${stars}개`}
+        <div className="flex items-center gap-2.5 shrink-0 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              playPopSound(isAudioMuted);
+              onOpenRecords();
+            }}
+            className="flex min-h-[48px] items-center gap-1.5 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 text-sm font-bold text-slate-800 transition-colors hover:border-amber-300 hover:bg-amber-50 sm:px-3.5 sm:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            aria-label={`모은 별 ${stars}개, 내 기록 보기`}
+            title="내 기록 보기"
           >
             <Star className="h-5 w-5 fill-amber-400 text-amber-500" aria-hidden="true" />
             <span className="tabular-nums">별 {stars}개</span>
-          </div>
+          </button>
 
           <button
             type="button"
@@ -313,6 +323,23 @@ export function HomeScreen({
             );
           })}
         </section>
+
+        {/* Compact My Records Button (above Bonus Play) */}
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              playPopSound(isAudioMuted);
+              onOpenRecords();
+            }}
+            className="flex min-h-[48px] items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <BarChart3 className="h-4 w-4 text-amber-500" aria-hidden="true" />
+            <span>내 기록 보기</span>
+            <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+          </button>
+        </div>
 
         {/* Bonus Play Section: Matching Game & Dictation */}
         <section

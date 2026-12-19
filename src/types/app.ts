@@ -1,6 +1,33 @@
 export type LearningLevel = 1 | 2 | 3 | 4;
 
-export type ScreenView = 'home' | 'play' | 'complete' | 'chart' | 'match' | 'dictation' | 'cards' | 'mimetic' | 'sentence';
+export type ScreenView =
+  | 'home'
+  | 'play'
+  | 'complete'
+  | 'chart'
+  | 'match'
+  | 'dictation'
+  | 'cards'
+  | 'mimetic'
+  | 'sentence'
+  | 'records';
+
+export type ActivityKey =
+  | 'l1'
+  | 'l2'
+  | 'l3'
+  | 'l4'
+  | 'match'
+  | 'dictation'
+  | 'mimetic'
+  | 'sentence';
+
+export interface ActivityRecords {
+  stars: Record<ActivityKey, number>;
+  rounds: Record<ActivityKey, number>;
+  todayDate: string;
+  todayRounds: number;
+}
 
 export interface WordItem {
   id: string;
