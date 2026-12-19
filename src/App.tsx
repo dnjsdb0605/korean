@@ -11,6 +11,7 @@ import { Level3Quiz } from './components/Level3Quiz';
 import { Level4Batchim } from './components/Level4Batchim';
 import { MatchingGame } from './components/MatchingGame';
 import { StarBurst } from './components/StarBurst';
+import { WordCardPrint } from './components/WordCardPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
 import { AppState, ClearedLevelsMap, LearningLevel, ScreenView, WordItem } from './types/app';
 import { stopSpeaking, unlockAudio } from './utils/audio';
@@ -161,6 +162,13 @@ export default function App() {
     }));
   }, []);
 
+  const handleOpenCards = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('cards');
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -176,6 +184,7 @@ export default function App() {
         onOpenChart={handleOpenChart}
         onOpenMatch={handleOpenMatch}
         onOpenDictation={handleOpenDictation}
+        onOpenCards={handleOpenCards}
       />
     );
   }
@@ -208,6 +217,15 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleDictationComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'cards') {
+    return (
+      <WordCardPrint
+        isAudioMuted={appState.isAudioMuted}
         onGoHome={handleGoHome}
       />
     );
