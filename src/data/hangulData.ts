@@ -39,10 +39,10 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 42 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 52 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
-  // ===== Level 1: 자음·모음 친해지기 (14 items) =====
+  // ===== Level 1: 자음·모음 친해지기 (24 items) =====
   { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
   { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
   { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
@@ -52,11 +52,21 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-siot', level: 1, word: 'ㅅ', jamo: ['ㅅ'], emoji: '🍎', hintText: '사과의 ㅅ' },
   { id: 'l1-ieung', level: 1, word: 'ㅇ', jamo: ['ㅇ'], emoji: '🦆', hintText: '오리의 ㅇ' },
   { id: 'l1-jieut', level: 1, word: 'ㅈ', jamo: ['ㅈ'], emoji: '🚗', hintText: '자동차의 ㅈ' },
+  { id: 'l1-chieut', level: 1, word: 'ㅊ', jamo: ['ㅊ'], emoji: '🧀', hintText: '치즈의 ㅊ' },
+  { id: 'l1-kieuk', level: 1, word: 'ㅋ', jamo: ['ㅋ'], emoji: '🐘', hintText: '코끼리의 ㅋ' },
+  { id: 'l1-tieut', level: 1, word: 'ㅌ', jamo: ['ㅌ'], emoji: '🍅', hintText: '토마토의 ㅌ' },
+  { id: 'l1-pieup', level: 1, word: 'ㅍ', jamo: ['ㅍ'], emoji: '🍇', hintText: '포도의 ㅍ' },
   { id: 'l1-hieut', level: 1, word: 'ㅎ', jamo: ['ㅎ'], emoji: '🐯', hintText: '호랑이의 ㅎ' },
   { id: 'l1-a', level: 1, word: 'ㅏ', jamo: ['ㅏ'], emoji: '👶', hintText: '아기의 ㅏ' },
+  { id: 'l1-ya', level: 1, word: 'ㅑ', jamo: ['ㅑ'], emoji: '⚾', hintText: '야구의 ㅑ' },
   { id: 'l1-eo', level: 1, word: 'ㅓ', jamo: ['ㅓ'], emoji: '🤱', hintText: '어머니의 ㅓ' },
+  { id: 'l1-yeo', level: 1, word: 'ㅕ', jamo: ['ㅕ'], emoji: '🦊', hintText: '여우의 ㅕ' },
   { id: 'l1-o', level: 1, word: 'ㅗ', jamo: ['ㅗ'], emoji: '🥒', hintText: '오이의 ㅗ' },
+  { id: 'l1-yo', level: 1, word: 'ㅛ', jamo: ['ㅛ'], emoji: '🪀', hintText: '요요의 ㅛ' },
   { id: 'l1-u', level: 1, word: 'ㅜ', jamo: ['ㅜ'], emoji: '🥛', hintText: '우유의 ㅜ' },
+  { id: 'l1-yu', level: 1, word: 'ㅠ', jamo: ['ㅠ'], emoji: '👻', hintText: '유령의 ㅠ' },
+  { id: 'l1-eu', level: 1, word: 'ㅡ', jamo: ['ㅡ'], emoji: '🖼️', hintText: '그림의 ㅡ' },
+  { id: 'l1-i', level: 1, word: 'ㅣ', jamo: ['ㅣ'], emoji: '🦷', hintText: '이빨의 ㅣ' },
 
   // ===== Level 2: 글자 조립하기 (14 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
@@ -253,6 +263,94 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       ],
     ],
   },
+  ㅊ: {
+    jamo: 'ㅊ',
+    name: '치읓',
+    spokenText: '치읓. 치즈의 치읓',
+    category: '자음',
+    sampleWord: '치즈',
+    strokes: [
+      [
+        [0.41, 0.16],
+        [0.59, 0.16],
+      ],
+      [
+        [0.24, 0.31],
+        [0.76, 0.31],
+        [0.48, 0.58],
+        [0.22, 0.82],
+      ],
+      [
+        [0.5, 0.54],
+        [0.78, 0.82],
+      ],
+    ],
+  },
+  ㅋ: {
+    jamo: 'ㅋ',
+    name: '키읔',
+    spokenText: '키읔. 코끼리의 키읔',
+    category: '자음',
+    sampleWord: '코끼리',
+    strokes: [
+      [
+        [0.22, 0.25],
+        [0.76, 0.25],
+        [0.76, 0.78],
+      ],
+      [
+        [0.24, 0.52],
+        [0.76, 0.52],
+      ],
+    ],
+  },
+  ㅌ: {
+    jamo: 'ㅌ',
+    name: '티읕',
+    spokenText: '티읕. 토마토의 티읕',
+    category: '자음',
+    sampleWord: '토마토',
+    strokes: [
+      [
+        [0.24, 0.24],
+        [0.76, 0.24],
+      ],
+      [
+        [0.24, 0.5],
+        [0.74, 0.5],
+      ],
+      [
+        [0.24, 0.24],
+        [0.24, 0.76],
+        [0.78, 0.76],
+      ],
+    ],
+  },
+  ㅍ: {
+    jamo: 'ㅍ',
+    name: '피읖',
+    spokenText: '피읖. 포도의 피읖',
+    category: '자음',
+    sampleWord: '포도',
+    strokes: [
+      [
+        [0.22, 0.24],
+        [0.78, 0.24],
+      ],
+      [
+        [0.38, 0.24],
+        [0.38, 0.76],
+      ],
+      [
+        [0.62, 0.24],
+        [0.62, 0.76],
+      ],
+      [
+        [0.22, 0.76],
+        [0.78, 0.76],
+      ],
+    ],
+  },
   ㅎ: {
     jamo: 'ㅎ',
     name: '히읗',
@@ -288,6 +386,27 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       ],
     ],
   },
+  ㅑ: {
+    jamo: 'ㅑ',
+    name: '야',
+    spokenText: '야. 야구의 야',
+    category: '모음',
+    sampleWord: '야구',
+    strokes: [
+      [
+        [0.42, 0.16],
+        [0.42, 0.84],
+      ],
+      [
+        [0.42, 0.39],
+        [0.74, 0.39],
+      ],
+      [
+        [0.42, 0.61],
+        [0.74, 0.61],
+      ],
+    ],
+  },
   ㅓ: {
     jamo: 'ㅓ',
     name: '어',
@@ -298,6 +417,27 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       [
         [0.26, 0.5],
         [0.58, 0.5],
+      ],
+      [
+        [0.58, 0.16],
+        [0.58, 0.84],
+      ],
+    ],
+  },
+  ㅕ: {
+    jamo: 'ㅕ',
+    name: '여',
+    spokenText: '여. 여우의 여',
+    category: '모음',
+    sampleWord: '여우',
+    strokes: [
+      [
+        [0.26, 0.39],
+        [0.58, 0.39],
+      ],
+      [
+        [0.26, 0.61],
+        [0.58, 0.61],
       ],
       [
         [0.58, 0.16],
@@ -322,6 +462,27 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       ],
     ],
   },
+  ㅛ: {
+    jamo: 'ㅛ',
+    name: '요',
+    spokenText: '요. 요요의 요',
+    category: '모음',
+    sampleWord: '요요',
+    strokes: [
+      [
+        [0.38, 0.26],
+        [0.38, 0.6],
+      ],
+      [
+        [0.62, 0.26],
+        [0.62, 0.6],
+      ],
+      [
+        [0.18, 0.6],
+        [0.82, 0.6],
+      ],
+    ],
+  },
   ㅜ: {
     jamo: 'ㅜ',
     name: '우',
@@ -336,6 +497,53 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       [
         [0.5, 0.4],
         [0.5, 0.76],
+      ],
+    ],
+  },
+  ㅠ: {
+    jamo: 'ㅠ',
+    name: '유',
+    spokenText: '유. 유령의 유',
+    category: '모음',
+    sampleWord: '유령',
+    strokes: [
+      [
+        [0.18, 0.4],
+        [0.82, 0.4],
+      ],
+      [
+        [0.38, 0.4],
+        [0.38, 0.76],
+      ],
+      [
+        [0.62, 0.4],
+        [0.62, 0.76],
+      ],
+    ],
+  },
+  ㅡ: {
+    jamo: 'ㅡ',
+    name: '으',
+    spokenText: '으. 그림의 으',
+    category: '모음',
+    sampleWord: '그림',
+    strokes: [
+      [
+        [0.18, 0.5],
+        [0.82, 0.5],
+      ],
+    ],
+  },
+  ㅣ: {
+    jamo: 'ㅣ',
+    name: '이',
+    spokenText: '이. 이빨의 이',
+    category: '모음',
+    sampleWord: '이빨',
+    strokes: [
+      [
+        [0.5, 0.16],
+        [0.5, 0.84],
       ],
     ],
   },
