@@ -46,10 +46,10 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 75 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 77 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
-  // ===== Level 1: 자음·모음 친해지기 (29 items) =====
+  // ===== Level 1: 자음·모음 친해지기 (31 items) =====
   { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
   { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
   { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
@@ -79,6 +79,8 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-yu', level: 1, word: 'ㅠ', jamo: ['ㅠ'], emoji: '👻', hintText: '유령의 ㅠ' },
   { id: 'l1-eu', level: 1, word: 'ㅡ', jamo: ['ㅡ'], emoji: '🖼️', hintText: '그림의 ㅡ' },
   { id: 'l1-i', level: 1, word: 'ㅣ', jamo: ['ㅣ'], emoji: '🦷', hintText: '이빨의 ㅣ' },
+  { id: 'l1-ae', level: 1, word: 'ㅐ', jamo: ['ㅐ'], emoji: '🐜', hintText: '개미의 ㅐ' },
+  { id: 'l1-e', level: 1, word: 'ㅔ', jamo: ['ㅔ'], emoji: '🦀', hintText: '게의 ㅔ' },
 
   // ===== Level 2: 글자 조립하기 (26 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
@@ -717,6 +719,48 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       [
         [0.5, 0.16],
         [0.5, 0.84],
+      ],
+    ],
+  },
+  ㅐ: {
+    jamo: 'ㅐ',
+    name: '애',
+    spokenText: '애. 개미의 애',
+    category: '모음',
+    sampleWord: '개미',
+    strokes: [
+      [
+        [0.34, 0.16],
+        [0.34, 0.84],
+      ],
+      [
+        [0.34, 0.5],
+        [0.66, 0.5],
+      ],
+      [
+        [0.66, 0.16],
+        [0.66, 0.84],
+      ],
+    ],
+  },
+  ㅔ: {
+    jamo: 'ㅔ',
+    name: '에',
+    spokenText: '에. 게의 에. 애와 소리가 비슷해요',
+    category: '모음',
+    sampleWord: '게',
+    strokes: [
+      [
+        [0.22, 0.5],
+        [0.5, 0.5],
+      ],
+      [
+        [0.5, 0.16],
+        [0.5, 0.84],
+      ],
+      [
+        [0.76, 0.16],
+        [0.76, 0.84],
       ],
     ],
   },
