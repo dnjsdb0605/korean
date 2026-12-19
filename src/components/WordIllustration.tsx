@@ -10,7 +10,7 @@ const STROKE = '#334155';
 
 function renderIllustration(wordId: string): React.ReactNode {
   switch (wordId) {
-    // ===== LEVEL 3: 낱말 퀴즈 (14) =====
+    // ===== LEVEL 3: 낱말 퀴즈 (20) =====
     case 'l3-namu': // 나무
       return (
         <g>
@@ -330,7 +330,184 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
-    // ===== LEVEL 2: 글자 조립하기 (14) =====
+    case 'l3-hakgyo': // 학교
+      return (
+        <g>
+          {/* Sky & ground */}
+          <rect x="8" y="14" width="104" height="92" rx="22" fill="#E0F2FE" />
+          <rect x="8" y="88" width="104" height="18" rx="8" fill="#86EFAC" />
+          {/* Flagpole & pennant */}
+          <line x1="60" y1="16" x2="60" y2="30" stroke={STROKE} strokeWidth="2.6" strokeLinecap="round" />
+          <polygon points="60,17 75,21 60,25" fill="#EF4444" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          {/* Side wings */}
+          <rect x="16" y="54" width="88" height="40" rx="4" fill="#FEF3C7" stroke={STROKE} strokeWidth="3" />
+          <rect x="14" y="48" width="92" height="8" rx="3" fill="#EF4444" stroke={STROKE} strokeWidth="2.5" />
+          {/* Center entrance tower & roof */}
+          <rect x="42" y="42" width="36" height="52" fill="#FDE68A" stroke={STROKE} strokeWidth="3" />
+          <polygon points="36,44 60,26 84,44" fill="#DC2626" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          {/* Round school clock (no text) */}
+          <circle cx="60" cy="53" r="7.5" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.4" />
+          <line x1="60" y1="53" x2="60" y2="48" stroke={STROKE} strokeWidth="2" strokeLinecap="round" />
+          <line x1="60" y1="53" x2="64" y2="53" stroke={STROKE} strokeWidth="2" strokeLinecap="round" />
+          {/* Entrance door */}
+          <path d="M51 94 V74 C51 69 69 69 69 74 V94 Z" fill="#92400E" stroke={STROKE} strokeWidth="2.6" />
+          <line x1="60" y1="70" x2="60" y2="94" stroke={STROKE} strokeWidth="2" />
+          {/* Wing windows */}
+          <rect x="23" y="61" width="12" height="12" rx="2" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.2" />
+          <rect x="23" y="77" width="12" height="10" rx="2" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.2" />
+          <rect x="85" y="61" width="12" height="12" rx="2" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.2" />
+          <rect x="85" y="77" width="12" height="10" rx="2" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.2" />
+        </g>
+      );
+
+    case 'l3-chingu': // 친구
+      return (
+        <g>
+          {/* Floating warm heart above */}
+          <path
+            d="M60 31 C60 25 51 22 49 28 C47 33 55 38 60 42 C65 38 73 33 71 28 C69 22 60 25 60 31 Z"
+            fill="#FB7185"
+            stroke={STROKE}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          {/* Left child body & holding arm */}
+          <path d="M22 102 C22 80 30 74 40 74 C50 74 56 80 56 102 Z" fill="#3B82F6" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          {/* Right child body & holding arm */}
+          <path d="M64 102 C64 80 70 74 80 74 C90 74 98 80 98 102 Z" fill="#F97316" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          {/* Joined hands in middle */}
+          <path d="M51 85 L69 85" stroke="#FED7AA" strokeWidth="7" strokeLinecap="round" />
+          <path d="M51 85 L69 85" stroke={STROKE} strokeWidth="2.4" strokeLinecap="round" />
+          {/* Left child head & short hair */}
+          <circle cx="38" cy="56" r="17" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          <path d="M21 54 C21 40 30 37 38 37 C47 37 55 41 55 54 C49 48 42 46 34 48 C28 49 24 51 21 54 Z" fill="#334155" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="33" cy="57" r="2.4" fill={STROKE} />
+          <circle cx="43" cy="57" r="2.4" fill={STROKE} />
+          <ellipse cx="29" cy="62" rx="3" ry="1.8" fill="#FDA4AF" />
+          <ellipse cx="47" cy="62" rx="3" ry="1.8" fill="#FDA4AF" />
+          <path d="M34 64 Q38 68 42 64" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          {/* Right child pigtails & head */}
+          <circle cx="64" cy="48" r="6.5" fill="#78350F" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="100" cy="48" r="6.5" fill="#78350F" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="82" cy="56" r="17" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          <path d="M65 54 C65 40 74 37 82 37 C91 37 99 41 99 54 C93 48 87 46 77 48 C72 49 68 51 65 54 Z" fill="#78350F" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="77" cy="57" r="2.4" fill={STROKE} />
+          <circle cx="87" cy="57" r="2.4" fill={STROKE} />
+          <ellipse cx="73" cy="62" rx="3" ry="1.8" fill="#FDA4AF" />
+          <ellipse cx="91" cy="62" rx="3" ry="1.8" fill="#FDA4AF" />
+          <path d="M78 64 Q82 68 86 64" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-uija': // 의자
+      return (
+        <g>
+          <ellipse cx="60" cy="102" rx="34" ry="6" fill="#E2E8F0" />
+          {/* Back posts & legs */}
+          <line x1="36" y1="22" x2="36" y2="96" stroke="#64748B" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="74" y1="22" x2="74" y2="92" stroke="#64748B" strokeWidth="5.5" strokeLinecap="round" />
+          {/* Front legs */}
+          <line x1="46" y1="70" x2="46" y2="100" stroke="#475569" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="86" y1="68" x2="86" y2="98" stroke="#475569" strokeWidth="5.5" strokeLinecap="round" />
+          {/* Horizontal stretcher bars */}
+          <line x1="36" y1="84" x2="74" y2="82" stroke="#64748B" strokeWidth="4" strokeLinecap="round" />
+          <line x1="46" y1="88" x2="86" y2="86" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
+          {/* Wooden backrest */}
+          <rect x="31" y="22" width="48" height="24" rx="7" fill="#F59E0B" stroke={STROKE} strokeWidth="3" />
+          <line x1="38" y1="34" x2="72" y2="34" stroke="#B45309" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Wooden seat */}
+          <polygon
+            points="32,62 76,58 92,68 44,73"
+            fill="#FBBF24"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="44,73 92,68 92,74 44,79"
+            fill="#D97706"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+        </g>
+      );
+
+    case 'l3-chilpan': // 칠판
+      return (
+        <g>
+          {/* Wooden outer frame */}
+          <rect x="12" y="22" width="96" height="68" rx="9" fill="#B45309" stroke={STROKE} strokeWidth="3.2" />
+          {/* Green chalkboard surface */}
+          <rect x="19" y="29" width="82" height="54" rx="4" fill="#166534" stroke="#14532D" strokeWidth="2" />
+          {/* Chalk drawings: shapes & lines only (no text) */}
+          <circle cx="38" cy="48" r="9" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeDasharray="3 2" />
+          <polygon points="62,38 52,57 72,57" fill="none" stroke="#FEF08A" strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M29 70 Q42 63 54 70 T78 70" fill="none" stroke="#BAE6FD" strokeWidth="2.6" strokeLinecap="round" />
+          <polygon points="84,40 86,45 91,45 87,48 89,53 84,50 79,53 81,48 77,45 82,45" fill="#FDE047" />
+          {/* Chalk ledge */}
+          <rect x="10" y="88" width="100" height="8" rx="3" fill="#92400E" stroke={STROKE} strokeWidth="2.6" />
+          {/* Chalk stick & felt eraser on ledge */}
+          <rect x="26" y="83" width="18" height="5" rx="2" fill="#FFFFFF" stroke={STROKE} strokeWidth="1.8" />
+          <rect x="70" y="79" width="22" height="9" rx="2.5" fill="#FACC15" stroke={STROKE} strokeWidth="2" />
+          <rect x="70" y="84" width="22" height="4" rx="1" fill="#1E293B" />
+        </g>
+      );
+
+    case 'l3-gongchaek': // 공책
+      return (
+        <g>
+          {/* Yellow bookmark peeking bottom */}
+          <polygon points="74,94 84,94 84,108 79,103 74,108" fill="#FACC15" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* White page block under cover */}
+          <rect x="30" y="20" width="66" height="80" rx="8" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          {/* Main bright blue notebook cover */}
+          <rect x="24" y="16" width="66" height="80" rx="8" fill="#38BDF8" stroke={STROKE} strokeWidth="3" />
+          {/* Left spine strip */}
+          <rect x="24" y="16" width="12" height="80" rx="4" fill="#0284C7" stroke={STROKE} strokeWidth="2.6" />
+          {/* Blank label plate with clean horizontal lines (no text) */}
+          <rect x="44" y="32" width="36" height="24" rx="5" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.4" />
+          <line x1="51" y1="41" x2="73" y2="41" stroke="#94A3B8" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="51" y1="49" x2="67" y2="49" stroke="#CBD5E1" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Cute decorative star on cover */}
+          <polygon points="62,67 65,73 71,74 66,78 67,84 62,81 57,84 58,78 53,74 59,73" fill="#FEF08A" stroke={STROKE} strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Spiral rings */}
+          {[28, 42, 56, 70, 84].map((cy) => (
+            <path
+              key={cy}
+              d={`M16 ${cy} C16 ${cy - 4} 28 ${cy - 4} 28 ${cy}`}
+              fill="none"
+              stroke={STROKE}
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+          ))}
+        </g>
+      );
+
+    case 'l3-jiugae': // 지우개
+      return (
+        <g>
+          {/* Soft eraser shavings near tip */}
+          <path d="M22 92 Q26 88 30 92" fill="none" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="38" cy="95" r="2.6" fill="#CBD5E1" stroke={STROKE} strokeWidth="1.6" />
+          <path d="M46 93 Q51 89 55 94" fill="none" stroke="#94A3B8" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Tilted classic rectangular eraser with blue/red paper sleeve */}
+          <g transform="rotate(-28 60 56)">
+            {/* White rubber body */}
+            <rect x="18" y="34" width="84" height="42" rx="10" fill="#FFFFFF" stroke={STROKE} strokeWidth="3.2" />
+            {/* Soft shading on lower edge of rubber */}
+            <rect x="20" y="62" width="80" height="12" rx="6" fill="#E2E8F0" />
+            {/* Paper sleeve in middle-right */}
+            <rect x="44" y="33" width="52" height="44" rx="4" fill="#2563EB" stroke={STROKE} strokeWidth="3" />
+            {/* Decorative clean color stripes on sleeve (no text) */}
+            <rect x="44" y="45" width="52" height="10" fill="#FFFFFF" stroke={STROKE} strokeWidth="2" />
+            <rect x="44" y="55" width="52" height="10" fill="#EF4444" stroke={STROKE} strokeWidth="2" />
+          </g>
+        </g>
+      );
+
+    // ===== LEVEL 2: 글자 조립하기 (20) =====
     case 'l2-sagwa': // 사과
       return (
         <g>
@@ -541,6 +718,170 @@ function renderIllustration(wordId: string): React.ReactNode {
           <line x1="69" y1="70" x2="84" y2="90" stroke={STROKE} strokeWidth="2.8" />
           <line x1="51" y1="70" x2="36" y2="90" stroke={STROKE} strokeWidth="2.8" />
           <line x1="46" y1="54" x2="24" y2="46" stroke={STROKE} strokeWidth="2.8" />
+        </g>
+      );
+
+    case 'l2-gicha': // 기차
+      return (
+        <g>
+          {/* Railway track */}
+          <line x1="10" y1="96" x2="110" y2="96" stroke="#64748B" strokeWidth="4" strokeLinecap="round" />
+          {/* Steam puffs */}
+          <circle cx="74" cy="22" r="8" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="2.2" />
+          <circle cx="62" cy="18" r="6" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="2" />
+          <circle cx="84" cy="28" r="5.5" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="2" />
+          {/* Chimney */}
+          <rect x="78" y="34" width="12" height="18" rx="3" fill="#334155" stroke={STROKE} strokeWidth="2.6" />
+          {/* Cab */}
+          <rect x="20" y="36" width="32" height="44" rx="6" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <rect x="16" y="32" width="40" height="7" rx="3.5" fill="#EF4444" stroke={STROKE} strokeWidth="2.6" />
+          <rect x="27" y="45" width="18" height="15" rx="3" fill="#BAE6FD" stroke={STROKE} strokeWidth="2.4" />
+          {/* Boiler */}
+          <rect x="50" y="48" width="48" height="32" rx="8" fill="#2563EB" stroke={STROKE} strokeWidth="3" />
+          <rect x="50" y="64" width="48" height="7" fill="#FACC15" />
+          {/* Cowcatcher front */}
+          <polygon points="96,80 108,86 96,86" fill="#EF4444" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          {/* Wheels */}
+          <circle cx="34" cy="84" r="11" fill="#334155" stroke="#0F172A" strokeWidth="2.5" />
+          <circle cx="34" cy="84" r="4.5" fill="#FDE047" />
+          <circle cx="64" cy="85" r="9.5" fill="#334155" stroke="#0F172A" strokeWidth="2.5" />
+          <circle cx="64" cy="85" r="4" fill="#FDE047" />
+          <circle cx="88" cy="85" r="9.5" fill="#334155" stroke="#0F172A" strokeWidth="2.5" />
+          <circle cx="88" cy="85" r="4" fill="#FDE047" />
+        </g>
+      );
+
+    case 'l2-geomi': // 거미
+      return (
+        <g>
+          {/* Silk thread from top */}
+          <line x1="60" y1="10" x2="60" y2="42" stroke="#94A3B8" strokeWidth="2.5" strokeDasharray="4 3" />
+          {/* 4 Left legs */}
+          <path d="M44 58 L24 44 L14 54" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M42 64 L20 60 L12 72" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M43 72 L22 76 L16 90" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M48 78 L32 90 L28 102" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* 4 Right legs */}
+          <path d="M76 58 L96 44 L106 54" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M78 64 L100 60 L108 72" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M77 72 L98 76 L104 90" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M72 78 L88 90 L92 102" fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Spider abdomen & head */}
+          <circle cx="60" cy="54" r="16" fill="#6D28D9" stroke={STROKE} strokeWidth="3" />
+          <circle cx="60" cy="74" r="19" fill="#4C1D95" stroke={STROKE} strokeWidth="3" />
+          {/* Cute big eyes */}
+          <circle cx="52" cy="72" r="5.5" fill="#FFFFFF" />
+          <circle cx="68" cy="72" r="5.5" fill="#FFFFFF" />
+          <circle cx="53" cy="72" r="2.6" fill="#0F172A" />
+          <circle cx="67" cy="72" r="2.6" fill="#0F172A" />
+          <path d="M55 82 Q60 86 65 82" fill="none" stroke="#E9D5FF" strokeWidth="2.4" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-hama': // 하마
+      return (
+        <g>
+          {/* Small round hippo ears */}
+          <circle cx="34" cy="30" r="10" fill="#8B5CF6" stroke={STROKE} strokeWidth="3" />
+          <circle cx="34" cy="30" r="4.5" fill="#DDD6FE" />
+          <circle cx="86" cy="30" r="10" fill="#8B5CF6" stroke={STROKE} strokeWidth="3" />
+          <circle cx="86" cy="30" r="4.5" fill="#DDD6FE" />
+          {/* Upper head */}
+          <ellipse cx="60" cy="54" rx="34" ry="27" fill="#A78BFA" stroke={STROKE} strokeWidth="3" />
+          {/* Eyes */}
+          <circle cx="44" cy="48" r="4" fill={STROKE} />
+          <circle cx="76" cy="48" r="4" fill={STROKE} />
+          <circle cx="42.8" cy="46.6" r="1.3" fill="#FFFFFF" />
+          <circle cx="74.8" cy="46.6" r="1.3" fill="#FFFFFF" />
+          {/* Big rounded snout */}
+          <rect x="20" y="56" width="80" height="42" rx="20" fill="#C4B5FD" stroke={STROKE} strokeWidth="3" />
+          {/* Nostrils */}
+          <ellipse cx="42" cy="70" rx="4.5" ry="6" fill="#5B21B6" />
+          <ellipse cx="78" cy="70" rx="4.5" ry="6" fill="#5B21B6" />
+          {/* Smile & two cute white hippo teeth */}
+          <rect x="41" y="88" width="9" height="10" rx="2.5" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.4" />
+          <rect x="70" y="88" width="9" height="10" rx="2.5" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.4" />
+          <path d="M36 86 Q60 95 84 86" fill="none" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-pija': // 피자
+      return (
+        <g>
+          {/* Golden outer crust arc */}
+          <path
+            d="M18 38 Q60 14 102 38 L94 50 Q60 32 26 50 Z"
+            fill="#D97706"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Melty yellow cheese slice */}
+          <path
+            d="M26 48 Q60 32 94 48 L60 104 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Pepperoni slices */}
+          <circle cx="52" cy="54" r="8" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+          <circle cx="72" cy="58" r="7.5" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+          <circle cx="58" cy="76" r="7.5" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+          {/* Green toppings */}
+          <ellipse cx="42" cy="64" rx="5" ry="3" transform="rotate(-25 42 64)" fill="#22C55E" stroke="#15803D" strokeWidth="1.6" />
+          <ellipse cx="67" cy="72" rx="5" ry="3" transform="rotate(25 67 72)" fill="#22C55E" stroke="#15803D" strokeWidth="1.6" />
+          <circle cx="60" cy="91" r="3" fill="#22C55E" />
+        </g>
+      );
+
+    case 'l2-chima': // 치마
+      return (
+        <g>
+          {/* Flared A-line skirt */}
+          <path
+            d="M36 32 H84 L100 94 Q80 100 60 96 Q40 100 20 94 Z"
+            fill="#F472B6"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Skirt pleats */}
+          <line x1="48" y1="36" x2="40" y2="95" stroke="#DB2777" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="60" y1="36" x2="60" y2="95" stroke="#DB2777" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="72" y1="36" x2="80" y2="95" stroke="#DB2777" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Waistband */}
+          <rect x="34" y="22" width="52" height="13" rx="5" fill="#EC4899" stroke={STROKE} strokeWidth="3" />
+          {/* Cute yellow ribbon bow */}
+          <polygon points="60,28 48,22 48,34" fill="#FACC15" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          <polygon points="60,28 72,22 72,34" fill="#FACC15" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          <circle cx="60" cy="28" r="3.5" fill="#F59E0B" stroke={STROKE} strokeWidth="2" />
+          {/* Bottom white trim */}
+          <path d="M24 85 Q60 92 96 85" fill="none" stroke="#FDF2F8" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-uyu': // 우유
+      return (
+        <g>
+          {/* Top sealed fin */}
+          <rect x="34" y="16" width="44" height="9" rx="3" fill="#38BDF8" stroke={STROKE} strokeWidth="2.8" />
+          {/* Gabled roof front */}
+          <polygon points="34,25 78,25 88,42 26,42" fill="#BAE6FD" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          {/* Front carton face */}
+          <rect x="26" y="42" width="46" height="60" rx="4" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          {/* Right 3D side panel */}
+          <polygon points="72,42 88,42 88,98 72,102" fill="#E0F2FE" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <polygon points="78,25 88,42 72,42" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          {/* Blue milk stripe */}
+          <rect x="26" y="54" width="46" height="24" fill="#38BDF8" stroke={STROKE} strokeWidth="2.4" />
+          {/* White milk drop emblem (no text) */}
+          <path
+            d="M49 58 C49 58 42 66 42 70 C42 74 45 76 49 76 C53 76 56 74 56 70 C56 66 49 58 49 58 Z"
+            fill="#FFFFFF"
+            stroke="#0284C7"
+            strokeWidth="2"
+          />
         </g>
       );
 

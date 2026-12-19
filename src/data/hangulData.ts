@@ -39,7 +39,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 52 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 64 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (24 items) =====
@@ -68,7 +68,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-eu', level: 1, word: 'ㅡ', jamo: ['ㅡ'], emoji: '🖼️', hintText: '그림의 ㅡ' },
   { id: 'l1-i', level: 1, word: 'ㅣ', jamo: ['ㅣ'], emoji: '🦷', hintText: '이빨의 ㅣ' },
 
-  // ===== Level 2: 글자 조립하기 (14 items, CV + 받침) =====
+  // ===== Level 2: 글자 조립하기 (20 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
   { id: 'l2-nabi', level: 2, word: '나비', jamo: ['ㄴ', 'ㅏ'], emoji: '🦋', hintText: '예쁜 날개로 팔랑팔랑 날아요' },
   { id: 'l2-ori', level: 2, word: '오리', jamo: ['ㅇ', 'ㅗ'], emoji: '🦆', hintText: '연못에서 꽥꽥 헤엄쳐요' },
@@ -83,8 +83,14 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-byeol', level: 2, word: '별', jamo: ['ㅂ', 'ㅕ', 'ㄹ'], emoji: '⭐', hintText: '밤하늘에서 반짝반짝 빛나요' },
   { id: 'l2-dal', level: 2, word: '달', jamo: ['ㄷ', 'ㅏ', 'ㄹ'], emoji: '🌙', hintText: '밤하늘에 둥글게 떠 있어요' },
   { id: 'l2-gong', level: 2, word: '공', jamo: ['ㄱ', 'ㅗ', 'ㅇ'], emoji: '⚽', hintText: '통통 튀기며 차고 놀아요' },
+  { id: 'l2-gicha', level: 2, word: '기차', jamo: ['ㄱ', 'ㅣ'], emoji: '🚂', hintText: '칙칙폭폭 철길 위를 길게 달려요' },
+  { id: 'l2-geomi', level: 2, word: '거미', jamo: ['ㄱ', 'ㅓ'], emoji: '🕷️', hintText: '다리 여덟 개로 동그란 줄을 쳐요' },
+  { id: 'l2-hama', level: 2, word: '하마', jamo: ['ㅁ', 'ㅏ'], emoji: '🦛', hintText: '강가에서 큰 입을 아 벌려요' },
+  { id: 'l2-pija', level: 2, word: '피자', jamo: ['ㅍ', 'ㅣ'], emoji: '🍕', hintText: '치즈가 쭉 늘어나는 동그란 음식이에요' },
+  { id: 'l2-chima', level: 2, word: '치마', jamo: ['ㅊ', 'ㅣ'], emoji: '👗', hintText: '허리에 입고 빙글빙글 돌아요' },
+  { id: 'l2-uyu', level: 2, word: '우유', jamo: ['ㅇ', 'ㅠ'], emoji: '🥛', hintText: '하얗고 고소해서 마시면 쑥쑥 커요' },
 
-  // ===== Level 3: 낱말 맞추기 퀴즈 (14 items) =====
+  // ===== Level 3: 낱말 맞추기 퀴즈 (20 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
   { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
   { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
@@ -99,6 +105,12 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-geobugi', level: 3, word: '거북이', jamo: ['ㄱ', 'ㅓ', 'ㅂ', 'ㅜ', 'ㄱ', 'ㅇ', 'ㅣ'], emoji: '🐢', hintText: '등껍질을 지고 천천히 걸어요' },
   { id: 'l3-bihaenggi', level: 3, word: '비행기', jamo: ['ㅂ', 'ㅣ', 'ㅎ', 'ㅐ', 'ㅇ', 'ㄱ', 'ㅣ'], emoji: '✈️', hintText: '구름 위로 슝 날아가는 탈것' },
   { id: 'l3-haebaragi', level: 3, word: '해바라기', jamo: ['ㅎ', 'ㅐ', 'ㅂ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㄱ', 'ㅣ'], emoji: '🌻', hintText: '해님을 바라보며 활짝 피는 노란 꽃' },
+  { id: 'l3-hakgyo', level: 3, word: '학교', jamo: ['ㅎ', 'ㅏ', 'ㄱ', 'ㄱ', 'ㅛ'], emoji: '🏫', hintText: '선생님과 친구들을 만나 공부하는 곳이에요' },
+  { id: 'l3-chingu', level: 3, word: '친구', jamo: ['ㅊ', 'ㅣ', 'ㄴ', 'ㄱ', 'ㅜ'], emoji: '🧑‍🤝‍🧑', hintText: '사이좋게 손잡고 함께 노는 짝꿍이에요' },
+  { id: 'l3-uija', level: 3, word: '의자', jamo: ['ㅇ', 'ㅢ', 'ㅈ', 'ㅏ'], emoji: '🪑', hintText: '교실에서 바르게 앉을 때 써요' },
+  { id: 'l3-chilpan', level: 3, word: '칠판', jamo: ['ㅊ', 'ㅣ', 'ㄹ', 'ㅍ', 'ㅏ', 'ㄴ'], emoji: '🟩', hintText: '선생님이 분필로 글씨를 쓰는 초록 판이에요' },
+  { id: 'l3-gongchaek', level: 3, word: '공책', jamo: ['ㄱ', 'ㅗ', 'ㅇ', 'ㅊ', 'ㅐ', 'ㄱ'], emoji: '📓', hintText: '연필로 글씨와 숙제를 적어요' },
+  { id: 'l3-jiugae', level: 3, word: '지우개', jamo: ['ㅈ', 'ㅣ', 'ㅇ', 'ㅜ', 'ㄱ', 'ㅐ'], emoji: '🧽', hintText: '틀린 연필 글씨를 깨끗이 지워요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
@@ -708,6 +720,72 @@ export const ASSEMBLY_CONFIGS: Record<string, AssemblyPuzzleConfig> = {
     ],
     correctJamo: 'ㅇ',
     choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'],
+  },
+  'l2-gicha': {
+    wordId: 'l2-gicha',
+    targetSyllable: '기',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅣ',
+    choices: ['ㅣ', 'ㅏ', 'ㅓ', 'ㅡ'],
+  },
+  'l2-geomi': {
+    wordId: 'l2-geomi',
+    targetSyllable: '거',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅓ',
+    choices: ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ'],
+  },
+  'l2-hama': {
+    wordId: 'l2-hama',
+    targetSyllable: '마',
+    highlightIndex: 1,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+    ],
+    correctJamo: 'ㅁ',
+    choices: ['ㄴ', 'ㅁ', 'ㅂ', 'ㅇ'],
+  },
+  'l2-pija': {
+    wordId: 'l2-pija',
+    targetSyllable: '피',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅣ', role: '중성' },
+    ],
+    correctJamo: 'ㅍ',
+    choices: ['ㅂ', 'ㅍ', 'ㅌ', 'ㅋ'],
+  },
+  'l2-chima': {
+    wordId: 'l2-chima',
+    targetSyllable: '치',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅣ', role: '중성' },
+    ],
+    correctJamo: 'ㅊ',
+    choices: ['ㅈ', 'ㅊ', 'ㅅ', 'ㅎ'],
+  },
+  'l2-uyu': {
+    wordId: 'l2-uyu',
+    targetSyllable: '유',
+    highlightIndex: 1,
+    slots: [
+      { value: 'ㅇ', role: '초성' },
+      { value: null, role: '중성' },
+    ],
+    correctJamo: 'ㅠ',
+    choices: ['ㅜ', 'ㅠ', 'ㅗ', 'ㅛ'],
   },
 };
 
