@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 69 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 75 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (29 items) =====
@@ -80,7 +80,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-eu', level: 1, word: 'ㅡ', jamo: ['ㅡ'], emoji: '🖼️', hintText: '그림의 ㅡ' },
   { id: 'l1-i', level: 1, word: 'ㅣ', jamo: ['ㅣ'], emoji: '🦷', hintText: '이빨의 ㅣ' },
 
-  // ===== Level 2: 글자 조립하기 (20 items, CV + 받침) =====
+  // ===== Level 2: 글자 조립하기 (26 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
   { id: 'l2-nabi', level: 2, word: '나비', jamo: ['ㄴ', 'ㅏ'], emoji: '🦋', hintText: '예쁜 날개로 팔랑팔랑 날아요' },
   { id: 'l2-ori', level: 2, word: '오리', jamo: ['ㅇ', 'ㅗ'], emoji: '🦆', hintText: '연못에서 꽥꽥 헤엄쳐요' },
@@ -101,6 +101,12 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-pija', level: 2, word: '피자', jamo: ['ㅍ', 'ㅣ'], emoji: '🍕', hintText: '치즈가 쭉 늘어나는 동그란 음식이에요' },
   { id: 'l2-chima', level: 2, word: '치마', jamo: ['ㅊ', 'ㅣ'], emoji: '👗', hintText: '허리에 입고 빙글빙글 돌아요' },
   { id: 'l2-uyu', level: 2, word: '우유', jamo: ['ㅇ', 'ㅠ'], emoji: '🥛', hintText: '하얗고 고소해서 마시면 쑥쑥 커요' },
+  { id: 'l2-chaek', level: 2, word: '책', jamo: ['ㅊ', 'ㅐ', 'ㄱ'], emoji: '📖', hintText: '재미있는 이야기가 가득 담긴 종이 묶음이에요' },
+  { id: 'l2-mun', level: 2, word: '문', jamo: ['ㅁ', 'ㅜ', 'ㄴ'], emoji: '🚪', hintText: '손잡이를 돌려 열고 닫으며 방에 들어가요' },
+  { id: 'l2-nun', level: 2, word: '눈', jamo: ['ㄴ', 'ㅜ', 'ㄴ'], emoji: '❄️', hintText: '겨울 하늘에서 하얗게 펄펄 내려와요' },
+  { id: 'l2-bap', level: 2, word: '밥', jamo: ['ㅂ', 'ㅏ', 'ㅂ'], emoji: '🍚', hintText: '따뜻하고 하얀 쌀을 숟가락으로 떠먹어요' },
+  { id: 'l2-mul', level: 2, word: '물', jamo: ['ㅁ', 'ㅜ', 'ㄹ'], emoji: '💧', hintText: '목이 마를 때 컵에 따라 꿀꺽꿀꺽 마셔요' },
+  { id: 'l2-gyul', level: 2, word: '귤', jamo: ['ㄱ', 'ㅠ', 'ㄹ'], emoji: '🍊', hintText: '주황색 껍질을 까서 먹는 새콤달콤한 겨울 과일이에요' },
 
   // ===== Level 3: 낱말 맞추기 퀴즈 (20 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
@@ -942,6 +948,78 @@ export const ASSEMBLY_CONFIGS: Record<string, AssemblyPuzzleConfig> = {
     correctJamo: 'ㅠ',
     choices: ['ㅜ', 'ㅠ', 'ㅗ', 'ㅛ'],
   },
+  'l2-chaek': {
+    wordId: 'l2-chaek',
+    targetSyllable: '책',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅊ', role: '초성' },
+      { value: 'ㅐ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㄱ',
+    choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅇ'],
+  },
+  'l2-mun': {
+    wordId: 'l2-mun',
+    targetSyllable: '문',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅜ', role: '중성' },
+      { value: 'ㄴ', role: '종성' },
+    ],
+    correctJamo: 'ㅁ',
+    choices: ['ㄴ', 'ㅁ', 'ㅂ', 'ㅇ'],
+  },
+  'l2-nun': {
+    wordId: 'l2-nun',
+    targetSyllable: '눈',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄴ', role: '초성' },
+      { value: null, role: '중성' },
+      { value: 'ㄴ', role: '종성' },
+    ],
+    correctJamo: 'ㅜ',
+    choices: ['ㅏ', 'ㅗ', 'ㅜ', 'ㅡ'],
+  },
+  'l2-bap': {
+    wordId: 'l2-bap',
+    targetSyllable: '밥',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅂ', role: '초성' },
+      { value: 'ㅏ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅂ',
+    choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅅ'],
+  },
+  'l2-mul': {
+    wordId: 'l2-mul',
+    targetSyllable: '물',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅁ', role: '초성' },
+      { value: 'ㅜ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㄹ',
+    choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'],
+  },
+  'l2-gyul': {
+    wordId: 'l2-gyul',
+    targetSyllable: '귤',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㄱ', role: '초성' },
+      { value: null, role: '중성' },
+      { value: 'ㄹ', role: '종성' },
+    ],
+    correctJamo: 'ㅠ',
+    choices: ['ㅜ', 'ㅠ', 'ㅗ', 'ㅛ'],
+  },
 };
 
 export function shuffleArray<T>(items: T[]): T[] {
@@ -984,6 +1062,12 @@ export const BATCHIM_PUZZLES: BatchimPuzzle[] = [
   { wordId: 'l3-chingu', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅂ'] },
   { wordId: 'l3-chilpan', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄱ', 'ㄹ', 'ㅁ', 'ㅅ'] },
   { wordId: 'l3-gongchaek', syllableIndex: 0, answer: 'ㅇ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l2-chaek', syllableIndex: 0, answer: 'ㄱ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l2-mun', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l2-nun', syllableIndex: 0, answer: 'ㄴ', choices: ['ㄱ', 'ㄴ', 'ㄹ', 'ㅂ'] },
+  { wordId: 'l2-bap', syllableIndex: 0, answer: 'ㅂ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅅ'] },
+  { wordId: 'l2-mul', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l2-gyul', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄱ', 'ㄹ', 'ㅂ', 'ㅇ'] },
 ];
 
 export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {

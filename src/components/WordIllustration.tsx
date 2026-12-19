@@ -507,7 +507,7 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
-    // ===== LEVEL 2: 글자 조립하기 (20) =====
+    // ===== LEVEL 2: 글자 조립하기 (26) =====
     case 'l2-sagwa': // 사과
       return (
         <g>
@@ -882,6 +882,200 @@ function renderIllustration(wordId: string): React.ReactNode {
             stroke="#0284C7"
             strokeWidth="2"
           />
+        </g>
+      );
+
+    case 'l2-chaek': // 책
+      return (
+        <g>
+          {/* Red hardcover backing */}
+          <rect x="12" y="34" width="96" height="62" rx="6" fill="#EF4444" stroke={STROKE} strokeWidth="3" />
+          {/* Red ribbon bookmark hanging from center spine */}
+          <polygon points="56,92 64,92 64,108 60,103 56,108" fill="#FACC15" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Left arched white page */}
+          <path
+            d="M18 30 Q39 24 60 34 V90 Q39 82 18 88 Z"
+            fill="#FFFFFF"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Right arched white page */}
+          <path
+            d="M102 30 Q81 24 60 34 V90 Q81 82 102 88 Z"
+            fill="#F8FAFC"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Decorative page lines on left (no text) */}
+          <line x1="27" y1="45" x2="50" y2="47" stroke="#94A3B8" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="27" y1="56" x2="50" y2="58" stroke="#CBD5E1" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="27" y1="67" x2="46" y2="69" stroke="#CBD5E1" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Tiny picture illustration on right page (sun & hill, no text) */}
+          <rect x="68" y="42" width="26" height="22" rx="4" fill="#E0F2FE" stroke="#94A3B8" strokeWidth="1.8" />
+          <circle cx="86" cy="49" r="3.5" fill="#FACC15" />
+          <path d="M69 63 Q77 52 85 60 Q90 56 93 63 Z" fill="#4ADE80" />
+          <line x1="70" y1="73" x2="92" y2="71" stroke="#CBD5E1" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-mun': // 문
+      return (
+        <g>
+          {/* Welcome mat */}
+          <polygon points="24,102 96,102 102,110 18,110" fill="#FB923C" stroke={STROKE} strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Outer door frame */}
+          <rect x="26" y="14" width="68" height="88" rx="6" fill="#92400E" stroke={STROKE} strokeWidth="3" />
+          {/* Main warm wooden door */}
+          <rect x="33" y="20" width="54" height="82" rx="3" fill="#F59E0B" stroke={STROKE} strokeWidth="2.8" />
+          {/* Recessed upper & lower wood panels */}
+          <rect x="41" y="28" width="38" height="26" rx="4" fill="#D97706" stroke="#92400E" strokeWidth="2.2" />
+          <rect x="41" y="64" width="38" height="28" rx="4" fill="#D97706" stroke="#92400E" strokeWidth="2.2" />
+          {/* Round gold doorknob */}
+          <circle cx="78" cy="60" r="5.5" fill="#FEF08A" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="76.5" cy="58.5" r="1.5" fill="#FFFFFF" />
+        </g>
+      );
+
+    case 'l2-nun': // 눈 (하늘에서 내리는 눈)
+      return (
+        <g>
+          {/* Winter blue sky backdrop */}
+          <rect x="8" y="12" width="104" height="96" rx="24" fill="#DBEAFE" />
+          {/* Snow ground mound */}
+          <path d="M8 88 Q60 76 112 88 V92 C112 101 103 108 92 108 H28 C17 108 8 101 8 92 Z" fill="#FFFFFF" />
+          {/* Crisp 6-point snowflake top-left */}
+          <g stroke="#2563EB" strokeWidth="2.6" strokeLinecap="round">
+            <line x1="30" y1="22" x2="30" y2="48" />
+            <line x1="18.7" y1="28.5" x2="41.3" y2="41.5" />
+            <line x1="41.3" y1="28.5" x2="18.7" y2="41.5" />
+          </g>
+          <circle cx="30" cy="35" r="3" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+          {/* Falling white snow dots */}
+          <circle cx="52" cy="24" r="3.2" fill="#FFFFFF" />
+          <circle cx="94" cy="28" r="3.6" fill="#FFFFFF" />
+          <circle cx="98" cy="50" r="2.8" fill="#FFFFFF" />
+          <circle cx="22" cy="62" r="3" fill="#FFFFFF" />
+          {/* Smiling little snowman on right-center */}
+          <circle cx="68" cy="80" r="20" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
+          <circle cx="68" cy="52" r="14" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
+          {/* Red winter scarf */}
+          <rect x="56" y="61" width="24" height="7" rx="3.5" fill="#EF4444" stroke={STROKE} strokeWidth="2.2" />
+          <path d="M73 66 L78 78 L71 79 L68 67 Z" fill="#EF4444" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          {/* Snowman hat */}
+          <rect x="57" y="36" width="22" height="4.5" rx="2" fill="#334155" />
+          <rect x="61" y="25" width="14" height="12" rx="2.5" fill="#334155" stroke={STROKE} strokeWidth="2" />
+          {/* Face & carrot nose */}
+          <circle cx="63" cy="50" r="2" fill={STROKE} />
+          <circle cx="73" cy="50" r="2" fill={STROKE} />
+          <polygon points="68,52 78,54 68,56" fill="#F97316" />
+          {/* Buttons */}
+          <circle cx="68" cy="76" r="2.2" fill={STROKE} />
+          <circle cx="68" cy="85" r="2.2" fill={STROKE} />
+        </g>
+      );
+
+    case 'l2-bap': // 밥
+      return (
+        <g>
+          {/* Rising warm steam curls */}
+          <path d="M44 30 Q40 22 45 15" fill="none" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+          <path d="M60 27 Q56 19 61 12" fill="none" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+          <path d="M76 30 Q72 22 77 15" fill="none" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+          {/* Fluffy white steamed rice mound */}
+          <path
+            d="M22 64 C22 38 40 32 60 32 C80 32 98 38 98 64 Z"
+            fill="#FFFFFF"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Soft rice grain texture arcs */}
+          <path d="M44 46 Q48 43 52 46" fill="none" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M66 44 Q70 41 74 44" fill="none" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M54 54 Q58 51 62 54" fill="none" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M36 55 Q40 52 44 55" fill="none" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M75 54 Q79 51 83 54" fill="none" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Bowl foot */}
+          <rect x="44" y="92" width="32" height="10" rx="4" fill="#0284C7" stroke={STROKE} strokeWidth="2.8" />
+          {/* Ceramic rice bowl */}
+          <path
+            d="M16 62 H104 C102 84 85 96 60 96 C35 96 18 84 16 62 Z"
+            fill="#38BDF8"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Decorative bowl stripe */}
+          <path d="M21 72 H99" stroke="#E0F2FE" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-mul': // 물
+      return (
+        <g>
+          {/* Clear glass cup body */}
+          <polygon
+            points="22,34 78,34 71,100 29,100"
+            fill="#F0F9FF"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Bright wavy blue water inside cup */}
+          <path
+            d="M25 56 Q38 51 50 56 Q62 61 75 56 L71 98 H29 Z"
+            fill="#38BDF8"
+            stroke="#0284C7"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          {/* Glass highlight reflection */}
+          <line x1="33" y1="42" x2="36" y2="90" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
+          {/* Top rim ellipse */}
+          <ellipse cx="50" cy="34" rx="28" ry="5" fill="#E0F2FE" stroke={STROKE} strokeWidth="2.8" />
+          {/* Glossy floating water droplet on right */}
+          <path
+            d="M94 26 C94 26 78 46 78 57 C78 66 85 73 94 73 C103 73 110 66 110 57 C110 46 94 26 94 26 Z"
+            fill="#0EA5E9"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M87 56 C87 61 89 64 92 65" fill="none" stroke="#E0F2FE" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-gyul': // 귤
+      return (
+        <g>
+          {/* Stem & green leaf */}
+          <path d="M54 34 L54 22" stroke="#78350F" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M55 29 Q72 15 82 25 Q68 36 55 29 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          {/* Plump tangerine body */}
+          <ellipse cx="54" cy="64" rx="36" ry="31" fill="#F97316" stroke={STROKE} strokeWidth="3.2" />
+          {/* Green calyx star at top */}
+          <circle cx="54" cy="36" r="4.5" fill="#16A34A" stroke={STROKE} strokeWidth="2" />
+          {/* Soft shine & citrus peel dimples */}
+          <ellipse cx="36" cy="54" rx="5" ry="9" transform="rotate(-20 36 54)" fill="#FDBA74" opacity="0.7" />
+          <circle cx="46" cy="76" r="1.8" fill="#C2410C" />
+          <circle cx="56" cy="80" r="1.8" fill="#C2410C" />
+          <circle cx="64" cy="72" r="1.8" fill="#C2410C" />
+          {/* Peeled tangerine wedge in front-right */}
+          <path
+            d="M62 84 A24 24 0 0 0 106 82 L84 74 Z"
+            fill="#FDBA74"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M66 83 A20 20 0 0 0 102 82 L84 76 Z"
+            fill="#FB923C"
+          />
+          <line x1="84" y1="76" x2="77" y2="95" stroke="#FEF3C7" strokeWidth="2" strokeLinecap="round" />
+          <line x1="84" y1="76" x2="91" y2="95" stroke="#FEF3C7" strokeWidth="2" strokeLinecap="round" />
         </g>
       );
 
