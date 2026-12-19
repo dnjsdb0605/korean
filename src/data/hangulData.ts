@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 77 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 83 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (31 items) =====
@@ -110,7 +110,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-mul', level: 2, word: '물', jamo: ['ㅁ', 'ㅜ', 'ㄹ'], emoji: '💧', hintText: '목이 마를 때 컵에 따라 꿀꺽꿀꺽 마셔요' },
   { id: 'l2-gyul', level: 2, word: '귤', jamo: ['ㄱ', 'ㅠ', 'ㄹ'], emoji: '🍊', hintText: '주황색 껍질을 까서 먹는 새콤달콤한 겨울 과일이에요' },
 
-  // ===== Level 3: 낱말 맞추기 퀴즈 (20 items) =====
+  // ===== Level 3: 낱말 맞추기 퀴즈 (26 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
   { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
   { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
@@ -131,6 +131,12 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-chilpan', level: 3, word: '칠판', jamo: ['ㅊ', 'ㅣ', 'ㄹ', 'ㅍ', 'ㅏ', 'ㄴ'], emoji: '🟩', hintText: '선생님이 분필로 글씨를 쓰는 초록 판이에요' },
   { id: 'l3-gongchaek', level: 3, word: '공책', jamo: ['ㄱ', 'ㅗ', 'ㅇ', 'ㅊ', 'ㅐ', 'ㄱ'], emoji: '📓', hintText: '연필로 글씨와 숙제를 적어요' },
   { id: 'l3-jiugae', level: 3, word: '지우개', jamo: ['ㅈ', 'ㅣ', 'ㅇ', 'ㅜ', 'ㄱ', 'ㅐ'], emoji: '🧽', hintText: '틀린 연필 글씨를 깨끗이 지워요' },
+  { id: 'l3-eomma', level: 3, word: '엄마', jamo: ['ㅇ', 'ㅓ', 'ㅁ', 'ㅁ', 'ㅏ'], emoji: '👩', hintText: '나를 낳아 주시고 사랑으로 길러 주시는 분이에요' },
+  { id: 'l3-appa', level: 3, word: '아빠', jamo: ['ㅇ', 'ㅏ', 'ㅃ', 'ㅏ'], emoji: '👨', hintText: '우리 가족을 든든하게 지켜 주시는 분이에요' },
+  { id: 'l3-halmeoni', level: 3, word: '할머니', jamo: ['ㅎ', 'ㅏ', 'ㄹ', 'ㅁ', 'ㅓ', 'ㄴ', 'ㅣ'], emoji: '👵', hintText: '하얀 머리에 안경을 쓰신 다정한 어른이에요' },
+  { id: 'l3-dongsaeng', level: 3, word: '동생', jamo: ['ㄷ', 'ㅗ', 'ㅇ', 'ㅅ', 'ㅐ', 'ㅇ'], emoji: '🧒', hintText: '나보다 나이가 어리고 귀여운 가족이에요' },
+  { id: 'l3-songarak', level: 3, word: '손가락', jamo: ['ㅅ', 'ㅗ', 'ㄴ', 'ㄱ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㄱ'], emoji: '☝️', hintText: '한쪽에 다섯 개씩 있어 물건을 잡거나 가리켜요' },
+  { id: 'l3-bal', level: 3, word: '발', jamo: ['ㅂ', 'ㅏ', 'ㄹ'], emoji: '🦶', hintText: '다리 맨 아래에 있어 걸을 때 땅을 디뎌요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {

@@ -10,7 +10,7 @@ const STROKE = '#334155';
 
 function renderIllustration(wordId: string): React.ReactNode {
   switch (wordId) {
-    // ===== LEVEL 3: 낱말 퀴즈 (20) =====
+    // ===== LEVEL 3: 낱말 퀴즈 (26) =====
     case 'l3-namu': // 나무
       return (
         <g>
@@ -504,6 +504,292 @@ function renderIllustration(wordId: string): React.ReactNode {
             <rect x="44" y="45" width="52" height="10" fill="#FFFFFF" stroke={STROKE} strokeWidth="2" />
             <rect x="44" y="55" width="52" height="10" fill="#EF4444" stroke={STROKE} strokeWidth="2" />
           </g>
+        </g>
+      );
+
+    case 'l3-eomma': // 엄마 (긴 머리에 치마를 입은 어른 여자)
+      return (
+        <g>
+          {/* Long flowing chestnut hair behind shoulders */}
+          <path
+            d="M36 30 C30 44 28 60 32 70 C36 73 42 71 45 66 H75 C78 71 84 73 88 70 C92 60 90 44 84 30 C80 16 71 12 60 12 C49 12 40 16 36 30 Z"
+            fill="#78350F"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Legs & shoes */}
+          <line x1="51" y1="96" x2="51" y2="106" stroke="#FED7AA" strokeWidth="6" strokeLinecap="round" />
+          <line x1="69" y1="96" x2="69" y2="106" stroke="#FED7AA" strokeWidth="6" strokeLinecap="round" />
+          <ellipse cx="49" cy="107" rx="6.5" ry="3.5" fill="#BE123C" stroke={STROKE} strokeWidth="2.2" />
+          <ellipse cx="71" cy="107" rx="6.5" ry="3.5" fill="#BE123C" stroke={STROKE} strokeWidth="2.2" />
+          {/* Arms */}
+          <path d="M44 57 L32 73" stroke="#FED7AA" strokeWidth="7" strokeLinecap="round" />
+          <path d="M44 57 L32 73" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M76 57 L88 73" stroke="#FED7AA" strokeWidth="7" strokeLinecap="round" />
+          <path d="M76 57 L88 73" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          {/* Blouse & flared pink skirt */}
+          <path
+            d="M44 54 C44 49 76 49 76 54 L74 70 H46 Z"
+            fill="#FDE68A"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M46 69 H74 L86 99 Q60 104 34 99 Z"
+            fill="#FB7185"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Skirt pleats & waist ribbon */}
+          <line x1="54" y1="73" x2="48" y2="98" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" />
+          <line x1="66" y1="73" x2="72" y2="98" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" />
+          <rect x="44" y="66" width="32" height="5.5" rx="2.5" fill="#F43F5E" stroke={STROKE} strokeWidth="2" />
+          {/* Neck & adult face */}
+          <rect x="55" y="45" width="10" height="8" rx="3" fill="#FED7AA" />
+          <circle cx="60" cy="33" r="15.5" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          {/* Parted front bangs */}
+          <path
+            d="M44 31 C45 19 52 16 60 16 C68 16 75 19 76 31 C70 25 65 23 60 22 C54 25 49 27 44 31 Z"
+            fill="#78350F"
+            stroke={STROKE}
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          {/* Eyes, cheeks, gentle smile */}
+          <circle cx="54" cy="34" r="2.2" fill={STROKE} />
+          <circle cx="66" cy="34" r="2.2" fill={STROKE} />
+          <ellipse cx="49.5" cy="38.5" rx="3" ry="1.8" fill="#FDA4AF" />
+          <ellipse cx="70.5" cy="38.5" rx="3" ry="1.8" fill="#FDA4AF" />
+          <path d="M55.5 41 Q60 45 64.5 41" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-appa': // 아빠 (짧은 머리에 넥타이를 맨 어른 남자)
+      return (
+        <g>
+          {/* Trousers & shoes */}
+          <rect x="44" y="88" width="13" height="17" rx="4" fill="#334155" stroke={STROKE} strokeWidth="2.6" />
+          <rect x="63" y="88" width="13" height="17" rx="4" fill="#334155" stroke={STROKE} strokeWidth="2.6" />
+          <ellipse cx="49" cy="107" rx="7.5" ry="3.5" fill="#1E293B" stroke={STROKE} strokeWidth="2" />
+          <ellipse cx="71" cy="107" rx="7.5" ry="3.5" fill="#1E293B" stroke={STROKE} strokeWidth="2" />
+          {/* Broad suit jacket torso */}
+          <path
+            d="M34 58 C34 51 44 49 60 49 C76 49 86 51 86 58 L89 90 H31 Z"
+            fill="#1D4ED8"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Crisp white dress shirt V-front */}
+          <polygon points="48,50 72,50 60,86" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Bright red necktie */}
+          <polygon points="56,53 64,53 62,59 58,59" fill="#DC2626" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="58,59 62,59 65,80 60,86 55,80" fill="#EF4444" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Shirt collar flaps */}
+          <polygon points="48,50 56,53 52,59" fill="#E0F2FE" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="72,50 64,53 68,59" fill="#E0F2FE" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          {/* Neck & ears */}
+          <rect x="54" y="43" width="12" height="9" rx="3" fill="#FED7AA" />
+          <circle cx="43.5" cy="33" r="4" fill="#FED7AA" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="76.5" cy="33" r="4" fill="#FED7AA" stroke={STROKE} strokeWidth="2.4" />
+          {/* Adult male face */}
+          <circle cx="60" cy="32" r="16" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          {/* Short neat dark hair */}
+          <path
+            d="M44 30 C43 18 50 13 61 13 C72 13 77 19 76 30 C71 23 65 21 56 22 C50 23 46 26 44 30 Z"
+            fill="#1E293B"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          {/* Eyebrows, eyes, warm grin */}
+          <line x1="50" y1="28.5" x2="56.5" y2="28.5" stroke="#1E293B" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="63.5" y1="28.5" x2="70" y2="28.5" stroke="#1E293B" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="53.5" cy="33" r="2.3" fill={STROKE} />
+          <circle cx="66.5" cy="33" r="2.3" fill={STROKE} />
+          <path d="M54.5 40 Q60 44.5 65.5 40" fill="none" stroke={STROKE} strokeWidth="2.4" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-halmeoni': // 할머니 (하얀 말아 올린 머리에 안경)
+      return (
+        <g>
+          {/* White/silver bun perched on top of head */}
+          <circle cx="60" cy="18" r="10.5" fill="#F1F5F9" stroke={STROKE} strokeWidth="2.8" />
+          <path d="M54 18 Q60 13 66 18" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+          {/* Cozy purple cardigan & cream shirt */}
+          <path
+            d="M30 102 C30 74 42 66 60 66 C78 66 90 74 90 102 Z"
+            fill="#A855F7"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {/* Cream inner blouse & pearl buttons */}
+          <path d="M51 66 H69 L66 102 H54 Z" fill="#FEF3C7" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="60" cy="76" r="2.3" fill="#FFFFFF" stroke={STROKE} strokeWidth="1.6" />
+          <circle cx="60" cy="86" r="2.3" fill="#FFFFFF" stroke={STROKE} strokeWidth="1.6" />
+          <circle cx="60" cy="96" r="2.3" fill="#FFFFFF" stroke={STROKE} strokeWidth="1.6" />
+          {/* Rounded shawl collar */}
+          <path d="M46 67 Q52 76 60 72 Q68 76 74 67" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Neck */}
+          <rect x="54" y="60" width="12" height="9" rx="3" fill="#FED7AA" />
+          {/* Soft silver hair framing head */}
+          <circle cx="60" cy="44" r="21" fill="#E2E8F0" stroke={STROKE} strokeWidth="3" />
+          {/* Grandmother face */}
+          <circle cx="60" cy="46" r="18" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          {/* Parted white bangs */}
+          <path
+            d="M42 44 C42 30 50 26 60 26 C70 26 78 30 78 44 C71 37 66 34 60 32 C54 34 49 37 42 44 Z"
+            fill="#F8FAFC"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          {/* Round eyeglasses (안경) */}
+          <circle cx="52" cy="46" r="6.5" fill="#FFFFFF" fillOpacity="0.65" stroke="#B45309" strokeWidth="2.6" />
+          <circle cx="68" cy="46" r="6.5" fill="#FFFFFF" fillOpacity="0.65" stroke="#B45309" strokeWidth="2.6" />
+          <line x1="58.5" y1="46" x2="61.5" y2="46" stroke="#B45309" strokeWidth="2.6" />
+          <line x1="42.5" y1="45" x2="45.5" y2="46" stroke="#B45309" strokeWidth="2.4" />
+          <line x1="74.5" y1="46" x2="77.5" y2="45" stroke="#B45309" strokeWidth="2.4" />
+          {/* Gentle smiling eyes behind glasses */}
+          <path d="M49.5 46 Q52 43.5 54.5 46" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M65.5 46 Q68 43.5 70.5 46" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          {/* Rosy cheeks & kind smile */}
+          <ellipse cx="47" cy="53" rx="3" ry="1.8" fill="#FDA4AF" />
+          <ellipse cx="73" cy="53" rx="3" ry="1.8" fill="#FDA4AF" />
+          <path d="M55 56 Q60 60.5 65 56" fill="none" stroke={STROKE} strokeWidth="2.3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-dongsaeng': // 동생 (어른보다 훨씬 작은 아이, 양갈래 머리, 곰 인형을 안은 모습)
+      return (
+        <g>
+          {/* Noticeably smaller child positioned lower in frame to emphasize small stature */}
+          <ellipse cx="60" cy="107" rx="28" ry="4.5" fill="#E2E8F0" />
+          {/* Pigtails (양갈래 머리) with bright red ribbons */}
+          <circle cx="38" cy="52" r="7.5" fill="#78350F" stroke={STROKE} strokeWidth="2.6" />
+          <circle cx="82" cy="52" r="7.5" fill="#78350F" stroke={STROKE} strokeWidth="2.6" />
+          <circle cx="44" cy="49" r="3" fill="#EF4444" stroke={STROKE} strokeWidth="1.6" />
+          <circle cx="76" cy="49" r="3" fill="#EF4444" stroke={STROKE} strokeWidth="1.6" />
+          {/* Tiny legs & sneakers */}
+          <rect x="49" y="94" width="8" height="10" rx="3.5" fill="#FED7AA" stroke={STROKE} strokeWidth="2.2" />
+          <rect x="63" y="94" width="8" height="10" rx="3.5" fill="#FED7AA" stroke={STROKE} strokeWidth="2.2" />
+          <ellipse cx="52" cy="105" rx="6" ry="3.2" fill="#EF4444" stroke={STROKE} strokeWidth="2" />
+          <ellipse cx="68" cy="105" rx="6" ry="3.2" fill="#EF4444" stroke={STROKE} strokeWidth="2" />
+          {/* Small child shirt & green overalls */}
+          <path
+            d="M44 74 C44 68 76 68 76 74 L78 96 H42 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M45 78 H75 L77 96 H43 Z"
+            fill="#22C55E"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <line x1="51" y1="71" x2="51" y2="80" stroke="#16A34A" strokeWidth="4" strokeLinecap="round" />
+          <line x1="69" y1="71" x2="69" y2="80" stroke="#16A34A" strokeWidth="4" strokeLinecap="round" />
+          {/* Child's round head */}
+          <circle cx="60" cy="54" r="14.5" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          <path
+            d="M45.5 52 C46 41 52 38 60 38 C68 38 74 41 74.5 52 C69 47 64 46 56 47 C51 48 48 49 45.5 52 Z"
+            fill="#78350F"
+            stroke={STROKE}
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="55" cy="55" r="2.2" fill={STROKE} />
+          <circle cx="65" cy="55" r="2.2" fill={STROKE} />
+          <ellipse cx="50.5" cy="59" rx="2.8" ry="1.6" fill="#FDA4AF" />
+          <ellipse cx="69.5" cy="59" rx="2.8" ry="1.6" fill="#FDA4AF" />
+          <path d="M56.5 61.5 Q60 65 63.5 61.5" fill="none" stroke={STROKE} strokeWidth="2.1" strokeLinecap="round" />
+          {/* Cute brown teddy bear hugged in front-right */}
+          <g transform="translate(65, 67)">
+            <circle cx="5" cy="5" r="4" fill="#B45309" stroke={STROKE} strokeWidth="2" />
+            <circle cx="19" cy="5" r="4" fill="#B45309" stroke={STROKE} strokeWidth="2" />
+            <ellipse cx="12" cy="23" rx="8.5" ry="9" fill="#B45309" stroke={STROKE} strokeWidth="2.2" />
+            <circle cx="12" cy="11" r="8.5" fill="#D97706" stroke={STROKE} strokeWidth="2.2" />
+            <ellipse cx="12" cy="13.5" rx="4" ry="3" fill="#FDE68A" />
+            <circle cx="9.2" cy="9.5" r="1.3" fill={STROKE} />
+            <circle cx="14.8" cy="9.5" r="1.3" fill={STROKE} />
+            <circle cx="12" cy="12.5" r="1.5" fill="#451A03" />
+          </g>
+          {/* Child's little hugging arm wrapped around teddy bear */}
+          <path d="M44 77 Q56 88 73 84" fill="none" stroke="#FED7AA" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M44 77 Q56 88 73 84" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-songarak': // 손가락 (검지 하나를 위로 편 손)
+      return (
+        <g>
+          {/* Subtle emphasis rays near the raised index fingertip */}
+          <line x1="36" y1="22" x2="29" y2="17" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="68" y1="22" x2="75" y2="17" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="52" y1="10" x2="52" y2="6" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" />
+          {/* Wrist & light-blue shirt cuff */}
+          <rect x="40" y="92" width="38" height="16" rx="6" fill="#38BDF8" stroke={STROKE} strokeWidth="3" />
+          {/* Main palm + tall straight index finger pointing upward */}
+          <path
+            d="M44 94 V56 L44 22 C44 16 59 16 59 22 V52 H84 C89 52 92 56 92 61 V78 C92 89 83 95 72 95 H44 Z"
+            fill="#FED7AA"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Fingernail on pointing index tip */}
+          <path d="M48 25 C48 21 55 21 55 25 V28 H48 Z" fill="#FFF7ED" stroke="#D97706" strokeWidth="1.8" />
+          {/* Three curled fingers on right side */}
+          <rect x="59" y="50" width="11" height="18" rx="5.5" fill="#FDBA74" stroke={STROKE} strokeWidth="2.8" />
+          <rect x="70" y="53" width="11" height="17" rx="5.5" fill="#FDBA74" stroke={STROKE} strokeWidth="2.8" />
+          <rect x="81" y="57" width="10.5" height="15" rx="5" fill="#FDBA74" stroke={STROKE} strokeWidth="2.8" />
+          {/* Thumb tucked across palm */}
+          <path
+            d="M36 74 C32 67 37 59 45 59 H60 C66 59 68 68 61 71 L47 74 C43 75 38 77 36 74 Z"
+            fill="#FED7AA"
+            stroke={STROKE}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </g>
+      );
+
+    case 'l3-bal': // 발 (발가락 다섯 개가 보이는 맨발)
+      return (
+        <g>
+          {/* Soft floor shadow */}
+          <ellipse cx="60" cy="104" rx="30" ry="6" fill="#E2E8F0" />
+          {/* Five clearly visible toes (big toe on left to pinky toe on right) */}
+          <ellipse cx="37" cy="29" rx="8.5" ry="11" transform="rotate(-10 37 29)" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="52" cy="28" rx="6.2" ry="9" transform="rotate(-3 52 28)" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="64.5" cy="31" rx="5.6" ry="8.2" transform="rotate(4 64.5 31)" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="76" cy="36" rx="5.2" ry="7.4" transform="rotate(10 76 36)" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="86" cy="44" rx="4.8" ry="6.5" transform="rotate(16 86 44)" fill="#FED7AA" stroke={STROKE} strokeWidth="2.8" />
+          {/* Tiny neat toenails on all 5 toes */}
+          <ellipse cx="36" cy="24" rx="4.5" ry="3.2" fill="#FFF7ED" stroke="#EA580C" strokeWidth="1.4" />
+          <ellipse cx="52" cy="23.5" rx="3.2" ry="2.4" fill="#FFF7ED" stroke="#EA580C" strokeWidth="1.3" />
+          <ellipse cx="65" cy="26.5" rx="2.8" ry="2.2" fill="#FFF7ED" stroke="#EA580C" strokeWidth="1.3" />
+          <ellipse cx="76.5" cy="32" rx="2.5" ry="2" fill="#FFF7ED" stroke="#EA580C" strokeWidth="1.3" />
+          <ellipse cx="86.8" cy="40.5" rx="2.2" ry="1.8" fill="#FFF7ED" stroke="#EA580C" strokeWidth="1.3" />
+          {/* Bare foot body & rounded heel */}
+          <path
+            d="M32 45 C32 37 46 35 60 39 C75 43 89 48 88 58 C87 69 78 75 76 86 C75 96 67 102 56 102 C44 102 38 94 38 83 C38 71 32 58 32 45 Z"
+            fill="#FED7AA"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Subtle arch & heel pad contour */}
+          <path d="M44 54 Q60 51 74 58" fill="none" stroke="#FDBA74" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="57" cy="87" rx="11" ry="8" fill="#FDBA74" opacity="0.55" />
         </g>
       );
 
