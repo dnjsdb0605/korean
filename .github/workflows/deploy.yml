@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - live   # 검수를 통과한 커밋만 live에 올려요. main(AI Studio 동기화)은 배포하지 않아요.
   workflow_dispatch:
 
 permissions:
