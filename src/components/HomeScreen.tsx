@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Play,
   Star,
+  Table2,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ interface HomeScreenProps {
   isAudioMuted: boolean;
   onToggleMute: () => void;
   onStartLevel: (level: LearningLevel) => void;
+  onOpenChart: () => void;
 }
 
 interface StageCardData {
@@ -86,6 +88,7 @@ export function HomeScreen({
   isAudioMuted,
   onToggleMute,
   onStartLevel,
+  onOpenChart,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
 
@@ -162,7 +165,7 @@ export function HomeScreen({
       </header>
 
       {/* Main Content Area — fits cleanly in 100dvh across mobile, tablet, desktop */}
-      <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col justify-between gap-4 overflow-y-auto px-4 py-4 sm:justify-center sm:gap-7 sm:px-8 sm:py-6">
+      <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col justify-between gap-4 overflow-y-auto px-4 py-4 sm:justify-center sm:gap-5 sm:px-8 sm:py-6">
         {/* Welcome Hero Card */}
         <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-5 card-tactile sm:p-7 md:flex-row md:items-center">
           <div className="flex flex-col gap-1.5 sm:gap-2">
@@ -292,6 +295,29 @@ export function HomeScreen({
               </motion.button>
             );
           })}
+        </section>
+
+        {/* Quiet Teacher Tools Section */}
+        <section
+          aria-label="선생님 도구"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3 sm:justify-start sm:gap-4 sm:pt-4"
+        >
+          <h2 className="text-xs font-semibold text-slate-500 sm:text-sm">
+            선생님 도구
+          </h2>
+          <button
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              playPopSound(isAudioMuted);
+              onOpenChart();
+            }}
+            className="flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/90 px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <Table2 className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <span>가나다표</span>
+            <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+          </button>
         </section>
       </main>
     </div>

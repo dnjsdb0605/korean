@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
 import { CompleteScreen } from './components/CompleteScreen';
+import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
 import { Level1Tracing } from './components/Level1Tracing';
 import { Level2Assembly } from './components/Level2Assembly';
@@ -116,6 +117,13 @@ export default function App() {
     startLevel(nextLevel);
   }, [appState.currentLevel, startLevel]);
 
+  const handleOpenChart = useCallback(() => {
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('chart');
+  }, []);
+
   const currentQuestion = questions[appState.questionIndex];
   const currentBatchimPuzzle = batchimPuzzles[appState.questionIndex];
 
@@ -127,6 +135,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onStartLevel={startLevel}
+        onOpenChart={handleOpenChart}
+      />
+    );
+  }
+
+  if (screen === 'chart') {
+    return (
+      <GanadaChart
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onGoHome={handleGoHome}
       />
     );
   }
