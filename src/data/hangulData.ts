@@ -46,10 +46,10 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 83 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 88 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
-  // ===== Level 1: 자음·모음 친해지기 (31 items) =====
+  // ===== Level 1: 자음·모음 친해지기 (36 items) =====
   { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
   { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
   { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
@@ -81,6 +81,11 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-i', level: 1, word: 'ㅣ', jamo: ['ㅣ'], emoji: '🦷', hintText: '이빨의 ㅣ' },
   { id: 'l1-ae', level: 1, word: 'ㅐ', jamo: ['ㅐ'], emoji: '🐜', hintText: '개미의 ㅐ' },
   { id: 'l1-e', level: 1, word: 'ㅔ', jamo: ['ㅔ'], emoji: '🦀', hintText: '게의 ㅔ' },
+  { id: 'l1-wa', level: 1, word: 'ㅘ', jamo: ['ㅘ'], emoji: '🍪', hintText: '과자의 ㅘ' },
+  { id: 'l1-wo', level: 1, word: 'ㅝ', jamo: ['ㅝ'], emoji: '🐒', hintText: '원숭이의 ㅝ' },
+  { id: 'l1-oe', level: 1, word: 'ㅚ', jamo: ['ㅚ'], emoji: '👽', hintText: '외계인의 ㅚ' },
+  { id: 'l1-wi', level: 1, word: 'ㅟ', jamo: ['ㅟ'], emoji: '👂', hintText: '귀의 ㅟ' },
+  { id: 'l1-ui', level: 1, word: 'ㅢ', jamo: ['ㅢ'], emoji: '🪑', hintText: '의자의 ㅢ' },
 
   // ===== Level 2: 글자 조립하기 (26 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
@@ -767,6 +772,115 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       [
         [0.76, 0.16],
         [0.76, 0.84],
+      ],
+    ],
+  },
+  ㅘ: {
+    jamo: 'ㅘ',
+    name: '와',
+    spokenText: '와. 과자의 와',
+    category: '모음',
+    sampleWord: '과자',
+    strokes: [
+      [
+        [0.36, 0.4],
+        [0.36, 0.62],
+      ],
+      [
+        [0.12, 0.66],
+        [0.6, 0.66],
+      ],
+      [
+        [0.72, 0.14],
+        [0.72, 0.86],
+      ],
+      [
+        [0.72, 0.48],
+        [0.9, 0.48],
+      ],
+    ],
+  },
+  ㅝ: {
+    jamo: 'ㅝ',
+    name: '워',
+    spokenText: '워. 원숭이의 워',
+    category: '모음',
+    sampleWord: '원숭이',
+    strokes: [
+      [
+        [0.1, 0.42],
+        [0.58, 0.42],
+      ],
+      [
+        [0.34, 0.42],
+        [0.34, 0.72],
+      ],
+      [
+        [0.6, 0.52],
+        [0.76, 0.52],
+      ],
+      [
+        [0.76, 0.14],
+        [0.76, 0.86],
+      ],
+    ],
+  },
+  ㅚ: {
+    jamo: 'ㅚ',
+    name: '외',
+    spokenText: '외. 외계인의 외',
+    category: '모음',
+    sampleWord: '외계인',
+    strokes: [
+      [
+        [0.38, 0.4],
+        [0.38, 0.62],
+      ],
+      [
+        [0.12, 0.66],
+        [0.64, 0.66],
+      ],
+      [
+        [0.76, 0.14],
+        [0.76, 0.86],
+      ],
+    ],
+  },
+  ㅟ: {
+    jamo: 'ㅟ',
+    name: '위',
+    spokenText: '위. 귀의 위',
+    category: '모음',
+    sampleWord: '귀',
+    strokes: [
+      [
+        [0.12, 0.42],
+        [0.64, 0.42],
+      ],
+      [
+        [0.38, 0.42],
+        [0.38, 0.72],
+      ],
+      [
+        [0.76, 0.14],
+        [0.76, 0.86],
+      ],
+    ],
+  },
+  ㅢ: {
+    jamo: 'ㅢ',
+    name: '의',
+    spokenText: '의. 의자의 의',
+    category: '모음',
+    sampleWord: '의자',
+    strokes: [
+      [
+        [0.12, 0.6],
+        [0.64, 0.6],
+      ],
+      [
+        [0.76, 0.14],
+        [0.76, 0.86],
       ],
     ],
   },
