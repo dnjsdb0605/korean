@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Volume2, CheckCircle2, HelpCircle, XCircle } from 'lucide-react';
+import { Volume2, CheckCircle2, HelpCircle, XCircle, Eye, EyeOff } from 'lucide-react';
 import { buildQuizChoices } from '../data/hangulData';
 import { WordItem } from '../types/app';
 import { playCorrectSound, playWrongSound, speakKorean, stopSpeaking } from '../utils/audio';
@@ -9,10 +9,18 @@ import { WordIllustration } from './WordIllustration';
 interface Level3QuizProps {
   item: WordItem;
   isAudioMuted: boolean;
+  hidePictures: boolean;
+  onToggleHidePictures: () => void;
   onSuccess: () => void;
 }
 
-export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
+export function Level3Quiz({
+  item,
+  isAudioMuted,
+  hidePictures,
+  onToggleHidePictures,
+  onSuccess,
+}: Level3QuizProps) {
   const choices = useMemo(() => buildQuizChoices(item), [item]);
   const advanceTimerRef = useRef<number | null>(null);
 
@@ -113,6 +121,24 @@ export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
             <HelpCircle className="h-4 w-4 text-amber-500" />
             <span>{showHint ? '힌트 숨기기' : '힌트 보기'}</span>
           </button>
+
+          <button
+            type="button"
+            aria-pressed={hidePictures}
+            onClick={onToggleHidePictures}
+            className={`flex min-h-[52px] items-center justify-center gap-1.5 rounded-2xl border px-4 py-2.5 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+              hidePictures
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            {hidePictures ? (
+              <Eye className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+            ) : (
+              <EyeOff className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            )}
+            <span>{hidePictures ? '그림 보이기' : '그림 숨기기'}</span>
+          </button>
         </div>
 
         {/* Visual emphasis for TTS unsupported / muted mode, or clear prompt */}
@@ -131,7 +157,9 @@ export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
           <p className="text-sm font-bold text-emerald-700 sm:text-base">힌트: {item.hintText}</p>
         ) : (
           <p className="text-sm font-medium text-slate-600">
-            소리를 잘 듣고 알맞은 그림·낱말 카드를 터치하세요
+            {hidePictures
+              ? '소리를 잘 듣고 알맞은 낱말 카드를 터치하세요'
+              : '소리를 잘 듣고 알맞은 그림·낱말 카드를 터치하세요'}
           </p>
         )}
       </div>
@@ -142,6 +170,7 @@ export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
           const isCorrectCard = solved && choice.id === item.id;
           const isTriedWrong = wrongIds.has(choice.id);
           const isShaking = shakingId === choice.id;
+          const showIllustration = !hidePictures || isCorrectCard;
 
           return (
             <motion.button
@@ -159,7 +188,11 @@ export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
                   : { x: 0, scale: 1 }
               }
               transition={{ duration: 0.36 }}
-              className={`relative flex min-h-[96px] flex-row items-center justify-between gap-4 rounded-3xl border-2 px-4 py-3 text-left transition-colors card-tactile sm:flex-col sm:justify-center sm:gap-3 sm:p-5 sm:text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+              className={`relative flex min-h-[96px] rounded-3xl border-2 px-4 py-3 transition-colors card-tactile sm:flex-col sm:justify-center sm:gap-3 sm:p-5 sm:text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+                showIllustration
+                  ? 'flex-row items-center justify-between gap-4 text-left'
+                  : 'flex-col items-center justify-center gap-2 text-center'
+              } ${
                 isCorrectCard
                   ? 'border-emerald-500 bg-emerald-50'
                   : isTriedWrong
@@ -167,18 +200,29 @@ export function Level3Quiz({ item, isAudioMuted, onSuccess }: Level3QuizProps) {
                   : 'border-slate-200 bg-white hover:border-emerald-400'
               }`}
             >
-              <div className="flex items-center gap-4 sm:flex-col sm:gap-3">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-slate-50/90 p-1.5 sm:h-32 sm:w-32 sm:p-2.5 md:h-36 md:w-36">
-                  <WordIllustration
-                    wordId={choice.id}
-                    label={choice.word}
-                    className="h-full w-full"
-                  />
+              {showIllustration ? (
+                <div className="flex items-center gap-4 sm:flex-col sm:gap-3">
+                  <motion.div
+                    initial={hidePictures && isCorrectCard ? { scale: 0.72, opacity: 0 } : false}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-slate-50/90 p-1.5 sm:h-32 sm:w-32 sm:p-2.5 md:h-36 md:w-36"
+                  >
+                    <WordIllustration
+                      wordId={choice.id}
+                      label={choice.word}
+                      className="h-full w-full"
+                    />
+                  </motion.div>
+                  <span className="font-display text-3xl text-slate-900 sm:text-4xl">
+                    {choice.word}
+                  </span>
                 </div>
-                <span className="font-display text-3xl text-slate-900 sm:text-4xl">
+              ) : (
+                <span className="font-display text-4xl text-slate-900 sm:text-5xl">
                   {choice.word}
                 </span>
-              </div>
+              )}
 
               {isCorrectCard && (
                 <div className="flex items-center gap-1 text-sm font-bold text-emerald-700 sm:mt-1">

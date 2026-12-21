@@ -85,6 +85,9 @@ export default function App() {
   const [records, setRecords] = useState<ActivityRecords>(
     () => initialProgress.records ?? createEmptyRecords()
   );
+  const [hideQuizPictures, setHideQuizPictures] = useState<boolean>(
+    initialProgress.hideQuizPictures ?? false
+  );
   const [screen, setScreen] = useState<ScreenView>('home');
   const [questions, setQuestions] = useState<WordItem[]>([]);
   const [batchimPuzzles, setBatchimPuzzles] = useState<BatchimPuzzle[]>([]);
@@ -104,7 +107,7 @@ export default function App() {
     };
   }, [clearQuestionAdvanceTimer]);
 
-  // Persist stars, clearedLevels, mute setting, bestMatchSeconds, and activity records to localStorage
+  // Persist stars, clearedLevels, mute setting, bestMatchSeconds, activity records, and quiz preference to localStorage
   useEffect(() => {
     saveProgress({
       stars: appState.stars,
@@ -112,8 +115,9 @@ export default function App() {
       isAudioMuted: appState.isAudioMuted,
       bestMatchSeconds,
       records,
+      hideQuizPictures,
     });
-  }, [appState.stars, appState.isAudioMuted, clearedLevels, bestMatchSeconds, records]);
+  }, [appState.stars, appState.isAudioMuted, clearedLevels, bestMatchSeconds, records, hideQuizPictures]);
 
   const startLevel = useCallback(
     (level: LearningLevel) => {
@@ -146,6 +150,10 @@ export default function App() {
       }
       return { ...prev, isAudioMuted: nextMuted };
     });
+  }, []);
+
+  const handleToggleHideQuizPictures = useCallback(() => {
+    setHideQuizPictures((prev) => !prev);
   }, []);
 
   const handleQuestionSuccess = useCallback(() => {
@@ -530,6 +538,8 @@ export default function App() {
                 <Level3Quiz
                   item={currentQuestion}
                   isAudioMuted={appState.isAudioMuted}
+                  hidePictures={hideQuizPictures}
+                  onToggleHidePictures={handleToggleHideQuizPictures}
                   onSuccess={handleQuestionSuccess}
                 />
               )}

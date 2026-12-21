@@ -87,6 +87,7 @@ export interface PersistedProgress {
   isAudioMuted: boolean;
   bestMatchSeconds?: number | null;
   records?: ActivityRecords;
+  hideQuizPictures?: boolean;
 }
 
 const DEFAULT_PROGRESS: PersistedProgress = {
@@ -100,6 +101,7 @@ const DEFAULT_PROGRESS: PersistedProgress = {
   isAudioMuted: false,
   bestMatchSeconds: null,
   records: createEmptyRecords(),
+  hideQuizPictures: false,
 };
 
 export function loadProgress(): PersistedProgress {
@@ -129,6 +131,8 @@ export function loadProgress(): PersistedProgress {
           ? Math.floor(parsed.bestMatchSeconds)
           : null,
       records: parseRecords(parsed.records),
+      hideQuizPictures:
+        typeof parsed.hideQuizPictures === 'boolean' ? parsed.hideQuizPictures : false,
     };
   } catch {
     return {
