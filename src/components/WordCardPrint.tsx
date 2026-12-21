@@ -11,7 +11,7 @@ interface WordCardPrintProps {
 }
 
 type CardScope = 'level2' | 'level3' | 'all';
-type CardDisplayMode = 'both' | 'pictureOnly';
+type CardDisplayMode = 'both' | 'pictureOnly' | 'wordOnly';
 
 const CARDS_PER_PAGE = 8;
 
@@ -129,16 +129,17 @@ export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
               })}
             </div>
 
-            {/* Display mode selector (2 buttons) */}
+            {/* Display mode selector (3 buttons) */}
             <div
               role="group"
               aria-label="카드 보기 방식 고르기"
-              className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1"
+              className="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1"
             >
               {(
                 [
                   { id: 'both', label: '그림+글자' },
                   { id: 'pictureOnly', label: '그림만' },
+                  { id: 'wordOnly', label: '글자만' },
                 ] as const
               ).map((opt) => {
                 const isActive = displayMode === opt.id;
@@ -162,7 +163,9 @@ export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
           </div>
 
           <p className="text-xs font-medium text-slate-500 sm:text-sm">
-            A4 한 장에 8장씩 나와요. 점선을 따라 잘라 쓰세요
+            {displayMode === 'wordOnly'
+              ? 'A4 한 장에 8장씩 나와요. 점선을 따라 잘라 쓰세요 · 글자만: 그림 없이 글자를 읽어 보아요'
+              : 'A4 한 장에 8장씩 나와요. 점선을 따라 잘라 쓰세요'}
           </p>
         </div>
       </header>
@@ -189,31 +192,47 @@ export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
                       key={item.id}
                       className="print-card flex min-h-[168px] flex-col items-center justify-between rounded-xl border-2 border-dashed border-slate-300 bg-white px-3 py-3.5 text-center sm:min-h-[215px] sm:px-4 sm:py-5 print:min-h-0 print:px-[4mm] print:py-[4mm]"
                     >
-                      <div className="flex flex-1 items-center justify-center">
-                        <WordIllustration
-                          wordId={item.id}
-                          label={item.word}
-                          className="h-24 w-24 sm:h-32 sm:w-32 print:h-[38mm] print:w-[38mm]"
-                        />
-                      </div>
-
-                      {displayMode === 'both' ? (
-                        <p
-                          className={`mt-2 font-display font-bold leading-none tracking-wide text-slate-900 whitespace-nowrap print:mt-[2mm] ${
-                            isLongWord
-                              ? 'text-2xl sm:text-3xl print:text-[24pt]'
-                              : 'text-3xl sm:text-4xl print:text-[28pt]'
-                          }`}
-                        >
-                          {item.word}
-                        </p>
-                      ) : (
-                        <div
-                          className="mt-3 flex h-10 w-[76%] items-end justify-center sm:h-12 print:mt-[2mm] print:h-[14mm]"
-                          aria-label="글자를 써 보는 빈 줄"
-                        >
-                          <div className="w-full border-b-2 border-slate-400" />
+                      {displayMode === 'wordOnly' ? (
+                        <div className="flex flex-1 items-center justify-center">
+                          <p
+                            className={`font-display font-bold leading-none tracking-wide text-slate-900 whitespace-nowrap ${
+                              isLongWord
+                                ? 'text-4xl print:text-[34pt]'
+                                : 'text-5xl print:text-[44pt]'
+                            }`}
+                          >
+                            {item.word}
+                          </p>
                         </div>
+                      ) : (
+                        <>
+                          <div className="flex flex-1 items-center justify-center">
+                            <WordIllustration
+                              wordId={item.id}
+                              label={item.word}
+                              className="h-24 w-24 sm:h-32 sm:w-32 print:h-[38mm] print:w-[38mm]"
+                            />
+                          </div>
+
+                          {displayMode === 'both' ? (
+                            <p
+                              className={`mt-2 font-display font-bold leading-none tracking-wide text-slate-900 whitespace-nowrap print:mt-[2mm] ${
+                                isLongWord
+                                  ? 'text-2xl sm:text-3xl print:text-[24pt]'
+                                  : 'text-3xl sm:text-4xl print:text-[28pt]'
+                              }`}
+                            >
+                              {item.word}
+                            </p>
+                          ) : (
+                            <div
+                              className="mt-3 flex h-10 w-[76%] items-end justify-center sm:h-12 print:mt-[2mm] print:h-[14mm]"
+                              aria-label="글자를 써 보는 빈 줄"
+                            >
+                              <div className="w-full border-b-2 border-slate-400" />
+                            </div>
+                          )}
+                        </>
                       )}
                     </article>
                   );
