@@ -7,6 +7,7 @@ import {
   Headphones,
   Layers,
   MessageCircle,
+  Pencil,
   PenLine,
   Play,
   Printer,
@@ -32,6 +33,7 @@ interface HomeScreenProps {
   onOpenCards: () => void;
   onOpenMimetic: () => void;
   onOpenSentence: () => void;
+  onOpenSpelling: () => void;
   onOpenRecords: () => void;
 }
 
@@ -108,6 +110,7 @@ export function HomeScreen({
   onOpenCards,
   onOpenMimetic,
   onOpenSentence,
+  onOpenSpelling,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
@@ -413,6 +416,20 @@ export function HomeScreen({
             >
               <PenLine className="h-4 w-4 text-violet-600" aria-hidden="true" />
               <span>문장 만들기</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenSpelling();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-rose-200/90 bg-rose-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <Pencil className="h-4 w-4 text-rose-600" aria-hidden="true" />
+              <span>바르게 쓰기</span>
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
           </div>

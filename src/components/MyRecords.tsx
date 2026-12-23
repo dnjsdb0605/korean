@@ -85,6 +85,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-violet-700',
     symbol: '글',
   },
+  {
+    key: 'spelling',
+    label: '바르게 쓰기',
+    accentBg: 'bg-rose-50',
+    accentText: 'text-rose-700',
+    symbol: '쓰',
+  },
 ];
 
 export function MyRecords({

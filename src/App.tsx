@@ -13,6 +13,7 @@ import { MatchingGame } from './components/MatchingGame';
 import { MimeticGame } from './components/MimeticGame';
 import { MyRecords } from './components/MyRecords';
 import { SentenceGame } from './components/SentenceGame';
+import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
 import { WordCardPrint } from './components/WordCardPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
@@ -290,6 +291,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'sentence', true));
   }, []);
 
+  const handleOpenSpelling = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('spelling');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleSpellingComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'spelling', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -316,6 +333,7 @@ export default function App() {
         onOpenCards={handleOpenCards}
         onOpenMimetic={handleOpenMimetic}
         onOpenSentence={handleOpenSentence}
+        onOpenSpelling={handleOpenSpelling}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -392,6 +410,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleSentenceComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'spelling') {
+    return (
+      <SpellingGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleSpellingComplete}
         onGoHome={handleGoHome}
       />
     );

@@ -10,6 +10,7 @@ export type ScreenView =
   | 'cards'
   | 'mimetic'
   | 'sentence'
+  | 'spelling'
   | 'records';
 
 export type ActivityKey =
@@ -20,7 +21,8 @@ export type ActivityKey =
   | 'match'
   | 'dictation'
   | 'mimetic'
-  | 'sentence';
+  | 'sentence'
+  | 'spelling';
 
 export interface ActivityRecords {
   stars: Record<ActivityKey, number>;

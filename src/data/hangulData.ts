@@ -1284,3 +1284,23 @@ export const SENTENCE_PUZZLES: SentencePuzzle[] = [
   { wordId: 'l3-halmeoni', parts: ['할머니께', '인사를', '드려요.'] },
   { wordId: 'l2-dal', parts: ['밤하늘에', '달이', '떠요.'] },
 ];
+
+export interface SpellingPuzzle {
+  wordId: string;
+  sentence: string;
+  answer: string;
+  wrong: string;
+}
+
+export const SPELLING_PUZZLES: SpellingPuzzle[] = [
+  { wordId: 'l2-chaek', sentence: '___ 두 권 있어요', answer: '책이', wrong: '채기' },
+  { wordId: 'l2-mun', sentence: '___ 살살 닫아요', answer: '문을', wrong: '무늘' },
+  { wordId: 'l2-nun', sentence: '하얀 ___ 내려요', answer: '눈이', wrong: '누니' },
+  { wordId: 'l2-bap', sentence: '___ 맛있게 먹어요', answer: '밥을', wrong: '바블' },
+  { wordId: 'l2-gom', sentence: '___ 꿀을 먹어요', answer: '곰이', wrong: '고미' },
+  { wordId: 'l2-san', sentence: '가족과 ___ 올라가요', answer: '산에', wrong: '사네' },
+  { wordId: 'l2-byeol', sentence: '밤하늘에 ___ 빛나요', answer: '별이', wrong: '벼리' },
+  { wordId: 'l3-subak', sentence: '시원한 ___ 먹어요', answer: '수박을', wrong: '수바글' },
+  { wordId: 'l3-yeonpil', sentence: '___ 뾰족하게 깎아요', answer: '연필을', wrong: '연피를' },
+  { wordId: 'l3-gongchaek', sentence: '___ 글씨를 써요', answer: '공책에', wrong: '공채게' },
+];
