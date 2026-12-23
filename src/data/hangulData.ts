@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 88 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 94 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (36 items) =====
@@ -115,7 +115,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-mul', level: 2, word: '물', jamo: ['ㅁ', 'ㅜ', 'ㄹ'], emoji: '💧', hintText: '목이 마를 때 컵에 따라 꿀꺽꿀꺽 마셔요' },
   { id: 'l2-gyul', level: 2, word: '귤', jamo: ['ㄱ', 'ㅠ', 'ㄹ'], emoji: '🍊', hintText: '주황색 껍질을 까서 먹는 새콤달콤한 겨울 과일이에요' },
 
-  // ===== Level 3: 낱말 맞추기 퀴즈 (26 items) =====
+  // ===== Level 3: 낱말 맞추기 퀴즈 (32 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
   { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
   { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
@@ -142,6 +142,12 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-dongsaeng', level: 3, word: '동생', jamo: ['ㄷ', 'ㅗ', 'ㅇ', 'ㅅ', 'ㅐ', 'ㅇ'], emoji: '🧒', hintText: '나보다 나이가 어리고 귀여운 가족이에요' },
   { id: 'l3-songarak', level: 3, word: '손가락', jamo: ['ㅅ', 'ㅗ', 'ㄴ', 'ㄱ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㄱ'], emoji: '☝️', hintText: '한쪽에 다섯 개씩 있어 물건을 잡거나 가리켜요' },
   { id: 'l3-bal', level: 3, word: '발', jamo: ['ㅂ', 'ㅏ', 'ㄹ'], emoji: '🦶', hintText: '다리 맨 아래에 있어 걸을 때 땅을 디뎌요' },
+  { id: 'l3-gangaji', level: 3, word: '강아지', jamo: ['ㄱ', 'ㅏ', 'ㅇ', 'ㅇ', 'ㅏ', 'ㅈ', 'ㅣ'], emoji: '🐶', hintText: '꼬리를 살랑살랑 흔들며 반겨 줘요' },
+  { id: 'l3-goyangi', level: 3, word: '고양이', jamo: ['ㄱ', 'ㅗ', 'ㅇ', 'ㅑ', 'ㅇ', 'ㅇ', 'ㅣ'], emoji: '🐱', hintText: '수염이 길고 살금살금 걸어요' },
+  { id: 'l3-saja', level: 3, word: '사자', jamo: ['ㅅ', 'ㅏ', 'ㅈ', 'ㅏ'], emoji: '🦁', hintText: '얼굴 둘레에 갈기가 멋지게 나 있어요' },
+  { id: 'l3-girin', level: 3, word: '기린', jamo: ['ㄱ', 'ㅣ', 'ㄹ', 'ㅣ', 'ㄴ'], emoji: '🦒', hintText: '목이 아주 길어서 높은 나뭇잎을 먹어요' },
+  { id: 'l3-penggwin', level: 3, word: '펭귄', jamo: ['ㅍ', 'ㅔ', 'ㅇ', 'ㄱ', 'ㅟ', 'ㄴ'], emoji: '🐧', hintText: '추운 곳에 살고 뒤뚱뒤뚱 걸어요' },
+  { id: 'l3-daramjwi', level: 3, word: '다람쥐', jamo: ['ㄷ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㅁ', 'ㅈ', 'ㅟ'], emoji: '🐿️', hintText: '볼에 도토리를 가득 넣어요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
@@ -1257,6 +1263,8 @@ export const MIMETIC_PUZZLES: MimeticPuzzle[] = [
   { wordId: 'l2-gong', answer: '데굴데굴', sentence: '공이 ___ 굴러가요' },
   { wordId: 'l2-nabi', answer: '팔랑팔랑', sentence: '나비가 ___ 날아요' },
   { wordId: 'l2-gicha', answer: '칙칙폭폭', sentence: '기차가 ___ 달려요' },
+  { wordId: 'l3-gangaji', answer: '멍멍', sentence: '강아지가 ___ 짖어요' },
+  { wordId: 'l3-goyangi', answer: '야옹', sentence: '고양이가 ___ 하고 울어요' },
 ];
 
 export interface SentencePuzzle {

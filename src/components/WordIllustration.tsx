@@ -793,6 +793,312 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
+    case 'l3-gangaji': // 강아지 (늘어진 갈색 귀와 혀)
+      return (
+        <g>
+          {/* Red puppy collar & yellow tag */}
+          <path d="M38 89 Q60 97 82 89 L80 99 Q60 107 40 99 Z" fill="#EF4444" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="60" cy="102" r="5" fill="#FACC15" stroke={STROKE} strokeWidth="2.4" />
+          {/* Droopy floppy brown ears */}
+          <path
+            d="M32 34 C16 36 11 58 15 76 C18 84 28 84 32 74 C35 66 36 48 36 38 Z"
+            fill="#92400E"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M88 34 C104 36 109 58 105 76 C102 84 92 84 88 74 C85 66 84 48 84 38 Z"
+            fill="#92400E"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Rounded golden-cream puppy head */}
+          <path
+            d="M32 38 C32 22 45 18 60 18 C75 18 88 22 88 38 C91 54 91 74 82 84 C75 91 45 91 38 84 C29 74 29 54 32 38 Z"
+            fill="#FDE68A"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Cute brown spot around left eye */}
+          <ellipse cx="44" cy="52" rx="12" ry="11" fill="#D97706" opacity="0.85" />
+          {/* Soft white muzzle */}
+          <ellipse cx="60" cy="70" rx="18" ry="13" fill="#FFFBEB" />
+          {/* Bright eyes */}
+          <circle cx="45" cy="52" r="4.5" fill={STROKE} />
+          <circle cx="75" cy="52" r="4.5" fill={STROKE} />
+          <circle cx="43.5" cy="50.5" r="1.5" fill="#FFFFFF" />
+          <circle cx="73.5" cy="50.5" r="1.5" fill="#FFFFFF" />
+          {/* Happy pink sticking-out tongue */}
+          <path
+            d="M53 74 C53 86 56 91 60 91 C64 91 67 86 67 74 Z"
+            fill="#F472B6"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <line x1="60" y1="75" x2="60" y2="85" stroke="#DB2777" strokeWidth="2" strokeLinecap="round" />
+          {/* Puppy mouth & dark brown nose */}
+          <path d="M49 71 Q54.5 77 60 72 Q65.5 77 71 71" fill="none" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <ellipse cx="60" cy="64" rx="7.5" ry="5.5" fill="#451A03" />
+          <ellipse cx="58" cy="62.5" rx="2" ry="1.2" fill="#FFFFFF" opacity="0.65" />
+        </g>
+      );
+
+    case 'l3-goyangi': // 고양이 (뾰족한 귀와 긴 수염)
+      return (
+        <g>
+          {/* Pointy triangular cat ears */}
+          <polygon points="24,52 24,18 50,34" fill="#F8FAFC" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <polygon points="29,44 29,26 44,35" fill="#FDA4AF" />
+          <polygon points="96,52 96,18 70,34" fill="#F8FAFC" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <polygon points="91,44 91,26 76,35" fill="#FDA4AF" />
+          {/* Rounded sleek cat head */}
+          <ellipse cx="60" cy="64" rx="37" ry="32" fill="#F8FAFC" stroke={STROKE} strokeWidth="3.2" />
+          {/* Forehead tabby stripes */}
+          <path d="M52 34 L54 44 M60 32 L60 45 M68 34 L66 44" stroke="#94A3B8" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Rosy cheeks */}
+          <ellipse cx="37" cy="69" rx="6" ry="3.8" fill="#FECDD3" />
+          <ellipse cx="83" cy="69" rx="6" ry="3.8" fill="#FECDD3" />
+          {/* Expressive cat eyes */}
+          <ellipse cx="45" cy="58" rx="4.5" ry="5.5" fill={STROKE} />
+          <ellipse cx="75" cy="58" rx="4.5" ry="5.5" fill={STROKE} />
+          <circle cx="43.5" cy="56" r="1.7" fill="#FFFFFF" />
+          <circle cx="73.5" cy="56" r="1.7" fill="#FFFFFF" />
+          {/* Tiny pink triangle nose & cute cat mouth */}
+          <polygon points="55,65 65,65 60,71" fill="#FB7185" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M51 76 Q55.5 81 60 75 Q64.5 81 69 76" fill="none" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Long unmistakable whiskers on both sides */}
+          <g stroke={STROKE} strokeWidth="2.8" strokeLinecap="round">
+            <line x1="10" y1="60" x2="34" y2="64" />
+            <line x1="8" y1="70" x2="33" y2="70" />
+            <line x1="11" y1="80" x2="34" y2="76" />
+            <line x1="110" y1="60" x2="86" y2="64" />
+            <line x1="112" y1="70" x2="87" y2="70" />
+            <line x1="109" y1="80" x2="86" y2="76" />
+          </g>
+        </g>
+      );
+
+    case 'l3-saja': // 사자 (둥근 갈기)
+      return (
+        <g>
+          {/* Big round scalloped orange-brown mane */}
+          {[
+            [60, 21], [78, 25], [93, 37], [100, 55],
+            [97, 74], [86, 90], [69, 98], [51, 98],
+            [34, 90], [23, 74], [20, 55], [27, 37], [42, 25],
+          ].map(([cx, cy], idx) => (
+            <circle key={idx} cx={cx} cy={cy} r="13.5" fill="#EA580C" stroke={STROKE} strokeWidth="3" />
+          ))}
+          <circle cx="60" cy="60" r="37" fill="#EA580C" />
+          {/* Small round golden ears tucked into mane */}
+          <circle cx="37" cy="37" r="9" fill="#FACC15" stroke={STROKE} strokeWidth="2.8" />
+          <circle cx="37" cy="37" r="4" fill="#FDBA74" />
+          <circle cx="83" cy="37" r="9" fill="#FACC15" stroke={STROKE} strokeWidth="2.8" />
+          <circle cx="83" cy="37" r="4" fill="#FDBA74" />
+          {/* Warm golden lion face */}
+          <circle cx="60" cy="61" r="28" fill="#FACC15" stroke={STROKE} strokeWidth="3.2" />
+          {/* Soft cream muzzle */}
+          <ellipse cx="60" cy="70" rx="14" ry="10.5" fill="#FEF9C3" />
+          {/* Eyes */}
+          <circle cx="48" cy="55" r="4.2" fill={STROKE} />
+          <circle cx="72" cy="55" r="4.2" fill={STROKE} />
+          <circle cx="46.8" cy="53.6" r="1.4" fill="#FFFFFF" />
+          <circle cx="70.8" cy="53.6" r="1.4" fill="#FFFFFF" />
+          {/* Rosy cheeks */}
+          <circle cx="40" cy="65" r="4" fill="#FCA5A5" opacity="0.65" />
+          <circle cx="80" cy="65" r="4" fill="#FCA5A5" opacity="0.65" />
+          {/* Lion triangle nose & friendly smile */}
+          <polygon points="53,64 67,64 60,71" fill="#78350F" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M52 75 Q56 79 60 74 Q64 79 68 75" fill="none" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'l3-girin': // 기린 (긴 목과 얼룩무늬와 작은 뿔)
+      return (
+        <g>
+          {/* Soft ground line */}
+          <ellipse cx="64" cy="105" rx="34" ry="5.5" fill="#DCFCE7" />
+          {/* Two little giraffe horns (ossicones) */}
+          <line x1="45" y1="26" x2="42" y2="15" stroke="#B45309" strokeWidth="3.6" strokeLinecap="round" />
+          <circle cx="41.5" cy="14" r="4" fill="#92400E" stroke={STROKE} strokeWidth="2.4" />
+          <line x1="56" y1="26" x2="58" y2="15" stroke="#B45309" strokeWidth="3.6" strokeLinecap="round" />
+          <circle cx="58.5" cy="14" r="4" fill="#92400E" stroke={STROKE} strokeWidth="2.4" />
+          {/* Leaf-shaped ears */}
+          <ellipse cx="64" cy="28" rx="8" ry="4" transform="rotate(-18 64 28)" fill="#FACC15" stroke={STROKE} strokeWidth="2.6" />
+          {/* Short brown spiky mane along back of long neck */}
+          <path
+            d="M58 34 L65 38 L60 44 L67 48 L63 54 L70 59 L66 65 L73 70 L69 76"
+            fill="none"
+            stroke="#92400E"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Long legs & body & very long slender neck */}
+          <path
+            d="M56 96 V104 M84 96 V104"
+            stroke="#92400E"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M42 36 L58 36 L70 76 C84 76 92 83 92 94 V103 H82 V95 H60 V103 H50 V84 L42 36 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Little swishing tail */}
+          <path d="M92 84 Q102 88 100 97" fill="none" stroke="#B45309" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="100" cy="98" r="3" fill="#78350F" />
+          {/* Giraffe brown spots along neck and body */}
+          <ellipse cx="52" cy="49" rx="4.5" ry="3.8" fill="#B45309" />
+          <ellipse cx="59" cy="60" rx="5" ry="4.2" fill="#B45309" />
+          <ellipse cx="55" cy="72" rx="5.2" ry="4.2" fill="#B45309" />
+          <ellipse cx="69" cy="83" rx="6" ry="4.8" fill="#B45309" />
+          <ellipse cx="82" cy="86" rx="4.8" ry="4.2" fill="#B45309" />
+          {/* Giraffe head & soft muzzle */}
+          <path
+            d="M24 38 C24 31 32 25 46 25 C56 25 61 30 61 37 C61 44 53 47 41 47 C30 47 24 44 24 38 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24 38 C24 34 29 31 35 31 C36 37 36 42 35 46 C28 46 24 43 24 38 Z"
+            fill="#FEF08A"
+          />
+          {/* Eye, nostril & gentle smile */}
+          <circle cx="46" cy="34" r="3.4" fill={STROKE} />
+          <circle cx="45" cy="32.8" r="1.2" fill="#FFFFFF" />
+          <circle cx="30" cy="37" r="1.8" fill="#78350F" />
+          <path d="M29 42 Q33 44.5 37 42" fill="none" stroke={STROKE} strokeWidth="2.2" strokeLinecap="round" />
+          {/* Small green leaf near mouth for scale */}
+          <path d="M12 24 Q20 26 22 33 Q14 33 12 24 Z" fill="#22C55E" stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'l3-penggwin': // 펭귄 (검은 몸에 흰 배와 노란 부리)
+      return (
+        <g>
+          {/* Icy snow ground */}
+          <ellipse cx="60" cy="103" rx="40" ry="8" fill="#E0F2FE" />
+          {/* Two yellow-orange webbed feet */}
+          <ellipse cx="44" cy="99" rx="12" ry="6" fill="#F59E0B" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="76" cy="99" rx="12" ry="6" fill="#F59E0B" stroke={STROKE} strokeWidth="2.8" />
+          {/* Left & right black flipper wings */}
+          <ellipse cx="22" cy="65" rx="9" ry="20" transform="rotate(22 22 65)" fill="#1E293B" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="98" cy="65" rx="9" ry="20" transform="rotate(-22 98 65)" fill="#1E293B" stroke={STROKE} strokeWidth="3" />
+          {/* Plump black penguin body */}
+          <path
+            d="M28 64 C28 32 40 17 60 17 C80 17 92 32 92 64 C92 86 80 98 60 98 C40 98 28 86 28 64 Z"
+            fill="#1E293B"
+            stroke={STROKE}
+            strokeWidth="3.2"
+          />
+          {/* Crisp white belly & heart-shaped face mask */}
+          <path
+            d="M38 68 C38 56 41 49 41 42 C41 33 47 29 53 31 C57 32 59 35 60 38 C61 35 63 32 67 31 C73 29 79 33 79 42 C79 49 82 56 82 68 C82 85 73 94 60 94 C47 94 38 85 38 68 Z"
+            fill="#FFFFFF"
+          />
+          {/* Cute dark eyes */}
+          <circle cx="48" cy="43" r="4" fill={STROKE} />
+          <circle cx="72" cy="43" r="4" fill={STROKE} />
+          <circle cx="46.8" cy="41.6" r="1.4" fill="#FFFFFF" />
+          <circle cx="70.8" cy="41.6" r="1.4" fill="#FFFFFF" />
+          {/* Rosy cheeks */}
+          <ellipse cx="42" cy="51" rx="4.5" ry="2.8" fill="#FDA4AF" opacity="0.8" />
+          <ellipse cx="78" cy="51" rx="4.5" ry="2.8" fill="#FDA4AF" opacity="0.8" />
+          {/* Bright yellow diamond beak */}
+          <polygon
+            points="60,45 71,52 60,60 49,52"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <line x1="51" y1="52" x2="69" y2="52" stroke="#D97706" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-daramjwi': // 다람쥐 (등의 줄무늬와 큰 꼬리와 도토리)
+      return (
+        <g>
+          {/* Soft ground shadow */}
+          <ellipse cx="62" cy="103" rx="34" ry="5.5" fill="#FEF3C7" />
+          {/* Huge fluffy curled squirrel tail on the right */}
+          <path
+            d="M72 88 C98 90 109 68 106 44 C103 24 89 15 76 22 C66 27 65 40 73 46 C79 50 85 45 86 38 C91 45 92 62 78 72 Z"
+            fill="#D97706"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Warm cream inner tail stripe */}
+          <path
+            d="M84 80 C97 73 102 52 96 34 C93 26 86 24 80 27"
+            fill="none"
+            stroke="#FDE68A"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          {/* Rounded squirrel body */}
+          <path
+            d="M38 66 C38 52 50 48 64 52 C77 56 83 70 81 86 C79 96 70 100 56 100 C43 100 38 92 38 80 Z"
+            fill="#D97706"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Cream belly */}
+          <ellipse cx="47" cy="80" rx="9" ry="15" fill="#FEF3C7" />
+          {/* Clear dark-brown & cream chipmunk/squirrel stripes down the back */}
+          <path d="M62 55 C71 61 75 73 74 88" fill="none" stroke="#451A03" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M56 58 C64 64 68 75 67 89" fill="none" stroke="#FEF3C7" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M51 62 C58 68 61 77 60 89" fill="none" stroke="#451A03" strokeWidth="3.2" strokeLinecap="round" />
+          {/* Back foot */}
+          <ellipse cx="52" cy="99" rx="11" ry="4.5" fill="#B45309" stroke={STROKE} strokeWidth="2.8" />
+          {/* Small perky ears */}
+          <ellipse cx="42" cy="27" rx="5.5" ry="9" transform="rotate(-12 42 27)" fill="#B45309" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="56" cy="27" rx="5.5" ry="9" transform="rotate(14 56 27)" fill="#D97706" stroke={STROKE} strokeWidth="2.8" />
+          <ellipse cx="56" cy="28" rx="2.6" ry="4.8" transform="rotate(14 56 28)" fill="#FDE68A" />
+          {/* Cute round head & chubby cheek */}
+          <ellipse cx="47" cy="45" rx="20" ry="17" fill="#D97706" stroke={STROKE} strokeWidth="3.2" />
+          <ellipse cx="38" cy="51" rx="8.5" ry="7" fill="#FDE68A" />
+          {/* Eye, little nose & smile */}
+          <circle cx="42" cy="42" r="3.8" fill={STROKE} />
+          <circle cx="40.8" cy="40.6" r="1.4" fill="#FFFFFF" />
+          <circle cx="28" cy="46" r="3" fill="#451A03" />
+          {/* Acorn held in front paws */}
+          <g>
+            {/* Acorn nut */}
+            <path
+              d="M17 75 C17 85 22 91 27 92 C32 91 37 85 37 75 Z"
+              fill="#F59E0B"
+              stroke={STROKE}
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            {/* Acorn cap & stem */}
+            <path d="M27 65 L27 61" stroke="#451A03" strokeWidth="3" strokeLinecap="round" />
+            <path
+              d="M15 74 C15 67 20 65 27 65 C34 65 39 67 39 74 Z"
+              fill="#78350F"
+              stroke={STROKE}
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+          </g>
+          {/* Little front paws hugging the acorn */}
+          <ellipse cx="37" cy="76" rx="6" ry="4" transform="rotate(-15 37 76)" fill="#B45309" stroke={STROKE} strokeWidth="2.4" />
+        </g>
+      );
+
     // ===== LEVEL 2: 글자 조립하기 (26) =====
     case 'l2-sagwa': // 사과
       return (
