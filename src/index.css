@@ -263,6 +263,11 @@
     line-height: 1 !important;
   }
 
+  .worksheet-cell-char-consonant {
+    font-size: 21.7mm !important;
+    line-height: 1 !important;
+  }
+
   .worksheet-cell-char-dark {
     color: #0f172a !important;
   }

@@ -111,7 +111,22 @@ function buildWordGridCells(word: string): GridCellData[] {
   return [...row1, ...row2];
 }
 
-function WorksheetCell({ cell, compact }: { cell: GridCellData; compact?: boolean }) {
+type CellVariant = 'consonant' | 'vowel' | 'word';
+
+function WorksheetCell({
+  cell,
+  variant,
+}: {
+  cell: GridCellData;
+  variant: CellVariant;
+}) {
+  const sizeClass =
+    variant === 'consonant'
+      ? 'worksheet-cell-char-consonant text-[34px] sm:text-[50px] md:text-[67px]'
+      : variant === 'vowel'
+      ? 'text-2xl sm:text-4xl md:text-[48px]'
+      : 'text-xl sm:text-4xl md:text-[46px]';
+
   return (
     <div className="worksheet-cell relative flex aspect-square items-center justify-center border-r border-b border-slate-400 bg-white select-none">
       <span
@@ -124,11 +139,7 @@ function WorksheetCell({ cell, compact }: { cell: GridCellData; compact?: boolea
       />
       {cell.char && (
         <span
-          className={`worksheet-cell-char relative z-10 font-sans font-medium leading-none ${
-            compact
-              ? 'text-xl sm:text-4xl md:text-[46px]'
-              : 'text-2xl sm:text-4xl md:text-[48px]'
-          } ${
+          className={`worksheet-cell-char relative z-10 font-sans font-medium leading-none ${sizeClass} ${
             cell.tone === 'dark'
               ? 'worksheet-cell-char-dark text-slate-900'
               : 'worksheet-cell-char-light text-[#CBD5E1]'
@@ -227,8 +238,8 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
             <span>처음으로</span>
           </button>
 
-          <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-            <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl md:text-3xl">
+          <div className="flex min-w-0 flex-1 flex-col items-center justify-center px-1.5 text-center sm:px-2">
+            <h1 className="font-display text-base leading-tight text-slate-900 whitespace-nowrap sm:text-2xl md:text-3xl">
               따라 쓰기 학습지
             </h1>
             <p className="text-xs font-medium text-slate-500 tabular-nums sm:text-sm">
@@ -374,7 +385,11 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
                           className="worksheet-jamo-row grid w-full grid-cols-8 border-t border-l border-slate-400"
                         >
                           {cells.map((cell, cellIdx) => (
-                            <WorksheetCell key={cellIdx} cell={cell} />
+                            <WorksheetCell
+                              key={cellIdx}
+                              cell={cell}
+                              variant={category === 'consonants' ? 'consonant' : 'vowel'}
+                            />
                           ))}
                         </div>
                       );
@@ -398,7 +413,7 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
                           </div>
                           <div className="worksheet-word-grid grid flex-1 grid-cols-7 border-t border-l border-slate-400">
                             {cells.map((cell, cellIdx) => (
-                              <WorksheetCell key={cellIdx} cell={cell} compact />
+                              <WorksheetCell key={cellIdx} cell={cell} variant="word" />
                             ))}
                           </div>
                         </div>
