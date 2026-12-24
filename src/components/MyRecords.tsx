@@ -99,6 +99,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-teal-700',
     symbol: '반',
   },
+  {
+    key: 'counter',
+    label: '세는 말',
+    accentBg: 'bg-indigo-50',
+    accentText: 'text-indigo-700',
+    symbol: '셈',
+  },
 ];
 
 export function MyRecords({

@@ -1401,3 +1401,23 @@ export const OPPOSITE_PUZZLES: OppositePuzzle[] = [
   { id: 'width', left: '넓다', right: '좁다', choices: ['좁다', '차갑다', '느리다'] },
   { id: 'speed', left: '빠르다', right: '느리다', choices: ['느리다', '어둡다', '많다'] },
 ];
+
+export interface CounterPuzzle {
+  wordId: string;
+  sentence: string;
+  answer: string;
+  choices: string[];
+}
+
+export const COUNTER_PUZZLES: CounterPuzzle[] = [
+  { wordId: 'l2-chaek', sentence: '책이 한 ___ 있어요', answer: '권', choices: ['권', '마리', '그루'] },
+  { wordId: 'l3-yeonpil', sentence: '연필이 한 ___ 있어요', answer: '자루', choices: ['자루', '대', '명'] },
+  { wordId: 'l3-gangaji', sentence: '강아지가 한 ___ 있어요', answer: '마리', choices: ['마리', '권', '채'] },
+  { wordId: 'l3-namu', sentence: '나무가 한 ___ 있어요', answer: '그루', choices: ['그루', '명', '잔'] },
+  { wordId: 'l3-jadongcha', sentence: '자동차가 한 ___ 지나가요', answer: '대', choices: ['대', '벌', '마리'] },
+  { wordId: 'l2-ot', sentence: '옷을 한 ___ 샀어요', answer: '벌', choices: ['벌', '그릇', '대'] },
+  { wordId: 'l2-bap', sentence: '밥을 한 ___ 먹어요', answer: '그릇', choices: ['그릇', '자루', '그루'] },
+  { wordId: 'l2-mul', sentence: '물을 한 ___ 마셔요', answer: '잔', choices: ['잔', '채', '권'] },
+  { wordId: 'l2-jip', sentence: '집이 한 ___ 있어요', answer: '채', choices: ['채', '벌', '자루'] },
+  { wordId: 'l3-dongsaeng', sentence: '동생이 한 ___ 있어요', answer: '명', choices: ['명', '그릇', '벌'] },
+];

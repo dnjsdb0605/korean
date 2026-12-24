@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
 import { CompleteScreen } from './components/CompleteScreen';
+import { CounterGame } from './components/CounterGame';
 import { DictationGame } from './components/DictationGame';
 import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
@@ -324,6 +325,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'opposite', true));
   }, []);
 
+  const handleOpenCounter = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('counter');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleCounterComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'counter', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -352,6 +369,7 @@ export default function App() {
         onOpenSentence={handleOpenSentence}
         onOpenSpelling={handleOpenSpelling}
         onOpenOpposite={handleOpenOpposite}
+        onOpenCounter={handleOpenCounter}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -450,6 +468,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleOppositeComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'counter') {
+    return (
+      <CounterGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleCounterComplete}
         onGoHome={handleGoHome}
       />
     );

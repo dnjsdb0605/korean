@@ -13,6 +13,7 @@ export const ACTIVITY_KEYS: ActivityKey[] = [
   'sentence',
   'spelling',
   'opposite',
+  'counter',
 ];
 
 export function getTodayDateString(): string {
@@ -36,6 +37,7 @@ export function createEmptyRecords(): ActivityRecords {
       sentence: 0,
       spelling: 0,
       opposite: 0,
+      counter: 0,
     },
     rounds: {
       l1: 0,
@@ -48,6 +50,7 @@ export function createEmptyRecords(): ActivityRecords {
       sentence: 0,
       spelling: 0,
       opposite: 0,
+      counter: 0,
     },
     todayDate: '',
     todayRounds: 0,

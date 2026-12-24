@@ -5,6 +5,7 @@ import {
   BarChart3,
   CheckCircle2,
   ChevronRight,
+  Hash,
   Headphones,
   Layers,
   MessageCircle,
@@ -36,6 +37,7 @@ interface HomeScreenProps {
   onOpenSentence: () => void;
   onOpenSpelling: () => void;
   onOpenOpposite: () => void;
+  onOpenCounter: () => void;
   onOpenRecords: () => void;
 }
 
@@ -114,6 +116,7 @@ export function HomeScreen({
   onOpenSentence,
   onOpenSpelling,
   onOpenOpposite,
+  onOpenCounter,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
@@ -447,6 +450,20 @@ export function HomeScreen({
             >
               <ArrowLeftRight className="h-4 w-4 text-teal-600" aria-hidden="true" />
               <span>반대말 짝</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenCounter();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-indigo-200/90 bg-indigo-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <Hash className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+              <span>세는 말</span>
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
           </div>
