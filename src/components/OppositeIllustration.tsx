@@ -433,14 +433,16 @@ function renderOppositeIllustration(id: string, side: 'left' | 'right'): React.R
               <line x1="12" y1="72" x2="32" y2="72" stroke="#38BDF8" strokeWidth="3.6" strokeLinecap="round" />
               {/* Leaping white bunny running right */}
               <circle cx="43" cy="63" r="6" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.6" />
-              {/* Swept-back bunny ears */}
-              <ellipse cx="66" cy="34" rx="14" ry="5" transform="rotate(-24 66 34)" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
-              <ellipse cx="66" cy="34" rx="8" ry="2.5" transform="rotate(-24 66 34)" fill="#FDA4AF" />
+              {/* Two long swept-back bunny ears anchored behind the head */}
+              <ellipse cx="71" cy="31" rx="16" ry="4.8" transform="rotate(28 71 31)" fill="#F8FAFC" stroke={STROKE} strokeWidth="2.8" />
+              <ellipse cx="70" cy="31" rx="10" ry="2.2" transform="rotate(28 70 31)" fill="#FECDD3" />
+              <ellipse cx="70" cy="38" rx="16" ry="5" transform="rotate(14 70 38)" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
+              <ellipse cx="69" cy="38" rx="10" ry="2.4" transform="rotate(14 69 38)" fill="#FDA4AF" />
               {/* Stretched leaping body & legs */}
               <ellipse cx="66" cy="62" rx="21" ry="13" transform="rotate(-10 66 62)" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
               <ellipse cx="48" cy="76" rx="11" ry="4.5" transform="rotate(-26 48 76)" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
               <ellipse cx="89" cy="69" rx="11" ry="4.5" transform="rotate(18 89 69)" fill="#FFFFFF" stroke={STROKE} strokeWidth="2.8" />
-              {/* Bunny head */}
+              {/* Bunny head (drawn after ears so ear bases tuck behind the head) */}
               <circle cx="88" cy="48" r="13" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
               <circle cx="92" cy="46" r="2.6" fill={STROKE} />
               <circle cx="100" cy="49" r="2.2" fill="#FB7185" />

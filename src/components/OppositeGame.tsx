@@ -315,7 +315,7 @@ export function OppositeGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-between gap-3 py-1 sm:justify-center sm:gap-5"
+                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
               >
                 {/* Side-by-Side Opposite Picture Pair Card */}
                 <div className="grid w-full max-w-lg grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-3xl border-2 border-slate-200 bg-white px-3 py-4 text-center card-tactile sm:gap-4 sm:px-6 sm:py-6">
@@ -324,7 +324,7 @@ export function OppositeGame({
                     <OppositeIllustration
                       id={currentPuzzle.id}
                       side="left"
-                      className="h-24 w-24 sm:h-36 sm:w-36"
+                      className="h-32 w-32 sm:h-36 sm:w-36"
                     />
                     <span className="inline-flex min-h-[44px] min-w-[78px] items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-1 font-display text-2xl text-slate-900 whitespace-nowrap sm:min-h-[52px] sm:min-w-[104px] sm:text-3xl">
                       {currentPuzzle.left}
@@ -344,7 +344,7 @@ export function OppositeGame({
                     <OppositeIllustration
                       id={currentPuzzle.id}
                       side="right"
-                      className="h-24 w-24 sm:h-36 sm:w-36"
+                      className="h-32 w-32 sm:h-36 sm:w-36"
                     />
                     <span
                       className={`inline-flex min-h-[44px] min-w-[78px] items-center justify-center rounded-xl border-2 px-3 py-1 font-display text-2xl transition-colors whitespace-nowrap sm:min-h-[52px] sm:min-w-[104px] sm:text-3xl ${
