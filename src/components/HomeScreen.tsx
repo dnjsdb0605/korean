@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  ArrowLeftRight,
   BarChart3,
   CheckCircle2,
   ChevronRight,
@@ -34,6 +35,7 @@ interface HomeScreenProps {
   onOpenMimetic: () => void;
   onOpenSentence: () => void;
   onOpenSpelling: () => void;
+  onOpenOpposite: () => void;
   onOpenRecords: () => void;
 }
 
@@ -111,6 +113,7 @@ export function HomeScreen({
   onOpenMimetic,
   onOpenSentence,
   onOpenSpelling,
+  onOpenOpposite,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeTile, setActiveTile] = useState<string | null>(null);
@@ -430,6 +433,20 @@ export function HomeScreen({
             >
               <Pencil className="h-4 w-4 text-rose-600" aria-hidden="true" />
               <span>바르게 쓰기</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenOpposite();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-teal-200/90 bg-teal-50/70 px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <ArrowLeftRight className="h-4 w-4 text-teal-600" aria-hidden="true" />
+              <span>반대말 짝</span>
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
           </div>

@@ -12,6 +12,7 @@ import { Level4Batchim } from './components/Level4Batchim';
 import { MatchingGame } from './components/MatchingGame';
 import { MimeticGame } from './components/MimeticGame';
 import { MyRecords } from './components/MyRecords';
+import { OppositeGame } from './components/OppositeGame';
 import { SentenceGame } from './components/SentenceGame';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
@@ -307,6 +308,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'spelling', true));
   }, []);
 
+  const handleOpenOpposite = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('opposite');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleOppositeComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'opposite', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -334,6 +351,7 @@ export default function App() {
         onOpenMimetic={handleOpenMimetic}
         onOpenSentence={handleOpenSentence}
         onOpenSpelling={handleOpenSpelling}
+        onOpenOpposite={handleOpenOpposite}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -421,6 +439,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleSpellingComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'opposite') {
+    return (
+      <OppositeGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleOppositeComplete}
         onGoHome={handleGoHome}
       />
     );

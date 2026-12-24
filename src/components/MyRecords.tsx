@@ -92,6 +92,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-rose-700',
     symbol: '쓰',
   },
+  {
+    key: 'opposite',
+    label: '반대말 짝',
+    accentBg: 'bg-teal-50',
+    accentText: 'text-teal-700',
+    symbol: '반',
+  },
 ];
 
 export function MyRecords({

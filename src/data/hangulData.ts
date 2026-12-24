@@ -1381,3 +1381,23 @@ export const SPELLING_PUZZLES: SpellingPuzzle[] = [
   { wordId: 'l3-yeonpil', sentence: '___ 뾰족하게 깎아요', answer: '연필을', wrong: '연피를' },
   { wordId: 'l3-gongchaek', sentence: '___ 글씨를 써요', answer: '공책에', wrong: '공채게' },
 ];
+
+export interface OppositePuzzle {
+  id: string;
+  left: string;
+  right: string;
+  choices: string[];
+}
+
+export const OPPOSITE_PUZZLES: OppositePuzzle[] = [
+  { id: 'size', left: '크다', right: '작다', choices: ['작다', '길다', '높다'] },
+  { id: 'length', left: '길다', right: '짧다', choices: ['짧다', '무겁다', '많다'] },
+  { id: 'amount', left: '많다', right: '적다', choices: ['적다', '낮다', '느리다'] },
+  { id: 'height', left: '높다', right: '낮다', choices: ['낮다', '가볍다', '좁다'] },
+  { id: 'weight', left: '무겁다', right: '가볍다', choices: ['가볍다', '짧다', '닫다'] },
+  { id: 'door', left: '열다', right: '닫다', choices: ['닫다', '차갑다', '적다'] },
+  { id: 'heat', left: '뜨겁다', right: '차갑다', choices: ['차갑다', '넓다', '낮다'] },
+  { id: 'light', left: '밝다', right: '어둡다', choices: ['어둡다', '짧다', '가볍다'] },
+  { id: 'width', left: '넓다', right: '좁다', choices: ['좁다', '차갑다', '느리다'] },
+  { id: 'speed', left: '빠르다', right: '느리다', choices: ['느리다', '어둡다', '많다'] },
+];
