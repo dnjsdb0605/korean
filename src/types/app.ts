@@ -13,6 +13,7 @@ export type ScreenView =
   | 'spelling'
   | 'opposite'
   | 'counter'
+  | 'worksheet'
   | 'records';
 
 export type ActivityKey =

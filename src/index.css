@@ -163,4 +163,111 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+
+  .worksheet-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .worksheet-sheet + .worksheet-sheet {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .worksheet-page-header {
+    height: 9mm !important;
+    margin-bottom: 3.5mm !important;
+    padding-bottom: 1.5mm !important;
+    border-bottom: 0.75pt solid #94a3b8 !important;
+  }
+
+  .worksheet-jamo-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3mm !important;
+  }
+
+  .worksheet-word-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 5.5mm !important;
+  }
+
+  .worksheet-jamo-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    display: grid !important;
+    grid-template-columns: repeat(8, 22mm) !important;
+    width: auto !important;
+    border-top: 0.75pt solid #64748b !important;
+    border-left: 0.75pt solid #64748b !important;
+  }
+
+  .worksheet-word-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4.5mm !important;
+    width: auto !important;
+  }
+
+  .worksheet-word-pic {
+    width: 26mm !important;
+    height: 26mm !important;
+    flex-shrink: 0 !important;
+  }
+
+  .worksheet-word-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 22mm) !important;
+    width: auto !important;
+    border-top: 0.75pt solid #64748b !important;
+    border-left: 0.75pt solid #64748b !important;
+  }
+
+  .worksheet-cell {
+    width: 22mm !important;
+    height: 22mm !important;
+    box-sizing: border-box !important;
+    border-right: 0.75pt solid #64748b !important;
+    border-bottom: 0.75pt solid #64748b !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .worksheet-guide-h {
+    border-top: 0.5pt dashed #d8e0ea !important;
+  }
+
+  .worksheet-guide-v {
+    border-left: 0.5pt dashed #d8e0ea !important;
+  }
+
+  .worksheet-cell-char {
+    font-family: var(--font-sans) !important;
+    font-size: 15.5mm !important;
+    line-height: 1 !important;
+  }
+
+  .worksheet-cell-char-dark {
+    color: #0f172a !important;
+  }
+
+  .worksheet-cell-char-light {
+    color: #CBD5E1 !important;
+  }
 }

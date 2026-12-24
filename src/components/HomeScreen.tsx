@@ -5,6 +5,7 @@ import {
   BarChart3,
   CheckCircle2,
   ChevronRight,
+  FileText,
   Hash,
   Headphones,
   Layers,
@@ -33,6 +34,7 @@ interface HomeScreenProps {
   onOpenMatch: () => void;
   onOpenDictation: () => void;
   onOpenCards: () => void;
+  onOpenWorksheet: () => void;
   onOpenMimetic: () => void;
   onOpenSentence: () => void;
   onOpenSpelling: () => void;
@@ -112,6 +114,7 @@ export function HomeScreen({
   onOpenMatch,
   onOpenDictation,
   onOpenCards,
+  onOpenWorksheet,
   onOpenMimetic,
   onOpenSentence,
   onOpenSpelling,
@@ -503,6 +506,20 @@ export function HomeScreen({
             >
               <Printer className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <span>낱말 카드 인쇄</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playPopSound(isAudioMuted);
+                onOpenWorksheet();
+              }}
+              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/90 px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <FileText className="h-4 w-4 text-slate-500" aria-hidden="true" />
+              <span>따라 쓰기 학습지</span>
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
           </div>

@@ -18,6 +18,7 @@ import { SentenceGame } from './components/SentenceGame';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
 import { WordCardPrint } from './components/WordCardPrint';
+import { WorksheetPrint } from './components/WorksheetPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
 import {
   ActivityKey,
@@ -261,6 +262,14 @@ export default function App() {
     setScreen('cards');
   }, [clearQuestionAdvanceTimer]);
 
+  const handleOpenWorksheet = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('worksheet');
+  }, [clearQuestionAdvanceTimer]);
+
   const handleOpenMimetic = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -365,6 +374,7 @@ export default function App() {
         onOpenMatch={handleOpenMatch}
         onOpenDictation={handleOpenDictation}
         onOpenCards={handleOpenCards}
+        onOpenWorksheet={handleOpenWorksheet}
         onOpenMimetic={handleOpenMimetic}
         onOpenSentence={handleOpenSentence}
         onOpenSpelling={handleOpenSpelling}
@@ -423,6 +433,15 @@ export default function App() {
   if (screen === 'cards') {
     return (
       <WordCardPrint
+        isAudioMuted={appState.isAudioMuted}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'worksheet') {
+    return (
+      <WorksheetPrint
         isAudioMuted={appState.isAudioMuted}
         onGoHome={handleGoHome}
       />
