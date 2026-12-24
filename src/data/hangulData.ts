@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 94 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 102 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (36 items) =====
@@ -87,7 +87,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-wi', level: 1, word: 'ㅟ', jamo: ['ㅟ'], emoji: '👂', hintText: '귀의 ㅟ' },
   { id: 'l1-ui', level: 1, word: 'ㅢ', jamo: ['ㅢ'], emoji: '🪑', hintText: '의자의 ㅢ' },
 
-  // ===== Level 2: 글자 조립하기 (26 items, CV + 받침) =====
+  // ===== Level 2: 글자 조립하기 (31 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
   { id: 'l2-nabi', level: 2, word: '나비', jamo: ['ㄴ', 'ㅏ'], emoji: '🦋', hintText: '예쁜 날개로 팔랑팔랑 날아요' },
   { id: 'l2-ori', level: 2, word: '오리', jamo: ['ㅇ', 'ㅗ'], emoji: '🦆', hintText: '연못에서 꽥꽥 헤엄쳐요' },
@@ -114,8 +114,13 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-bap', level: 2, word: '밥', jamo: ['ㅂ', 'ㅏ', 'ㅂ'], emoji: '🍚', hintText: '따뜻하고 하얀 쌀을 숟가락으로 떠먹어요' },
   { id: 'l2-mul', level: 2, word: '물', jamo: ['ㅁ', 'ㅜ', 'ㄹ'], emoji: '💧', hintText: '목이 마를 때 컵에 따라 꿀꺽꿀꺽 마셔요' },
   { id: 'l2-gyul', level: 2, word: '귤', jamo: ['ㄱ', 'ㅠ', 'ㄹ'], emoji: '🍊', hintText: '주황색 껍질을 까서 먹는 새콤달콤한 겨울 과일이에요' },
+  { id: 'l2-baem', level: 2, word: '뱀', jamo: ['ㅂ', 'ㅐ', 'ㅁ'], emoji: '🐍', hintText: '다리가 없고 몸이 길어서 스르르 기어가요' },
+  { id: 'l2-keop', level: 2, word: '컵', jamo: ['ㅋ', 'ㅓ', 'ㅂ'], emoji: '☕', hintText: '물이나 우유를 따라 마실 때 써요' },
+  { id: 'l2-jip', level: 2, word: '집', jamo: ['ㅈ', 'ㅣ', 'ㅂ'], emoji: '🏠', hintText: '우리 가족이 함께 사는 곳이에요' },
+  { id: 'l2-ot', level: 2, word: '옷', jamo: ['ㅇ', 'ㅗ', 'ㅅ'], emoji: '👕', hintText: '아침에 갈아입고 학교에 가요' },
+  { id: 'l2-bit', level: 2, word: '빗', jamo: ['ㅂ', 'ㅣ', 'ㅅ'], emoji: '🪮', hintText: '헝클어진 머리를 가지런히 정리해요' },
 
-  // ===== Level 3: 낱말 맞추기 퀴즈 (32 items) =====
+  // ===== Level 3: 낱말 맞추기 퀴즈 (35 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
   { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
   { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
@@ -148,6 +153,9 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-girin', level: 3, word: '기린', jamo: ['ㄱ', 'ㅣ', 'ㄹ', 'ㅣ', 'ㄴ'], emoji: '🦒', hintText: '목이 아주 길어서 높은 나뭇잎을 먹어요' },
   { id: 'l3-penggwin', level: 3, word: '펭귄', jamo: ['ㅍ', 'ㅔ', 'ㅇ', 'ㄱ', 'ㅟ', 'ㄴ'], emoji: '🐧', hintText: '추운 곳에 살고 뒤뚱뒤뚱 걸어요' },
   { id: 'l3-daramjwi', level: 3, word: '다람쥐', jamo: ['ㄷ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㅁ', 'ㅈ', 'ㅟ'], emoji: '🐿️', hintText: '볼에 도토리를 가득 넣어요' },
+  { id: 'l3-janggap', level: 3, word: '장갑', jamo: ['ㅈ', 'ㅏ', 'ㅇ', 'ㄱ', 'ㅏ', 'ㅂ'], emoji: '🧤', hintText: '추운 겨울에 손을 따뜻하게 해 줘요' },
+  { id: 'l3-beoseot', level: 3, word: '버섯', jamo: ['ㅂ', 'ㅓ', 'ㅅ', 'ㅓ', 'ㅅ'], emoji: '🍄', hintText: '숲속에서 우산처럼 생긴 모양으로 자라요' },
+  { id: 'l3-robot', level: 3, word: '로봇', jamo: ['ㄹ', 'ㅗ', 'ㅂ', 'ㅗ', 'ㅅ'], emoji: '🤖', hintText: '사람처럼 움직이는 똑똑한 기계예요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
@@ -1190,6 +1198,66 @@ export const ASSEMBLY_CONFIGS: Record<string, AssemblyPuzzleConfig> = {
     correctJamo: 'ㅠ',
     choices: ['ㅜ', 'ㅠ', 'ㅗ', 'ㅛ'],
   },
+  'l2-baem': {
+    wordId: 'l2-baem',
+    targetSyllable: '뱀',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅂ', role: '초성' },
+      { value: 'ㅐ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅁ',
+    choices: ['ㄱ', 'ㅁ', 'ㅇ', 'ㄹ'],
+  },
+  'l2-keop': {
+    wordId: 'l2-keop',
+    targetSyllable: '컵',
+    highlightIndex: 0,
+    slots: [
+      { value: null, role: '초성' },
+      { value: 'ㅓ', role: '중성' },
+      { value: 'ㅂ', role: '종성' },
+    ],
+    correctJamo: 'ㅋ',
+    choices: ['ㅋ', 'ㄱ', 'ㅁ', 'ㅎ'],
+  },
+  'l2-jip': {
+    wordId: 'l2-jip',
+    targetSyllable: '집',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅈ', role: '초성' },
+      { value: 'ㅣ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅂ',
+    choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅇ'],
+  },
+  'l2-ot': {
+    wordId: 'l2-ot',
+    targetSyllable: '옷',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅇ', role: '초성' },
+      { value: 'ㅗ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅅ',
+    choices: ['ㄱ', 'ㅁ', 'ㅅ', 'ㄹ'],
+  },
+  'l2-bit': {
+    wordId: 'l2-bit',
+    targetSyllable: '빗',
+    highlightIndex: 0,
+    slots: [
+      { value: 'ㅂ', role: '초성' },
+      { value: 'ㅣ', role: '중성' },
+      { value: null, role: '종성' },
+    ],
+    correctJamo: 'ㅅ',
+    choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'],
+  },
 };
 
 export function shuffleArray<T>(items: T[]): T[] {
@@ -1238,6 +1306,15 @@ export const BATCHIM_PUZZLES: BatchimPuzzle[] = [
   { wordId: 'l2-bap', syllableIndex: 0, answer: 'ㅂ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅅ'] },
   { wordId: 'l2-mul', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'] },
   { wordId: 'l2-gyul', syllableIndex: 0, answer: 'ㄹ', choices: ['ㄱ', 'ㄹ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l2-baem', syllableIndex: 0, answer: 'ㅁ', choices: ['ㄱ', 'ㄹ', 'ㅁ', 'ㅇ'] },
+  { wordId: 'l3-eomma', syllableIndex: 0, answer: 'ㅁ', choices: ['ㄴ', 'ㄹ', 'ㅁ', 'ㅂ'] },
+  { wordId: 'l2-keop', syllableIndex: 0, answer: 'ㅂ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l2-jip', syllableIndex: 0, answer: 'ㅂ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅇ'] },
+  { wordId: 'l3-janggap', syllableIndex: 1, answer: 'ㅂ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅅ'] },
+  { wordId: 'l2-ot', syllableIndex: 0, answer: 'ㅅ', choices: ['ㄱ', 'ㄹ', 'ㅁ', 'ㅅ'] },
+  { wordId: 'l2-bit', syllableIndex: 0, answer: 'ㅅ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'] },
+  { wordId: 'l3-beoseot', syllableIndex: 1, answer: 'ㅅ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅅ'] },
+  { wordId: 'l3-robot', syllableIndex: 1, answer: 'ㅅ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'] },
 ];
 
 export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {

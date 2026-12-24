@@ -10,7 +10,7 @@ const STROKE = '#334155';
 
 function renderIllustration(wordId: string): React.ReactNode {
   switch (wordId) {
-    // ===== LEVEL 3: 낱말 퀴즈 (26) =====
+    // ===== LEVEL 3: 낱말 퀴즈 (35) =====
     case 'l3-namu': // 나무
       return (
         <g>
@@ -1099,7 +1099,141 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
-    // ===== LEVEL 2: 글자 조립하기 (26) =====
+    case 'l3-janggap': // 장갑 (따뜻한 겨울 털장갑 한 쌍)
+      return (
+        <g>
+          {/* Back right mitten tilted slightly */}
+          <g transform="rotate(14 78 62)">
+            {/* Thumb */}
+            <path
+              d="M60 58 C50 56 46 64 52 71 L62 74 Z"
+              fill="#DC2626"
+              stroke={STROKE}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            {/* Main mitten body */}
+            <path
+              d="M58 54 C58 32 70 24 82 24 C94 24 102 34 102 52 V80 H58 Z"
+              fill="#EF4444"
+              stroke={STROKE}
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+            />
+            {/* Knitted cream cuff */}
+            <rect x="55" y="78" width="50" height="16" rx="6" fill="#FEF3C7" stroke={STROKE} strokeWidth="3" />
+            <line x1="67" y1="79" x2="67" y2="93" stroke="#D97706" strokeWidth="2.2" />
+            <line x1="80" y1="79" x2="80" y2="93" stroke="#D97706" strokeWidth="2.2" />
+            <line x1="93" y1="79" x2="93" y2="93" stroke="#D97706" strokeWidth="2.2" />
+            {/* Cozy knit stripe */}
+            <path d="M61 65 H99" stroke="#FDE047" strokeWidth="4.5" strokeLinecap="round" />
+          </g>
+
+          {/* Front left mitten tilted slightly */}
+          <g transform="rotate(-12 42 62)">
+            {/* Thumb */}
+            <path
+              d="M60 58 C70 56 74 64 68 71 L58 74 Z"
+              fill="#DC2626"
+              stroke={STROKE}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            {/* Main mitten body */}
+            <path
+              d="M18 52 C18 34 26 24 38 24 C50 24 62 32 62 54 V80 H18 Z"
+              fill="#F87171"
+              stroke={STROKE}
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+            />
+            {/* Cozy knit stripe & snowflake dot */}
+            <path d="M21 65 H59" stroke="#FDE047" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx="40" cy="46" r="5" fill="#FFFFFF" opacity="0.9" />
+            {/* Knitted cream cuff */}
+            <rect x="15" y="78" width="50" height="16" rx="6" fill="#FEF3C7" stroke={STROKE} strokeWidth="3" />
+            <line x1="27" y1="79" x2="27" y2="93" stroke="#D97706" strokeWidth="2.2" />
+            <line x1="40" y1="79" x2="40" y2="93" stroke="#D97706" strokeWidth="2.2" />
+            <line x1="53" y1="79" x2="53" y2="93" stroke="#D97706" strokeWidth="2.2" />
+          </g>
+        </g>
+      );
+
+    case 'l3-beoseot': // 버섯 (빨간 갓에 흰 점무늬가 있는 우산 모양 버섯)
+      return (
+        <g>
+          {/* Grass ground */}
+          <ellipse cx="60" cy="100" rx="40" ry="9" fill="#BBF7D0" />
+          {/* Plump cream mushroom stem */}
+          <path
+            d="M44 60 H76 L80 94 C80 100 72 103 60 103 C48 103 40 100 40 94 Z"
+            fill="#FFFBEB"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Subtle underside gills shadow */}
+          <ellipse cx="60" cy="62" rx="41" ry="10" fill="#FEF3C7" stroke={STROKE} strokeWidth="2.8" />
+          {/* Bright red umbrella mushroom cap */}
+          <path
+            d="M16 62 C16 32 34 18 60 18 C86 18 104 32 104 62 Q60 54 16 62 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Crisp white polka dots on cap */}
+          <circle cx="40" cy="37" r="7.5" fill="#FFFFFF" />
+          <circle cx="63" cy="29" r="6.5" fill="#FFFFFF" />
+          <circle cx="82" cy="42" r="7" fill="#FFFFFF" />
+          <circle cx="30" cy="51" r="4.5" fill="#FFFFFF" />
+          <circle cx="61" cy="48" r="5" fill="#FFFFFF" />
+          {/* Little green grass blades at base */}
+          <path d="M32 100 Q28 91 22 93" fill="none" stroke="#16A34A" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M88 100 Q92 91 98 93" fill="none" stroke="#16A34A" strokeWidth="3.2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-robot': // 로봇 (안테나와 버튼이 있는 귀여운 로봇)
+      return (
+        <g>
+          {/* Antenna */}
+          <line x1="60" y1="26" x2="60" y2="15" stroke={STROKE} strokeWidth="3.4" strokeLinecap="round" />
+          <circle cx="60" cy="13" r="5.5" fill="#FACC15" stroke={STROKE} strokeWidth="2.6" />
+          {/* Side ear bolts */}
+          <rect x="24" y="37" width="8" height="14" rx="3" fill="#F59E0B" stroke={STROKE} strokeWidth="2.6" />
+          <rect x="88" y="37" width="8" height="14" rx="3" fill="#F59E0B" stroke={STROKE} strokeWidth="2.6" />
+          {/* Rounded square metal head */}
+          <rect x="31" y="25" width="58" height="36" rx="11" fill="#38BDF8" stroke={STROKE} strokeWidth="3.2" />
+          {/* Visor screen & bright yellow eyes */}
+          <rect x="38" y="32" width="44" height="16" rx="6" fill="#0F172A" />
+          <circle cx="49" cy="40" r="4.5" fill="#FACC15" />
+          <circle cx="71" cy="40" r="4.5" fill="#FACC15" />
+          {/* Friendly segmented smile */}
+          <rect x="48" y="52" width="24" height="5" rx="2.5" fill="#E0F2FE" stroke={STROKE} strokeWidth="2" />
+          {/* Neck */}
+          <rect x="52" y="61" width="16" height="6" fill="#94A3B8" stroke={STROKE} strokeWidth="2.4" />
+          {/* Arms & rounded claw hands */}
+          <path d="M31 73 H18 V86" fill="none" stroke="#94A3B8" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M31 73 H18 V86" fill="none" stroke={STROKE} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="18" cy="89" r="5.5" fill="#F59E0B" stroke={STROKE} strokeWidth="2.6" />
+          <path d="M89 73 H102 V86" fill="none" stroke="#94A3B8" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M89 73 H102 V86" fill="none" stroke={STROKE} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="102" cy="89" r="5.5" fill="#F59E0B" stroke={STROKE} strokeWidth="2.6" />
+          {/* Legs & sturdy robot feet */}
+          <rect x="42" y="96" width="11" height="10" rx="3" fill="#64748B" stroke={STROKE} strokeWidth="2.6" />
+          <rect x="67" y="96" width="11" height="10" rx="3" fill="#64748B" stroke={STROKE} strokeWidth="2.6" />
+          {/* Rectangular robot chest body */}
+          <rect x="33" y="66" width="54" height="32" rx="9" fill="#60A5FA" stroke={STROKE} strokeWidth="3.2" />
+          {/* Chest control panel with 3 bright buttons */}
+          <rect x="42" y="73" width="36" height="18" rx="5" fill="#E0F2FE" stroke={STROKE} strokeWidth="2.4" />
+          <circle cx="50" cy="82" r="3.8" fill="#EF4444" />
+          <circle cx="60" cy="82" r="3.8" fill="#FACC15" />
+          <circle cx="70" cy="82" r="3.8" fill="#22C55E" />
+        </g>
+      );
+
+    // ===== LEVEL 2: 글자 조립하기 (31) =====
     case 'l2-sagwa': // 사과
       return (
         <g>
@@ -1668,6 +1802,188 @@ function renderIllustration(wordId: string): React.ReactNode {
           />
           <line x1="84" y1="76" x2="77" y2="95" stroke="#FEF3C7" strokeWidth="2" strokeLinecap="round" />
           <line x1="84" y1="76" x2="91" y2="95" stroke="#FEF3C7" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l2-baem': // 뱀 (길고 구불구불한 초록 뱀)
+      return (
+        <g>
+          {/* Soft ground shadow */}
+          <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCFCE7" />
+          {/* Coiled S-shaped green snake body (thick outline + bright fill) */}
+          <path
+            d="M94 94 C106 94 106 78 90 76 L34 74 C16 74 16 54 34 54 H74 C88 54 88 38 72 36 H46"
+            fill="none"
+            stroke={STROKE}
+            strokeWidth="22"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M94 94 C106 94 106 78 90 76 L34 74 C16 74 16 54 34 54 H74 C88 54 88 38 72 36 H46"
+            fill="none"
+            stroke="#22C55E"
+            strokeWidth="15.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Yellow-lime dorsal spots along the snake body */}
+          <circle cx="62" cy="54" r="3.5" fill="#BEF264" />
+          <circle cx="42" cy="54" r="3.5" fill="#BEF264" />
+          <circle cx="44" cy="74" r="3.5" fill="#BEF264" />
+          <circle cx="64" cy="75" r="3.5" fill="#BEF264" />
+          <circle cx="84" cy="76" r="3.5" fill="#BEF264" />
+          {/* Tapered tail tip */}
+          <path d="M92 94 L106 98" stroke="#16A34A" strokeWidth="6" strokeLinecap="round" />
+          {/* Tiny forked red tongue */}
+          <path d="M22 38 L10 38 M13 38 L8 33 M13 38 L8 43" fill="none" stroke="#EF4444" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Friendly rounded snake head */}
+          <ellipse cx="38" cy="36" rx="18" ry="14" fill="#4ADE80" stroke={STROKE} strokeWidth="3.2" />
+          {/* Big bright eye & rosy cheek */}
+          <circle cx="33" cy="33" r="4.8" fill="#FFFFFF" stroke={STROKE} strokeWidth="2" />
+          <circle cx="32" cy="33" r="2.4" fill={STROKE} />
+          <ellipse cx="42" cy="40" rx="3.5" ry="2.2" fill="#FCA5A5" opacity="0.8" />
+        </g>
+      );
+
+    case 'l2-keop': // 컵 (손잡이가 있는 빈 머그컵 — '물'과 뚜렷이 구별)
+      return (
+        <g>
+          {/* Soft table shadow */}
+          <ellipse cx="55" cy="100" rx="34" ry="7" fill="#E2E8F0" />
+          {/* Sturdy C-shaped handle on the right */}
+          <path
+            d="M80 44 H92 C102 44 106 52 106 62 C106 72 102 80 92 80 H80"
+            fill="none"
+            stroke={STROKE}
+            strokeWidth="12"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M80 44 H92 C102 44 106 52 106 62 C106 72 102 80 92 80 H80"
+            fill="none"
+            stroke="#FB923C"
+            strokeWidth="6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Warm orange ceramic mug body */}
+          <path
+            d="M22 34 H84 V84 C84 93 74 98 53 98 C32 98 22 93 22 84 Z"
+            fill="#FB923C"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Clean white decorative band on mug */}
+          <rect x="23.5" y="55" width="59" height="16" fill="#FFF7ED" />
+          <circle cx="53" cy="63" r="5" fill="#FACC15" stroke="#D97706" strokeWidth="1.8" />
+          {/* Empty open top rim showing clean hollow interior (no liquid) */}
+          <ellipse cx="53" cy="34" rx="31" ry="9" fill="#FFF7ED" stroke={STROKE} strokeWidth="3.2" />
+          <ellipse cx="53" cy="35" rx="24" ry="5.5" fill="#FED7AA" />
+        </g>
+      );
+
+    case 'l2-jip': // 집 (빨간 지붕과 굴뚝, 창문이 있는 따뜻한 집)
+      return (
+        <g>
+          {/* Green lawn */}
+          <ellipse cx="60" cy="103" rx="46" ry="7" fill="#BBF7D0" />
+          {/* Brick chimney */}
+          <rect x="76" y="20" width="14" height="24" rx="2.5" fill="#EA580C" stroke={STROKE} strokeWidth="2.8" />
+          {/* House walls */}
+          <rect x="24" y="52" width="72" height="50" rx="4" fill="#FEF3C7" stroke={STROKE} strokeWidth="3.2" />
+          {/* Bright red triangular roof */}
+          <polygon
+            points="12,56 60,16 108,56"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Cozy wooden door */}
+          <path
+            d="M35 102 V72 C35 66 41 62 47 62 C53 62 59 66 59 72 V102 Z"
+            fill="#B45309"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <circle cx="53" cy="84" r="2.8" fill="#FDE047" />
+          {/* Bright blue window with cross panes */}
+          <rect x="67" y="65" width="21" height="21" rx="3.5" fill="#7DD3FC" stroke={STROKE} strokeWidth="2.6" />
+          <line x1="77.5" y1="65" x2="77.5" y2="86" stroke={STROKE} strokeWidth="2.2" />
+          <line x1="67" y1="75.5" x2="88" y2="75.5" stroke={STROKE} strokeWidth="2.2" />
+        </g>
+      );
+
+    case 'l2-ot': // 옷 (깔끔한 파란 반팔 티셔츠)
+      return (
+        <g>
+          {/* Bright blue short-sleeve T-shirt body */}
+          <path
+            d="M42 22 C48 32 72 32 78 22 L106 36 L98 58 L84 52 V98 H36 V52 L22 58 L14 36 Z"
+            fill="#38BDF8"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* Yellow ribbed round neckline */}
+          <path
+            d="M42 22 C48 33 72 33 78 22 C74 37 46 37 42 22 Z"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          {/* Yellow sleeve & bottom hem stripes */}
+          <line x1="17" y1="49" x2="25" y2="53" stroke="#FEF08A" strokeWidth="4" strokeLinecap="round" />
+          <line x1="103" y1="49" x2="95" y2="53" stroke="#FEF08A" strokeWidth="4" strokeLinecap="round" />
+          <line x1="38" y1="90" x2="82" y2="90" stroke="#0284C7" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Cheerful yellow star motif on chest */}
+          <polygon
+            points="60,46 63.5,54 72,54.8 65.5,60.5 67.5,69 60,64.5 52.5,69 54.5,60.5 48,54.8 56.5,54"
+            fill="#FACC15"
+            stroke={STROKE}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+        </g>
+      );
+
+    case 'l2-bit': // 빗 (살이 또렷한 보라색 머리빗)
+      return (
+        <g transform="rotate(-32 60 60)">
+          {/* Evenly spaced comb teeth */}
+          {[22, 31, 40, 49, 58, 67, 76, 85, 94].map((x) => (
+            <rect
+              key={x}
+              x={x}
+              y="56"
+              width="5"
+              height="27"
+              rx="2.5"
+              fill="#E9D5FF"
+              stroke={STROKE}
+              strokeWidth="2.2"
+            />
+          ))}
+          {/* Smooth rounded purple comb spine */}
+          <rect
+            x="14"
+            y="38"
+            width="92"
+            height="21"
+            rx="10"
+            fill="#A855F7"
+            stroke={STROKE}
+            strokeWidth="3.2"
+          />
+          {/* Glossy highlight & decorative dots along spine */}
+          <line x1="26" y1="45" x2="62" y2="45" stroke="#DDD6FE" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="88" cy="48.5" r="3.5" fill="#FDE047" />
+          <circle cx="98" cy="48.5" r="2.5" fill="#FDE047" />
         </g>
       );
 
