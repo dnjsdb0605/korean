@@ -7,6 +7,7 @@ import { CounterGame } from './components/CounterGame';
 import { DictationGame } from './components/DictationGame';
 import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
+import { HonorificGame } from './components/HonorificGame';
 import { Level1Tracing } from './components/Level1Tracing';
 import { Level2Assembly } from './components/Level2Assembly';
 import { Level3Quiz } from './components/Level3Quiz';
@@ -351,6 +352,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'counter', true));
   }, []);
 
+  const handleOpenHonorific = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('honorific');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleHonorificComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'honorific', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -381,6 +398,7 @@ export default function App() {
         onOpenSpelling={handleOpenSpelling}
         onOpenOpposite={handleOpenOpposite}
         onOpenCounter={handleOpenCounter}
+        onOpenHonorific={handleOpenHonorific}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -499,6 +517,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleCounterComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'honorific') {
+    return (
+      <HonorificGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleHonorificComplete}
         onGoHome={handleGoHome}
       />
     );

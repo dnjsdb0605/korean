@@ -13,6 +13,7 @@ export type ScreenView =
   | 'spelling'
   | 'opposite'
   | 'counter'
+  | 'honorific'
   | 'worksheet'
   | 'records';
 
@@ -27,7 +28,8 @@ export type ActivityKey =
   | 'sentence'
   | 'spelling'
   | 'opposite'
-  | 'counter';
+  | 'counter'
+  | 'honorific';
 
 export interface ActivityRecords {
   stars: Record<ActivityKey, number>;

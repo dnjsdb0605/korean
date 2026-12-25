@@ -1421,3 +1421,24 @@ export const COUNTER_PUZZLES: CounterPuzzle[] = [
   { wordId: 'l2-jip', sentence: '집이 한 ___ 있어요', answer: '채', choices: ['채', '벌', '자루'] },
   { wordId: 'l3-dongsaeng', sentence: '동생이 한 ___ 있어요', answer: '명', choices: ['명', '그릇', '벌'] },
 ];
+
+export interface HonorificPuzzle {
+  id: string;
+  wordId: string;
+  sentence: string;
+  plain: string;
+  polite: string;
+}
+
+export const HONORIFIC_PUZZLES: HonorificPuzzle[] = [
+  { id: 'jinji', wordId: 'l3-halmeoni', sentence: '할머니, ___ 드세요', plain: '밥', polite: '진지' },
+  { id: 'malsseum', wordId: 'l3-appa', sentence: '아버지 ___ 잘 들어요', plain: '말을', polite: '말씀을' },
+  { id: 'seongham', wordId: 'l3-halmeoni', sentence: '할머니, ___ 어떻게 되세요?', plain: '이름이', polite: '성함이' },
+  { id: 'yeonse', wordId: 'l3-halmeoni', sentence: '우리 할머니는 ___ 많으세요', plain: '나이가', polite: '연세가' },
+  { id: 'saengsin', wordId: 'l3-halmeoni', sentence: '오늘은 할머니 ___', plain: '생일이에요', polite: '생신이에요' },
+  { id: 'daek', wordId: 'l3-halmeoni', sentence: '주말에 할머니 ___ 가요', plain: '집에', polite: '댁에' },
+  { id: 'deuseyo', wordId: 'l3-eomma', sentence: '어머니께서 사과를 ___', plain: '먹어요', polite: '드세요' },
+  { id: 'jumuseyo', wordId: 'l3-appa', sentence: '아버지께서 방에서 ___', plain: '자요', polite: '주무세요' },
+  { id: 'gyeseyo', wordId: 'l3-halmeoni', sentence: '할머니께서 집에 ___', plain: '있어요', polite: '계세요' },
+  { id: 'deuryeoyo', wordId: 'l3-eomma', sentence: '어머니께 꽃을 ___', plain: '줘요', polite: '드려요' },
+];

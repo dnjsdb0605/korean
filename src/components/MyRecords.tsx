@@ -107,6 +107,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-indigo-700',
     symbol: '셈',
   },
+  {
+    key: 'honorific',
+    label: '높임말',
+    accentBg: 'bg-pink-50',
+    accentText: 'text-pink-700',
+    symbol: '높',
+  },
 ];
 
 export function MyRecords({

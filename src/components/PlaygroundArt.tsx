@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -274,6 +274,13 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <rect x="28" y="39" width="70" height="22" rx="6" fill={YELLOW} {...thin} />
           <rect x="18" y="16" width="74" height="22" rx="6" fill={ORANGE} {...thin} />
           <path d="M84 16v22M90 39v22M94 62v22" {...thin} />
+        </>
+      )}
+      {name === 'honorific' && (
+        <>
+          <Pic id="l3-halmeoni" x={0} y={18} size={78} />
+          <path d="M66 6h40a11 11 0 0 1 11 11v16a11 11 0 0 1-11 11H82L70 54V44h-4a11 11 0 0 1-11-11V17A11 11 0 0 1 66 6Z" fill="#fff" {...thin} />
+          <text x="86" y="33" textAnchor="middle" fontSize="23" fill={INK} className="font-display">진지</text>
         </>
       )}
     </svg>

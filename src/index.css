@@ -54,6 +54,7 @@
 .zone-spelling { --z: #ffb3bf; --z-edge: #dd7f8f; --z-deep: #b4234a; }
 .zone-opposite { --z: #7fdcc5; --z-edge: #4bb096; --z-deep: #0b6b57; }
 .zone-counter { --z: #b3c4ff; --z-edge: #8296de; --z-deep: #3548c0; }
+.zone-honorific { --z: #f7a8d8; --z-edge: #cf76ae; --z-deep: #9c2a73; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 
