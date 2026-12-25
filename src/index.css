@@ -176,6 +176,8 @@
 /* 첫 자음 찾기: 화면 높이에 맞춰 자음 블록과 그림 크기를 줄여요 */
 .initial-block { --s: clamp(76px, 15dvh, 148px); width: var(--s); height: var(--s); padding-top: calc(var(--s) * 0.05); border-radius: calc(var(--s) * 0.2); font-size: calc(var(--s) * 0.74); }
 .initial-pic { --s: min(clamp(72px, 14dvh, 128px), 22vw); width: var(--s); height: var(--s); }
+/* 짧은 글 읽기: 낮은 화면에서는 그림을 줄여 보기까지 한눈에 보이게 해요 */
+.reading-pic { --s: clamp(52px, calc(22dvh - 80px), 96px); width: var(--s); height: var(--s); }
 .match-back { border-color: transparent; background: #2f6fe4; box-shadow: 0 5px 0 #1d4ba6; }
 .match-back:hover { background: #2864d3; }
 

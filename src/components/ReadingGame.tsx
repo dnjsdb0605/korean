@@ -289,13 +289,13 @@ export function ReadingGame({
                   className="flex w-full flex-col items-center justify-center gap-2.5 sm:gap-4"
                 >
                   {/* Passage & Question White Card */}
-                  <div className="flex w-full max-w-xl flex-col gap-2 rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 card-tactile sm:gap-3.5 sm:px-6 sm:py-5">
+                  <div className="flex w-full max-w-xl flex-col gap-2 rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 card-tactile sm:gap-3 sm:px-6 sm:py-4">
                     {/* Top Row: Illustration + Listen Button */}
                     <div className="flex w-full items-center justify-between gap-3">
                       <WordIllustration
                         wordId={currentPuzzle.wordId}
                         label={wordLabel}
-                        className="h-16 w-16 shrink-0 sm:h-24 sm:w-24"
+                        className="reading-pic shrink-0"
                       />
 
                       <button
