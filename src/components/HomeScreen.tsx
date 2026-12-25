@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Play, Printer, Star, Table2, Volume2, VolumeX } from 'lucide-react';
+import { ClipboardList, FileText, Play, Printer, Star, Table2, Volume2, VolumeX } from 'lucide-react';
 import { ClearedLevelsMap, LearningLevel } from '../types/app';
 import { playPopSound, speakKorean, unlockAudio } from '../utils/audio';
 import { GameArt, GameArtName, PlaygroundScene, StageArt } from './PlaygroundArt';
@@ -16,6 +16,7 @@ interface HomeScreenProps {
   onOpenDictation: () => void;
   onOpenCards: () => void;
   onOpenWorksheet: () => void;
+  onOpenSheets: () => void;
   onOpenMimetic: () => void;
   onOpenSentence: () => void;
   onOpenSpelling: () => void;
@@ -49,6 +50,7 @@ export function HomeScreen({
   onOpenDictation,
   onOpenCards,
   onOpenWorksheet,
+  onOpenSheets,
   onOpenMimetic,
   onOpenSentence,
   onOpenSpelling,
@@ -111,6 +113,7 @@ export function HomeScreen({
   ];
 
   const teacherTools = [
+    { icon: ClipboardList, name: '단계별 학습지', open: onOpenSheets },
     { icon: Table2, name: '가나다표', open: onOpenChart },
     { icon: Printer, name: '낱말 카드 인쇄', open: onOpenCards },
     { icon: FileText, name: '따라 쓰기 학습지', open: onOpenWorksheet },

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Star } from 'lucide-react';
+import { Printer, Star } from 'lucide-react';
 import { PlayHeader } from './components/PlayHeader';
 import { CompleteScreen } from './components/CompleteScreen';
 import { CounterGame } from './components/CounterGame';
@@ -18,13 +18,16 @@ import { MimeticGame } from './components/MimeticGame';
 import { MyRecords } from './components/MyRecords';
 import { OppositeGame } from './components/OppositeGame';
 import { PunctuationGame } from './components/PunctuationGame';
+import { QuizSheetPrint } from './components/QuizSheetPrint';
 import { ReadingGame } from './components/ReadingGame';
 import { SentenceGame } from './components/SentenceGame';
+import { SheetMenu, SheetTarget } from './components/SheetMenu';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
-import { WordCardPrint } from './components/WordCardPrint';
-import { WorksheetPrint } from './components/WorksheetPrint';
+import { CardScope, WordCardPrint } from './components/WordCardPrint';
+import { WorksheetCategory, WorksheetPrint } from './components/WorksheetPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
+import { QuizStage } from './data/quizSheet';
 import {
   ActivityKey,
   ActivityRecords,
@@ -34,7 +37,7 @@ import {
   ScreenView,
   WordItem,
 } from './types/app';
-import { stopSpeaking, unlockAudio } from './utils/audio';
+import { playPopSound, stopSpeaking, unlockAudio } from './utils/audio';
 import {
   createEmptyRecords,
   getTodayDateString,
@@ -101,6 +104,16 @@ export default function App() {
   const [questions, setQuestions] = useState<WordItem[]>([]);
   const [batchimPuzzles, setBatchimPuzzles] = useState<BatchimPuzzle[]>([]);
   const [showStarBurst, setShowStarBurst] = useState<boolean>(false);
+  const [sheetFirstStage, setSheetFirstStage] = useState<QuizStage | null>(null);
+  const [sheetReturnTo, setSheetReturnTo] = useState<'home' | 'play'>('home');
+  const [sheetFromMenu, setSheetFromMenu] = useState<boolean>(false);
+  const [quizSheetStage, setQuizSheetStage] = useState<QuizStage>(1);
+  const [worksheetInitialCategory, setWorksheetInitialCategory] = useState<
+    WorksheetCategory | undefined
+  >(undefined);
+  const [cardInitialScope, setCardInitialScope] = useState<
+    CardScope | undefined
+  >(undefined);
   const questionAdvanceTimerRef = useRef<number | null>(null);
 
   const clearQuestionAdvanceTimer = useCallback(() => {
@@ -264,6 +277,8 @@ export default function App() {
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
+    setSheetFromMenu(false);
+    setCardInitialScope(undefined);
     setScreen('cards');
   }, [clearQuestionAdvanceTimer]);
 
@@ -272,8 +287,56 @@ export default function App() {
     unlockAudio();
     stopSpeaking();
     setShowStarBurst(false);
+    setSheetFromMenu(false);
+    setWorksheetInitialCategory(undefined);
     setScreen('worksheet');
   }, [clearQuestionAdvanceTimer]);
+
+  const handleOpenSheetsFromHome = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setSheetFirstStage(null);
+    setSheetReturnTo('home');
+    setScreen('sheets');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleOpenSheetsFromPlay = useCallback(() => {
+    if (questionAdvanceTimerRef.current !== null) return;
+    unlockAudio();
+    playPopSound(appState.isAudioMuted);
+    stopSpeaking();
+    setShowStarBurst(false);
+    setSheetFirstStage(appState.currentLevel);
+    setSheetReturnTo('play');
+    setScreen('sheets');
+  }, [appState.currentLevel, appState.isAudioMuted]);
+
+  const handleBackFromSheets = useCallback(() => {
+    stopSpeaking();
+    setScreen(sheetReturnTo === 'play' ? 'play' : 'home');
+  }, [sheetReturnTo]);
+
+  const handleBackToSheets = useCallback(() => {
+    stopSpeaking();
+    setScreen('sheets');
+  }, []);
+
+  const handleOpenSheetTarget = useCallback((target: SheetTarget) => {
+    stopSpeaking();
+    setSheetFromMenu(true);
+    if (target.kind === 'quiz') {
+      setQuizSheetStage(target.stage);
+      setScreen('quizSheet');
+    } else if (target.kind === 'worksheet') {
+      setWorksheetInitialCategory(target.category);
+      setScreen('worksheet');
+    } else {
+      setCardInitialScope(target.scope);
+      setScreen('cards');
+    }
+  }, []);
 
   const handleOpenMimetic = useCallback(() => {
     clearQuestionAdvanceTimer();
@@ -444,6 +507,7 @@ export default function App() {
         onOpenDictation={handleOpenDictation}
         onOpenCards={handleOpenCards}
         onOpenWorksheet={handleOpenWorksheet}
+        onOpenSheets={handleOpenSheetsFromHome}
         onOpenMimetic={handleOpenMimetic}
         onOpenSentence={handleOpenSentence}
         onOpenSpelling={handleOpenSpelling}
@@ -503,11 +567,38 @@ export default function App() {
     );
   }
 
+  if (screen === 'sheets') {
+    return (
+      <SheetMenu
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        firstStage={sheetFirstStage}
+        onGoBack={handleBackFromSheets}
+        onOpen={handleOpenSheetTarget}
+      />
+    );
+  }
+
+  if (screen === 'quizSheet') {
+    return (
+      <QuizSheetPrint
+        key={quizSheetStage}
+        isAudioMuted={appState.isAudioMuted}
+        stage={quizSheetStage}
+        backLabel="뒤로"
+        onGoHome={handleBackToSheets}
+      />
+    );
+  }
+
   if (screen === 'cards') {
     return (
       <WordCardPrint
+        key={cardInitialScope ?? 'default'}
         isAudioMuted={appState.isAudioMuted}
-        onGoHome={handleGoHome}
+        initialScope={cardInitialScope}
+        backLabel={sheetFromMenu ? '뒤로' : '처음으로'}
+        onGoHome={sheetFromMenu ? handleBackToSheets : handleGoHome}
       />
     );
   }
@@ -515,8 +606,11 @@ export default function App() {
   if (screen === 'worksheet') {
     return (
       <WorksheetPrint
+        key={worksheetInitialCategory ?? 'default'}
         isAudioMuted={appState.isAudioMuted}
-        onGoHome={handleGoHome}
+        initialCategory={worksheetInitialCategory}
+        backLabel={sheetFromMenu ? '뒤로' : '처음으로'}
+        onGoHome={sheetFromMenu ? handleBackToSheets : handleGoHome}
       />
     );
   }
@@ -645,14 +739,27 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         extra={
-          <span
-            className="hidden items-center gap-1 text-base font-bold sm:flex"
-            role="img"
-            aria-label={`모은 별 ${appState.stars}개`}
-          >
-            <Star className="h-5 w-5 fill-[#FFC93C] text-[#B77900]" aria-hidden="true" />
-            <span className="tabular-nums">{appState.stars}</span>
-          </span>
+          <>
+            <span
+              className="hidden items-center gap-1 text-base font-bold sm:flex"
+              role="img"
+              aria-label={`모은 별 ${appState.stars}개`}
+            >
+              <Star className="h-5 w-5 fill-[#FFC93C] text-[#B77900]" aria-hidden="true" />
+              <span className="tabular-nums">{appState.stars}</span>
+            </span>
+            <span className="hidden sm:inline-flex">
+              <button
+                type="button"
+                onClick={handleOpenSheetsFromPlay}
+                className="pill"
+                aria-label={`${appState.currentLevel}단계 학습지 열기`}
+              >
+                <Printer className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>학습지</span>
+              </button>
+            </span>
+          </>
         }
       />
 

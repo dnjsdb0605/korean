@@ -8,9 +8,11 @@ import { WordIllustration } from './WordIllustration';
 interface WordCardPrintProps {
   isAudioMuted: boolean;
   onGoHome: () => void;
+  initialScope?: CardScope;
+  backLabel?: string;
 }
 
-type CardScope = 'level2' | 'level3' | 'all';
+export type CardScope = 'level2' | 'level3' | 'all';
 type CardDisplayMode = 'both' | 'pictureOnly' | 'wordOnly';
 
 const CARDS_PER_PAGE = 8;
@@ -23,8 +25,13 @@ function chunkItems<T>(items: T[], size: number): T[][] {
   return pages;
 }
 
-export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
-  const [scope, setScope] = useState<CardScope>('all');
+export function WordCardPrint({
+  isAudioMuted,
+  onGoHome,
+  initialScope,
+  backLabel = '처음으로',
+}: WordCardPrintProps) {
+  const [scope, setScope] = useState<CardScope>(initialScope ?? 'all');
   const [displayMode, setDisplayMode] = useState<CardDisplayMode>('both');
 
   const selectedWords = useMemo<WordItem[]>(() => {
@@ -69,10 +76,14 @@ export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
             type="button"
             onClick={onGoHome}
             className="pill"
-            aria-label="처음 화면으로 돌아가기"
+            aria-label={
+              backLabel === '뒤로'
+                ? '이전 화면으로 돌아가기'
+                : '처음 화면으로 돌아가기'
+            }
           >
             <ArrowLeft className="h-5 w-5 shrink-0" />
-            <span className="hidden sm:inline">처음으로</span>
+            <span className="hidden sm:inline">{backLabel}</span>
           </button>
 
           <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">

@@ -580,4 +580,188 @@
     font-size: 12.4mm !important;
     line-height: 1 !important;
   }
+
+  /* ===== 단계별 문제 학습지 (A4 세로 10mm 여백 → 190mm × 277mm) ===== */
+  .quiz-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .quiz-sheet + .quiz-sheet {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .quiz-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+    width: 100% !important;
+    height: 260mm !important;
+  }
+
+  .quiz-cell {
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 2.5mm 3.5mm !important;
+    border: 0.75pt solid #94a3b8 !important;
+    border-radius: 3mm !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .quiz-num {
+    top: 2mm !important;
+    left: 2.5mm !important;
+    font-size: 3.5mm !important;
+    color: #0f172a !important;
+  }
+
+  .quiz-s1 {
+    gap: 2mm !important;
+    padding-left: 3.5mm !important;
+  }
+
+  .quiz-s1-pic {
+    width: 34mm !important;
+    height: 34mm !important;
+  }
+
+  .quiz-s1-choices {
+    gap: 1mm !important;
+  }
+
+  .quiz-s1-choice {
+    width: 16mm !important;
+    height: 16mm !important;
+    font-size: 13mm !important;
+    line-height: 1 !important;
+  }
+
+  .quiz-s2 {
+    gap: 3mm !important;
+    padding-top: 1mm !important;
+  }
+
+  .quiz-s2-top,
+  .quiz-s4-top {
+    gap: 3.5mm !important;
+    padding-left: 4mm !important;
+  }
+
+  .quiz-s2-pic,
+  .quiz-s4-pic {
+    width: 28mm !important;
+    height: 28mm !important;
+  }
+
+  .quiz-choice-box {
+    gap: 1.5mm !important;
+  }
+
+  .quiz-choice-label {
+    font-size: 3.5mm !important;
+    color: #334155 !important;
+  }
+
+  .quiz-choice-row {
+    gap: 2.5mm !important;
+  }
+
+  .quiz-choice-item {
+    font-size: 7mm !important;
+    line-height: 1 !important;
+    color: #0f172a !important;
+  }
+
+  .quiz-s2-bottom {
+    gap: 2mm !important;
+  }
+
+  .quiz-box-group {
+    gap: 1.5mm !important;
+  }
+
+  .quiz-box {
+    width: 14mm !important;
+    height: 14mm !important;
+    font-size: 8.5mm !important;
+    line-height: 1 !important;
+    border-radius: 1.5mm !important;
+  }
+
+  .quiz-box-solid {
+    border: 0.75pt solid #64748b !important;
+  }
+
+  .quiz-box-blank {
+    border: 1pt dashed #64748b !important;
+  }
+
+  .quiz-arrow {
+    font-size: 6mm !important;
+    color: #0f172a !important;
+  }
+
+  .quiz-s3 {
+    gap: 3mm !important;
+    padding-left: 3mm !important;
+  }
+
+  .quiz-s3-pic {
+    width: 38mm !important;
+    height: 38mm !important;
+  }
+
+  .quiz-s3-choices {
+    gap: 3.5mm !important;
+  }
+
+  .quiz-s3-choice {
+    font-size: 9mm !important;
+    line-height: 1.1 !important;
+    padding: 1.2mm 3.5mm !important;
+  }
+
+  .quiz-s4 {
+    gap: 2mm !important;
+    padding-top: 0.5mm !important;
+  }
+
+  .quiz-s4-bottom {
+    gap: 2mm !important;
+  }
+
+  .quiz-batchim-blank {
+    width: 14mm !important;
+    height: 11mm !important;
+    margin-top: 0.8mm !important;
+    font-size: 7.5mm !important;
+    line-height: 1 !important;
+    border-radius: 1.5mm !important;
+    border: 1pt dashed #64748b !important;
+  }
+
+  .quiz-choice-correct {
+    border: 2pt solid #d92d20 !important;
+    color: #d92d20 !important;
+  }
+
+  .quiz-answer-text {
+    color: #d92d20 !important;
+    font-weight: 700 !important;
+  }
 }

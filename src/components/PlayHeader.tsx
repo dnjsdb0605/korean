@@ -5,6 +5,8 @@ import { unlockAudio } from '../utils/audio';
 interface PlayHeaderProps {
   title: string;
   onHome: () => void;
+  /** 왼쪽 돌아가기 버튼 글자 (기본: 처음으로) */
+  backLabel?: string;
   /** 다 맞힌 문제 수 */
   done?: number;
   /** 한 판의 문제 수. 있으면 징검다리로 진행을 보여 줘요 */
@@ -18,12 +20,17 @@ interface PlayHeaderProps {
 }
 
 /** 모든 학습·놀이 화면이 함께 쓰는 머리줄 */
-export function PlayHeader({ title, onHome, done = 0, total, sub, isAudioMuted, onToggleMute, extra }: PlayHeaderProps) {
+export function PlayHeader({ title, onHome, backLabel = '처음으로', done = 0, total, sub, isAudioMuted, onToggleMute, extra }: PlayHeaderProps) {
   return (
     <header className="mx-auto grid w-full max-w-5xl shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-3 sm:px-6 sm:py-4">
-      <button type="button" onClick={onHome} className="pill justify-self-start" aria-label="처음 화면으로 돌아가기">
+      <button
+        type="button"
+        onClick={onHome}
+        className="pill justify-self-start"
+        aria-label={backLabel === '뒤로' ? '이전 화면으로 돌아가기' : '처음 화면으로 돌아가기'}
+      >
         <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">처음으로</span>
+        <span className="hidden sm:inline">{backLabel}</span>
       </button>
 
       <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">

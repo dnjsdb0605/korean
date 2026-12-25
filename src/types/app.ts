@@ -18,6 +18,8 @@ export type ScreenView =
   | 'reading'
   | 'initial'
   | 'worksheet'
+  | 'sheets'
+  | 'quizSheet'
   | 'records';
 
 export type ActivityKey =
