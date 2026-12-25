@@ -46,10 +46,10 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 107 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 111 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
-  // ===== Level 1: 자음·모음 친해지기 (36 items) =====
+  // ===== Level 1: 자음·모음 친해지기 (40 items) =====
   { id: 'l1-giyeok', level: 1, word: 'ㄱ', jamo: ['ㄱ'], emoji: '🦒', hintText: '기린의 ㄱ' },
   { id: 'l1-nieun', level: 1, word: 'ㄴ', jamo: ['ㄴ'], emoji: '🦋', hintText: '나비의 ㄴ' },
   { id: 'l1-digeut', level: 1, word: 'ㄷ', jamo: ['ㄷ'], emoji: '🐿️', hintText: '다람쥐의 ㄷ' },
@@ -86,6 +86,10 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l1-oe', level: 1, word: 'ㅚ', jamo: ['ㅚ'], emoji: '👽', hintText: '외계인의 ㅚ' },
   { id: 'l1-wi', level: 1, word: 'ㅟ', jamo: ['ㅟ'], emoji: '👂', hintText: '귀의 ㅟ' },
   { id: 'l1-ui', level: 1, word: 'ㅢ', jamo: ['ㅢ'], emoji: '🪑', hintText: '의자의 ㅢ' },
+  { id: 'l1-yae', level: 1, word: 'ㅒ', jamo: ['ㅒ'], emoji: '💬', hintText: '얘기의 ㅒ' },
+  { id: 'l1-ye', level: 1, word: 'ㅖ', jamo: ['ㅖ'], emoji: '🥚', hintText: '계란의 ㅖ' },
+  { id: 'l1-wae', level: 1, word: 'ㅙ', jamo: ['ㅙ'], emoji: '🐷', hintText: '돼지의 ㅙ' },
+  { id: 'l1-we', level: 1, word: 'ㅞ', jamo: ['ㅞ'], emoji: '👰', hintText: '웨딩드레스의 ㅞ' },
 
   // ===== Level 2: 글자 조립하기 (31 items, CV + 받침) =====
   { id: 'l2-sagwa', level: 2, word: '사과', jamo: ['ㅅ', 'ㅏ'], emoji: '🍎', hintText: '빨갛고 아삭아삭 맛있는 과일' },
@@ -903,6 +907,114 @@ export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
       ],
     ],
   },
+  ㅒ: {
+    jamo: 'ㅒ',
+    name: '얘',
+    spokenText: '얘. 얘기의 얘',
+    category: '모음',
+    sampleWord: '얘기',
+    strokes: [
+      [
+        [0.34, 0.16],
+        [0.34, 0.84],
+      ],
+      [
+        [0.34, 0.39],
+        [0.66, 0.39],
+      ],
+      [
+        [0.34, 0.61],
+        [0.66, 0.61],
+      ],
+      [
+        [0.66, 0.16],
+        [0.66, 0.84],
+      ],
+    ],
+  },
+  ㅖ: {
+    jamo: 'ㅖ',
+    name: '예',
+    spokenText: '예. 계란의 예. 얘와 소리가 비슷해요',
+    category: '모음',
+    sampleWord: '계란',
+    strokes: [
+      [
+        [0.22, 0.39],
+        [0.5, 0.39],
+      ],
+      [
+        [0.22, 0.61],
+        [0.5, 0.61],
+      ],
+      [
+        [0.5, 0.16],
+        [0.5, 0.84],
+      ],
+      [
+        [0.76, 0.16],
+        [0.76, 0.84],
+      ],
+    ],
+  },
+  ㅙ: {
+    jamo: 'ㅙ',
+    name: '왜',
+    spokenText: '왜. 돼지의 왜',
+    category: '모음',
+    sampleWord: '돼지',
+    strokes: [
+      [
+        [0.3, 0.4],
+        [0.3, 0.62],
+      ],
+      [
+        [0.08, 0.66],
+        [0.52, 0.66],
+      ],
+      [
+        [0.62, 0.14],
+        [0.62, 0.86],
+      ],
+      [
+        [0.62, 0.48],
+        [0.86, 0.48],
+      ],
+      [
+        [0.86, 0.14],
+        [0.86, 0.86],
+      ],
+    ],
+  },
+  ㅞ: {
+    jamo: 'ㅞ',
+    name: '웨',
+    spokenText: '웨. 웨딩드레스의 웨. 왜와 소리가 비슷해요',
+    category: '모음',
+    sampleWord: '웨딩드레스',
+    strokes: [
+      [
+        [0.06, 0.4],
+        [0.5, 0.4],
+      ],
+      [
+        [0.28, 0.4],
+        [0.28, 0.72],
+      ],
+      [
+        [0.46, 0.55],
+        [0.66, 0.55],
+      ],
+      [
+        [0.66, 0.14],
+        [0.66, 0.86],
+      ],
+      [
+        [0.88, 0.14],
+        [0.88, 0.86],
+      ],
+    ],
+  },
 };
 
 export const ASSEMBLY_CONFIGS: Record<string, AssemblyPuzzleConfig> = {
@@ -1504,4 +1616,55 @@ export const READING_PUZZLES: ReadingPuzzle[] = [
   { id: 'sopung', wordId: 'l3-chaekgabang', kind: '무엇', sentences: ['오늘은 소풍날이에요.', '아버지께서 김밥을 싸 주셨어요.', '나는 딸기도 가방에 넣었어요.'], question: '아버지께서 무엇을 싸 주셨나요?', choices: ['김밥', '딸기', '빵'], answer: '김밥', clue: 1 },
   { id: 'chaek', wordId: 'l2-chaek', kind: '누가', sentences: ['우리는 도서관에 갔어요.', '누나는 공룡 책을 골랐어요.', '동생은 동물 책을 골랐어요.'], question: '공룡 책은 누가 골랐나요?', choices: ['누나', '동생', '친구'], answer: '누나', clue: 1 },
   { id: 'daramjwi', wordId: 'l3-daramjwi', kind: '어디', sentences: ['가을이 왔어요.', '다람쥐가 도토리를 많이 모았어요.', '도토리를 나무 구멍 속에 숨겼어요.'], question: '다람쥐는 도토리를 어디에 숨겼나요?', choices: ['나무 구멍 속', '땅속', '바위 밑'], answer: '나무 구멍 속', clue: 2 },
+];
+
+export interface InitialPuzzle {
+  jamo: string;
+  answerId: string;
+  wrongIds: string[];
+}
+
+export const INITIAL_NAMES: Record<string, string> = {
+  ㄱ: '기역',
+  ㄴ: '니은',
+  ㄷ: '디귿',
+  ㄹ: '리을',
+  ㅁ: '미음',
+  ㅂ: '비읍',
+  ㅅ: '시옷',
+  ㅇ: '이응',
+  ㅈ: '지읒',
+  ㅊ: '치읓',
+  ㅋ: '키읔',
+  ㅌ: '티읕',
+  ㅍ: '피읖',
+  ㅎ: '히읗',
+};
+
+export const INITIAL_PUZZLES: InitialPuzzle[] = [
+  { jamo: 'ㄱ', answerId: 'l2-gicha', wrongIds: ['l2-nabi', 'l2-moja'] },
+  { jamo: 'ㄱ', answerId: 'l2-gom', wrongIds: ['l2-podo', 'l3-usan'] },
+  { jamo: 'ㄴ', answerId: 'l2-nabi', wrongIds: ['l2-gorae', 'l2-sagwa'] },
+  { jamo: 'ㄴ', answerId: 'l3-namu', wrongIds: ['l3-tokki', 'l2-gong'] },
+  { jamo: 'ㄷ', answerId: 'l3-daramjwi', wrongIds: ['l3-haebaragi', 'l3-saja'] },
+  { jamo: 'ㄷ', answerId: 'l2-dal', wrongIds: ['l2-ori', 'l2-chima'] },
+  { jamo: 'ㄹ', answerId: 'l3-robot', wrongIds: ['l2-nabi', 'l2-banana'] },
+  { jamo: 'ㅁ', answerId: 'l2-moja', wrongIds: ['l2-gicha', 'l2-ori'] },
+  { jamo: 'ㅁ', answerId: 'l3-mujigae', wrongIds: ['l3-subak', 'l2-pija'] },
+  { jamo: 'ㅂ', answerId: 'l2-banana', wrongIds: ['l3-tokki', 'l2-sagwa'] },
+  { jamo: 'ㅂ', answerId: 'l3-bihaenggi', wrongIds: ['l3-jadongcha', 'l2-gicha'] },
+  { jamo: 'ㅅ', answerId: 'l2-sagwa', wrongIds: ['l2-podo', 'l2-gyul'] },
+  { jamo: 'ㅅ', answerId: 'l3-saja', wrongIds: ['l3-horangi', 'l3-girin'] },
+  { jamo: 'ㅇ', answerId: 'l2-ori', wrongIds: ['l3-penggwin', 'l2-gorae'] },
+  { jamo: 'ㅇ', answerId: 'l2-uyu', wrongIds: ['l2-keop', 'l2-banana'] },
+  { jamo: 'ㅈ', answerId: 'l3-jadongcha', wrongIds: ['l2-gicha', 'l3-bihaenggi'] },
+  { jamo: 'ㅈ', answerId: 'l3-janggap', wrongIds: ['l2-moja', 'l2-ot'] },
+  { jamo: 'ㅊ', answerId: 'l2-chaek', wrongIds: ['l3-yeonpil', 'l2-moja'] },
+  { jamo: 'ㅊ', answerId: 'l2-chima', wrongIds: ['l2-ot', 'l2-moja'] },
+  { jamo: 'ㅋ', answerId: 'l2-keop', wrongIds: ['l2-uyu', 'l2-bap'] },
+  { jamo: 'ㅌ', answerId: 'l3-tokki', wrongIds: ['l3-goyangi', 'l2-hama'] },
+  { jamo: 'ㅍ', answerId: 'l2-podo', wrongIds: ['l2-sagwa', 'l2-gyul'] },
+  { jamo: 'ㅍ', answerId: 'l3-penggwin', wrongIds: ['l2-ori', 'l2-gorae'] },
+  { jamo: 'ㅎ', answerId: 'l2-hama', wrongIds: ['l2-gom', 'l3-saja'] },
+  { jamo: 'ㅎ', answerId: 'l3-horangi', wrongIds: ['l3-goyangi', 'l3-girin'] },
 ];

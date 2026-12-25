@@ -24,6 +24,7 @@ interface HomeScreenProps {
   onOpenHonorific: () => void;
   onOpenPunctuation: () => void;
   onOpenReading: () => void;
+  onOpenInitial: () => void;
   onOpenRecords: () => void;
 }
 
@@ -56,6 +57,7 @@ export function HomeScreen({
   onOpenHonorific,
   onOpenPunctuation,
   onOpenReading,
+  onOpenInitial,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
@@ -83,6 +85,7 @@ export function HomeScreen({
     {
       grade: '1학년 놀이',
       games: [
+        { art: 'initial', name: '첫 자음 찾기', open: onOpenInitial },
         {
           art: 'match',
           name: '짝 맞추기',

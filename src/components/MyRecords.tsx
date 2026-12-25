@@ -59,6 +59,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     symbol: '받',
   },
   {
+    key: 'initial',
+    label: '첫 자음 찾기',
+    accentBg: 'bg-rose-50',
+    accentText: 'text-rose-800',
+    symbol: '첫',
+  },
+  {
     key: 'match',
     label: '짝 맞추기',
     accentBg: 'bg-amber-50',

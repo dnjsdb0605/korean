@@ -8,6 +8,7 @@ import { DictationGame } from './components/DictationGame';
 import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
 import { HonorificGame } from './components/HonorificGame';
+import { InitialGame } from './components/InitialGame';
 import { Level1Tracing } from './components/Level1Tracing';
 import { Level2Assembly } from './components/Level2Assembly';
 import { Level3Quiz } from './components/Level3Quiz';
@@ -402,6 +403,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'reading', true));
   }, []);
 
+  const handleOpenInitial = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('initial');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleInitialComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'initial', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -435,6 +452,7 @@ export default function App() {
         onOpenHonorific={handleOpenHonorific}
         onOpenPunctuation={handleOpenPunctuation}
         onOpenReading={handleOpenReading}
+        onOpenInitial={handleOpenInitial}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -586,6 +604,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleReadingComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'initial') {
+    return (
+      <InitialGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleInitialComplete}
         onGoHome={handleGoHome}
       />
     );

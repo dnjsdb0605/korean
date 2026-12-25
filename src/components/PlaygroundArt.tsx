@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -299,6 +299,13 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <path d="M60 26V83" {...thin} />
           <path d="M19 34C29 32 40 33 49 37M19 47C29 45 40 46 49 50M19 60C26 58 33 59 39 60" fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
           <text x="86" y="62" textAnchor="middle" fontSize="40" fill={ORANGE} className="font-display">?</text>
+        </>
+      )}
+      {name === 'initial' && (
+        <>
+          <rect x="4" y="25" width="50" height="50" rx="12" fill={BLUE} {...thin} />
+          <text x="29" y="65" textAnchor="middle" fontSize="40" fill="#fff" className="font-display">ㄱ</text>
+          <Pic id="l2-gicha" x={56} y={18} size={64} />
         </>
       )}
     </svg>
