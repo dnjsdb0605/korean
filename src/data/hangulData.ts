@@ -1457,3 +1457,25 @@ export const HONORIFIC_PUZZLES: HonorificPuzzle[] = [
   { id: 'gyeseyo', wordId: 'l3-halmeoni', sentence: '할머니께서 집에 ___', plain: '있어요', polite: '계세요' },
   { id: 'deuryeoyo', wordId: 'l3-eomma', sentence: '어머니께 꽃을 ___', plain: '줘요', polite: '드려요' },
 ];
+
+export type PunctuationMark = '.' | '?' | '!';
+
+export interface PunctuationPuzzle {
+  id: string;
+  wordId: string;
+  sentence: string;
+  mark: PunctuationMark;
+}
+
+export const PUNCTUATION_PUZZLES: PunctuationPuzzle[] = [
+  { id: 'tokki', wordId: 'l3-tokki', sentence: '토끼가 풀을 먹습니다', mark: '.' },
+  { id: 'yeonpil', wordId: 'l3-yeonpil', sentence: '책상 위에 연필이 있습니다', mark: '.' },
+  { id: 'gicha', wordId: 'l2-gicha', sentence: '기차가 역에 도착했습니다', mark: '.' },
+  { id: 'usan', wordId: 'l3-usan', sentence: '이 우산은 누구 거예요', mark: '?' },
+  { id: 'girin', wordId: 'l3-girin', sentence: '기린은 왜 목이 길까요', mark: '?' },
+  { id: 'gong', wordId: 'l2-gong', sentence: '우리 같이 공놀이할까요', mark: '?' },
+  { id: 'ttalgi', wordId: 'l3-ttalgi', sentence: '딸기는 무슨 색인가요', mark: '?' },
+  { id: 'mujigae', wordId: 'l3-mujigae', sentence: '와, 무지개가 정말 예쁘구나', mark: '!' },
+  { id: 'bihaenggi', wordId: 'l3-bihaenggi', sentence: '우아, 비행기가 아주 크구나', mark: '!' },
+  { id: 'mul', wordId: 'l2-mul', sentence: '앗, 물이 정말 차갑구나', mark: '!' },
+];

@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -281,6 +281,16 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <Pic id="l3-halmeoni" x={0} y={18} size={78} />
           <path d="M66 6h40a11 11 0 0 1 11 11v16a11 11 0 0 1-11 11H82L70 54V44h-4a11 11 0 0 1-11-11V17A11 11 0 0 1 66 6Z" fill="#fff" {...thin} />
           <text x="86" y="33" textAnchor="middle" fontSize="23" fill={INK} className="font-display">진지</text>
+        </>
+      )}
+      {name === 'punctuation' && (
+        <>
+          <rect x="4" y="30" width="34" height="46" rx="9" fill={BLUE} {...thin} />
+          <rect x="82" y="30" width="34" height="46" rx="9" fill={ORANGE} {...thin} />
+          <rect x="41" y="14" width="38" height="62" rx="10" fill="#fff" {...thin} />
+          <circle cx="21" cy="62" r="5" fill="#fff" />
+          <text x="60" y="59" textAnchor="middle" fontSize="42" fill={INK} className="font-display">?</text>
+          <text x="99" y="64" textAnchor="middle" fontSize="32" fill="#fff" className="font-display">!</text>
         </>
       )}
     </svg>

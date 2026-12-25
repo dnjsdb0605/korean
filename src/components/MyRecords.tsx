@@ -114,6 +114,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-pink-700',
     symbol: '높',
   },
+  {
+    key: 'punctuation',
+    label: '문장 부호',
+    accentBg: 'bg-orange-50',
+    accentText: 'text-orange-800',
+    symbol: '?!',
+  },
 ];
 
 export function MyRecords({

@@ -16,6 +16,7 @@ import { MatchingGame } from './components/MatchingGame';
 import { MimeticGame } from './components/MimeticGame';
 import { MyRecords } from './components/MyRecords';
 import { OppositeGame } from './components/OppositeGame';
+import { PunctuationGame } from './components/PunctuationGame';
 import { SentenceGame } from './components/SentenceGame';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
@@ -368,6 +369,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'honorific', true));
   }, []);
 
+  const handleOpenPunctuation = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('punctuation');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handlePunctuationComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'punctuation', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -399,6 +416,7 @@ export default function App() {
         onOpenOpposite={handleOpenOpposite}
         onOpenCounter={handleOpenCounter}
         onOpenHonorific={handleOpenHonorific}
+        onOpenPunctuation={handleOpenPunctuation}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -528,6 +546,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleHonorificComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'punctuation') {
+    return (
+      <PunctuationGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handlePunctuationComplete}
         onGoHome={handleGoHome}
       />
     );

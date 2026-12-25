@@ -55,6 +55,7 @@
 .zone-opposite { --z: #7fdcc5; --z-edge: #4bb096; --z-deep: #0b6b57; }
 .zone-counter { --z: #b3c4ff; --z-edge: #8296de; --z-deep: #3548c0; }
 .zone-honorific { --z: #f7a8d8; --z-edge: #cf76ae; --z-deep: #9c2a73; }
+.zone-punctuation { --z: #ffcf8a; --z-edge: #d9a052; --z-deep: #9a4f00; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 
@@ -298,6 +299,8 @@
   .home-title p { font-size: 20px; }
   .home-scene { max-width: none; margin-top: -28px; }
   .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1100px) {
   .game-groups { flex-direction: row; gap: 32px; }
 }
 
