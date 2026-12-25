@@ -15,7 +15,7 @@ interface CompleteScreenProps {
 }
 
 const LEVEL_NAMES: Record<LearningLevel, string> = {
-  1: '1단계 자음·모음 친해지기',
+  1: '1단계 자음·모음 따라 쓰기',
   2: '2단계 글자 조립하기',
   3: '3단계 낱말 퀴즈',
   4: '4단계 받침 찾기',
@@ -70,14 +70,14 @@ export function CompleteScreen({
   }, [isAudioMuted, praise.spoken]);
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#FBFBF8] px-4 py-5">
+    <div className={`zone zone-l${level} flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-4 py-5`}>
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="flex w-full max-w-lg flex-col items-center gap-4 rounded-3xl border-2 border-amber-200 bg-white p-6 text-center card-tactile sm:gap-5 sm:p-8"
       >
-        <p className="text-xs font-bold text-amber-600 sm:text-sm">
+        <p className="text-sm font-bold text-amber-600 sm:text-sm">
           {LEVEL_NAMES[level]} 완료
         </p>
 
@@ -123,7 +123,7 @@ export function CompleteScreen({
               </motion.div>
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-700 sm:text-sm">
+          <div className="flex items-center gap-2 text-sm font-bold text-slate-700 sm:text-sm">
             <span className="text-amber-700 tabular-nums">이번에 얻은 별 +{earnedStars}개</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span className="tabular-nums">누적 별 {totalStars}개</span>
@@ -135,7 +135,7 @@ export function CompleteScreen({
           <button
             type="button"
             onClick={onRetry}
-            className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-lg text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-lg text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap "
           >
             <RotateCcw className="h-5 w-5" />
             <span>다시 하기</span>
@@ -145,7 +145,7 @@ export function CompleteScreen({
             <button
               type="button"
               onClick={onNextLevel}
-              className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-lg text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-lg text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap "
             >
               <span>다음 단계</span>
               <ArrowRight className="h-5 w-5" />
@@ -154,7 +154,7 @@ export function CompleteScreen({
             <button
               type="button"
               onClick={onGoHome}
-              className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 font-display text-lg text-white transition-colors hover:bg-emerald-700 btn-tactile-emerald whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 font-display text-lg text-white transition-colors hover:bg-emerald-700 btn-tactile-emerald whitespace-nowrap "
             >
               <Home className="h-5 w-5" />
               <span>처음으로</span>

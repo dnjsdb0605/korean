@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Home,
-  RotateCcw,
-  Star,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { CheckCircle2, Home, RotateCcw, Star } from 'lucide-react';
 import {
   OPPOSITE_PUZZLES,
   OppositePuzzle,
@@ -23,6 +15,7 @@ import {
   stopSpeaking,
   unlockAudio,
 } from '../utils/audio';
+import { PlayHeader } from './PlayHeader';
 import { OppositeIllustration } from './OppositeIllustration';
 
 interface OppositeGameProps {
@@ -187,71 +180,20 @@ export function OppositeGame({
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-opposite">
       {/* Compact Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={() => {
-            clearAllTimers();
-            stopSpeaking();
-            onGoHome();
-          }}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
-        </button>
-
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-          <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl">
-            반대말 짝
-          </h1>
-          <div
-            className="mt-0.5 flex items-center gap-1.5"
-            aria-label={`진행 ${Math.min(questionIndex + 1, QUESTIONS_PER_ROUND)} / ${QUESTIONS_PER_ROUND}`}
-          >
-            {Array.from({ length: QUESTIONS_PER_ROUND }).map((_, idx) => {
-              const isCompleted = isRoundComplete || idx < questionIndex;
-              const isCurrent = !isRoundComplete && idx === questionIndex;
-              return (
-                <Star
-                  key={idx}
-                  className={`h-4 w-4 transition-colors ${
-                    isCompleted
-                      ? 'fill-amber-400 text-amber-500'
-                      : isCurrent
-                      ? 'fill-teal-100 text-teal-600'
-                      : 'fill-slate-100 text-slate-300'
-                  }`}
-                  aria-hidden="true"
-                />
-              );
-            })}
-            <span className="ml-1 text-xs font-bold text-slate-500 tabular-nums sm:text-sm">
-              {isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex + 1}/{QUESTIONS_PER_ROUND}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            unlockAudio();
-            onToggleMute();
-          }}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-          title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-        >
-          {isAudioMuted ? (
-            <VolumeX className="h-5 w-5 text-slate-400" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-blue-600" />
-          )}
-        </button>
-      </header>
+      <PlayHeader
+        title="반대말 짝"
+        onHome={() => {
+          clearAllTimers();
+          stopSpeaking();
+          onGoHome();
+        }}
+        done={isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex}
+        total={QUESTIONS_PER_ROUND}
+        isAudioMuted={isAudioMuted}
+        onToggleMute={onToggleMute}
+      />
 
       {/* Main Single-Viewport Stage */}
       <main className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5">
@@ -287,7 +229,7 @@ export function OppositeGame({
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap "
                 >
                   <RotateCcw className="h-5 w-5 shrink-0" />
                   <span>다시 하기</span>
@@ -300,7 +242,7 @@ export function OppositeGame({
                     stopSpeaking();
                     onGoHome();
                   }}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap "
                 >
                   <Home className="h-5 w-5 shrink-0" />
                   <span>처음으로</span>
@@ -318,7 +260,7 @@ export function OppositeGame({
                 className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
               >
                 {/* Side-by-Side Opposite Picture Pair Card */}
-                <div className="grid w-full max-w-lg grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-3xl border-2 border-slate-200 bg-white px-3 py-4 text-center card-tactile sm:gap-4 sm:px-6 sm:py-6">
+                <div className="grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-3xl border-2 border-slate-200 bg-white px-3 py-4 text-center card-tactile sm:gap-4 sm:px-6 sm:py-6">
                   {/* Left Picture + Given Word */}
                   <div className="flex flex-col items-center gap-2.5 sm:gap-3">
                     <OppositeIllustration
@@ -370,7 +312,7 @@ export function OppositeGame({
 
                 {/* Feedback Line */}
                 <div
-                  className="flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-center"
+                  className="say flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-center"
                   aria-live="polite"
                 >
                   {isSolved ? (
@@ -389,7 +331,7 @@ export function OppositeGame({
                       {feedbackMsg}
                     </span>
                   ) : (
-                    <span className="text-sm font-medium text-slate-500">
+                    <span className="text-base font-medium text-slate-500">
                       오른쪽 그림에 알맞은 반대말을 골라 보세요
                     </span>
                   )}
@@ -397,7 +339,7 @@ export function OppositeGame({
 
                 {/* 3 Opposite Word Choice Cards */}
                 <div
-                  className="grid w-full max-w-lg grid-cols-3 gap-2 sm:gap-3.5"
+                  className="grid w-full max-w-xl grid-cols-3 gap-2 sm:gap-3.5"
                   aria-label="반대말 보기"
                 >
                   {choices.map((choice) => {
@@ -417,7 +359,7 @@ export function OppositeGame({
                         }
                         transition={{ duration: 0.36 }}
                         onClick={() => handleChoiceTap(choice)}
-                        className={`flex min-h-[66px] items-center justify-center rounded-2xl border-2 px-2 py-3 font-display text-2xl transition-colors whitespace-nowrap sm:min-h-[80px] sm:px-4 sm:text-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                        className={`flex min-h-[66px] items-center justify-center rounded-2xl border-2 px-2 py-3 font-display text-2xl transition-colors whitespace-nowrap sm:min-h-[80px] sm:px-4 sm:text-3xl  ${
                           isCorrectChoice
                             ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                             : isShaking

@@ -145,20 +145,20 @@ export function GanadaChart({
   }, [isAudioMuted]);
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-tool">
       {/* Compact Classroom Top Bar */}
-      <header className="flex w-full shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-[#FBFBF8] px-3 py-2.5 sm:px-6 sm:py-3">
+      <header className="flex w-full shrink-0 items-center justify-between gap-2 bg-[var(--z)] px-3 py-2.5 sm:px-6 sm:py-3">
         <button
           type="button"
           onClick={() => {
             stopSpeaking();
             onGoHome();
           }}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="pill"
           aria-label="처음 화면으로 돌아가기"
         >
           <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
+          <span className="hidden sm:inline">처음으로</span>
         </button>
 
         <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
@@ -194,21 +194,21 @@ export function GanadaChart({
               unlockAudio();
               onToggleMute();
             }}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="pill pill-icon"
             aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
             title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
           >
             {isAudioMuted ? (
-              <VolumeX className="h-5 w-5 text-slate-400" />
+              <VolumeX className="h-6 w-6 opacity-50" />
             ) : (
-              <Volume2 className="h-5 w-5 text-blue-600" />
+              <Volume2 className="h-6 w-6" />
             )}
           </button>
         </div>
       </header>
 
       {/* Mobile full-width instruction line (non-sticky so header stays slim) */}
-      <p className="shrink-0 bg-[#FBFBF8] px-3 pt-2 text-center text-xs font-medium text-slate-500 sm:hidden">
+      <p className="shrink-0 bg-[var(--z)] px-3 pt-2 text-center text-xs font-medium text-slate-500 sm:hidden">
         글자를 누르면 소리를 들을 수 있어요
       </p>
 
@@ -222,12 +222,12 @@ export function GanadaChart({
           {/* Sticky Top Header Row: Vowels */}
           <div
             role="row"
-            className="sticky top-0 z-20 grid grid-cols-11 gap-1.5 bg-[#FBFBF8] pb-1.5 pt-2 sm:gap-2 sm:pb-2 sm:pt-3"
+            className="sticky top-0 z-20 grid grid-cols-11 gap-1.5 bg-[var(--z)] pb-1.5 pt-2 sm:gap-2 sm:pb-2 sm:pt-3"
           >
             {/* Sticky Top-Left Corner Cell */}
             <div
               role="columnheader"
-              className="sticky left-0 z-30 flex aspect-square min-h-[52px] flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-slate-100 text-[11px] font-bold leading-tight text-slate-500 shadow-[4px_0_0_0_#FBFBF8] sm:rounded-2xl sm:text-xs md:text-sm"
+              className="sticky left-0 z-30 flex aspect-square min-h-[52px] flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-slate-100 text-[11px] font-bold leading-tight text-slate-500 shadow-[4px_0_0_0_var(--z)] sm:rounded-2xl sm:text-xs md:text-sm"
             >
               <span>모음 →</span>
               <span className="mt-0.5 text-slate-400">자음 ↓</span>
@@ -273,7 +273,7 @@ export function GanadaChart({
                     aria-pressed={isRowSelected}
                     aria-label={`자음 ${consonant.name} 줄 ${isRowSelected ? '표시 해제' : '표시 및 소리 듣기'}`}
                     onClick={() => handleConsonantHeaderClick(rowIdx, consonant)}
-                    className={`sticky left-0 z-10 flex aspect-square min-h-[52px] w-full flex-col items-center justify-center rounded-xl border-2 font-display text-2xl shadow-[4px_0_0_0_#FBFBF8] transition-colors sm:rounded-2xl sm:text-3xl md:text-4xl lg:text-5xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                    className={`sticky left-0 z-10 flex aspect-square min-h-[52px] w-full flex-col items-center justify-center rounded-xl border-2 font-display text-2xl shadow-[4px_0_0_0_var(--z)] transition-colors sm:rounded-2xl sm:text-3xl md:text-4xl lg:text-5xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                       isRowSelected
                         ? 'border-blue-700 bg-blue-600 text-white'
                         : 'border-blue-200 bg-blue-50 text-blue-700 hover:border-blue-400 hover:bg-blue-100'

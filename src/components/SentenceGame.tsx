@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Home,
-  RotateCcw,
-  Star,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { CheckCircle2, Home, RotateCcw, Star, Volume2 } from 'lucide-react';
 import {
   getWordById,
   SENTENCE_PUZZLES,
@@ -24,6 +16,7 @@ import {
   stopSpeaking,
   unlockAudio,
 } from '../utils/audio';
+import { PlayHeader } from './PlayHeader';
 import { WordIllustration } from './WordIllustration';
 
 interface SentenceGameProps {
@@ -264,71 +257,20 @@ export function SentenceGame({
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-sentence">
       {/* Compact Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={() => {
-            clearAllTimers();
-            stopSpeaking();
-            onGoHome();
-          }}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
-        </button>
-
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-          <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl">
-            문장 만들기
-          </h1>
-          <div
-            className="mt-0.5 flex items-center gap-1.5"
-            aria-label={`진행 ${Math.min(questionIndex + 1, QUESTIONS_PER_ROUND)} / ${QUESTIONS_PER_ROUND}`}
-          >
-            {Array.from({ length: QUESTIONS_PER_ROUND }).map((_, idx) => {
-              const isCompleted = isRoundComplete || idx < questionIndex;
-              const isCurrent = !isRoundComplete && idx === questionIndex;
-              return (
-                <Star
-                  key={idx}
-                  className={`h-4 w-4 transition-colors ${
-                    isCompleted
-                      ? 'fill-amber-400 text-amber-500'
-                      : isCurrent
-                      ? 'fill-violet-100 text-violet-600'
-                      : 'fill-slate-100 text-slate-300'
-                  }`}
-                  aria-hidden="true"
-                />
-              );
-            })}
-            <span className="ml-1 text-xs font-bold text-slate-500 tabular-nums sm:text-sm">
-              {isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex + 1}/{QUESTIONS_PER_ROUND}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            unlockAudio();
-            onToggleMute();
-          }}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-          title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-        >
-          {isAudioMuted ? (
-            <VolumeX className="h-5 w-5 text-slate-400" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-blue-600" />
-          )}
-        </button>
-      </header>
+      <PlayHeader
+        title="문장 만들기"
+        onHome={() => {
+          clearAllTimers();
+          stopSpeaking();
+          onGoHome();
+        }}
+        done={isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex}
+        total={QUESTIONS_PER_ROUND}
+        isAudioMuted={isAudioMuted}
+        onToggleMute={onToggleMute}
+      />
 
       {/* Main Single-Viewport Stage */}
       <main className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5">
@@ -364,7 +306,7 @@ export function SentenceGame({
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap "
                 >
                   <RotateCcw className="h-5 w-5 shrink-0" />
                   <span>다시 하기</span>
@@ -377,7 +319,7 @@ export function SentenceGame({
                     stopSpeaking();
                     onGoHome();
                   }}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap "
                 >
                   <Home className="h-5 w-5 shrink-0" />
                   <span>처음으로</span>
@@ -392,20 +334,20 @@ export function SentenceGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-between gap-3 py-1 sm:justify-center sm:gap-5"
+                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1 sm:gap-5"
               >
                 {/* Illustration & Listen Helper Card */}
-                <div className="flex w-full max-w-lg flex-col items-center justify-center gap-2.5 rounded-3xl border-2 border-slate-200 bg-white px-4 py-3.5 text-center card-tactile sm:gap-3.5 sm:px-6 sm:py-5">
+                <div className="flex w-full max-w-xl flex-col items-center justify-center gap-2.5 rounded-3xl border-2 border-slate-200 bg-white px-4 py-3.5 text-center card-tactile sm:gap-3.5 sm:px-6 sm:py-5">
                   <WordIllustration
                     wordId={currentPuzzle.wordId}
                     label={wordLabel}
-                    className="h-24 w-24 sm:h-32 sm:w-32"
+                    className="game-pic"
                   />
 
                   <button
                     type="button"
                     onClick={handleListenSentence}
-                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2 text-sm font-bold text-blue-700 transition-colors hover:border-blue-300 hover:bg-blue-100/80 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:text-base"
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2 text-sm font-bold text-blue-700 transition-colors hover:border-blue-300 hover:bg-blue-100/80 whitespace-nowrap  sm:text-base"
                     aria-label="완성 문장 듣기"
                   >
                     <Volume2 className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -457,7 +399,7 @@ export function SentenceGame({
                   </div>
 
                   <div
-                    className="flex min-h-[26px] items-center justify-center gap-1.5 text-center text-sm font-bold sm:text-base"
+                    className="say flex min-h-[26px] items-center justify-center gap-1.5 text-center text-sm font-bold sm:text-base"
                     aria-live="polite"
                   >
                     {isSolved ? (
@@ -498,7 +440,7 @@ export function SentenceGame({
                         }
                         transition={{ duration: 0.36 }}
                         onClick={() => handleTileTap(tile)}
-                        className={`flex min-h-[54px] items-center justify-center rounded-2xl border-2 px-4 py-2.5 font-display whitespace-nowrap transition-colors sm:min-h-[62px] sm:px-5 ${textSizeClass} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                        className={`flex min-h-[54px] items-center justify-center rounded-2xl border-2 px-4 py-2.5 font-display whitespace-nowrap transition-colors sm:min-h-[62px] sm:px-5 ${textSizeClass}  ${
                           isUsed
                             ? 'cursor-default border-slate-200 bg-slate-100 text-slate-300 opacity-45'
                             : isShaking

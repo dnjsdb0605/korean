@@ -98,7 +98,7 @@ export function Level3Quiz({
   return (
     <div className="flex h-full min-h-0 w-full max-w-3xl flex-col items-center justify-between gap-3 py-1 sm:gap-5">
       {/* Top Audio Prompt Card */}
-      <div className="flex w-full shrink-0 flex-col items-center gap-2.5 rounded-3xl border border-slate-200 bg-white px-5 py-4 text-center card-tactile sm:gap-3 sm:py-5">
+      <div className="flex w-full shrink-0 flex-col items-center gap-2.5 rounded-3xl border border-slate-200 bg-white px-3 py-3 text-center card-tactile sm:gap-3 sm:py-5">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <motion.button
             type="button"
@@ -106,7 +106,7 @@ export function Level3Quiz({
             whileTap={{ scale: 0.95 }}
             animate={isSpeaking || ttsFallbackActive ? { scale: [1, 1.06, 1] } : { scale: 1 }}
             transition={{ duration: 0.45 }}
-            className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-6 py-2.5 font-display text-xl text-white transition-colors hover:bg-emerald-700 btn-tactile-emerald whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:text-2xl"
+            className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-6 py-2.5 font-display text-xl text-white transition-colors hover:bg-emerald-700 btn-tactile-emerald whitespace-nowrap  sm:text-2xl"
             aria-label="낱말 소리 다시 듣기"
           >
             <Volume2 className={`h-6 w-6 ${isSpeaking ? 'animate-bounce' : ''}`} />
@@ -116,7 +116,7 @@ export function Level3Quiz({
           <button
             type="button"
             onClick={() => setShowHint((v) => !v)}
-            className="flex min-h-[52px] items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            className="flex min-h-[52px] items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 btn-tactile-slate whitespace-nowrap "
           >
             <HelpCircle className="h-4 w-4 text-amber-500" />
             <span>{showHint ? '힌트 숨기기' : '힌트 보기'}</span>
@@ -126,7 +126,7 @@ export function Level3Quiz({
             type="button"
             aria-pressed={hidePictures}
             onClick={onToggleHidePictures}
-            className={`flex min-h-[52px] items-center justify-center gap-1.5 rounded-2xl border px-4 py-2.5 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+            className={`flex min-h-[52px] items-center justify-center gap-1.5 rounded-2xl border px-4 py-2.5 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap  ${
               hidePictures
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                 : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
@@ -148,7 +148,7 @@ export function Level3Quiz({
             animate={{ scale: 1, opacity: 1 }}
             className="flex flex-col items-center gap-1"
           >
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-base font-medium text-slate-500">
               {isAudioMuted ? '소리 꺼짐 상태예요 · 아래 힌트를 보고 찾아보세요' : '힌트를 읽고 알맞은 낱말을 찾아보세요'}
             </p>
             <p className="font-display text-lg text-emerald-700 sm:text-xl">“{item.hintText}”</p>
@@ -156,7 +156,7 @@ export function Level3Quiz({
         ) : showHint ? (
           <p className="text-sm font-bold text-emerald-700 sm:text-base">힌트: {item.hintText}</p>
         ) : (
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-base font-medium text-slate-600">
             {hidePictures
               ? '소리를 잘 듣고 알맞은 낱말 카드를 터치하세요'
               : '소리를 잘 듣고 알맞은 그림·낱말 카드를 터치하세요'}
@@ -165,7 +165,7 @@ export function Level3Quiz({
       </div>
 
       {/* 3 Picture & Word Choice Cards */}
-      <div className="grid min-h-0 w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+      <div className="grid min-h-0 w-full flex-1 grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4">
         {choices.map((choice) => {
           const isCorrectCard = solved && choice.id === item.id;
           const isTriedWrong = wrongIds.has(choice.id);
@@ -188,7 +188,7 @@ export function Level3Quiz({
                   : { x: 0, scale: 1 }
               }
               transition={{ duration: 0.36 }}
-              className={`relative flex min-h-[96px] rounded-3xl border-2 px-4 py-3 transition-colors card-tactile sm:flex-col sm:justify-center sm:gap-3 sm:p-5 sm:text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+              className={`relative flex min-h-[72px] rounded-3xl border-2 px-4 py-2 transition-colors card-tactile sm:flex-col sm:justify-center sm:gap-3 sm:p-5 sm:text-center  ${
                 showIllustration
                   ? 'flex-row items-center justify-between gap-4 text-left'
                   : 'flex-col items-center justify-center gap-2 text-center'
@@ -206,7 +206,7 @@ export function Level3Quiz({
                     initial={hidePictures && isCorrectCard ? { scale: 0.72, opacity: 0 } : false}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-slate-50/90 p-1.5 sm:h-32 sm:w-32 sm:p-2.5 md:h-36 md:w-36"
+                    className="flex h-[clamp(52px,10dvh,88px)] w-[clamp(52px,10dvh,88px)] shrink-0 items-center justify-center rounded-2xl bg-slate-50/90 p-1.5 sm:h-32 sm:w-32 sm:p-2.5 md:h-36 md:w-36"
                   >
                     <WordIllustration
                       wordId={choice.id}
@@ -232,7 +232,7 @@ export function Level3Quiz({
               )}
 
               {isTriedWrong && !isCorrectCard && (
-                <div className="flex items-center gap-1 text-xs font-bold text-slate-500 sm:mt-1">
+                <div className="flex items-center gap-1 text-sm font-bold text-slate-500 sm:mt-1">
                   <XCircle className="h-4 w-4" />
                   <span>다시 찾아봐요</span>
                 </div>

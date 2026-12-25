@@ -1,16 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowLeft,
-  Check,
-  Clock,
-  Home,
-  RotateCcw,
-  Star,
-  Trophy,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { Check, Clock, Home, RotateCcw, Star, Trophy } from 'lucide-react';
+import { PlayHeader } from './PlayHeader';
 import { HANGUL_WORDS, shuffleArray } from '../data/hangulData';
 import {
   playCorrectSound,
@@ -216,58 +207,30 @@ export function MatchingGame({
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-match">
       {/* Compact Game Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={() => {
-            clearTimers();
-            stopSpeaking();
-            onGoHome();
-          }}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
-        </button>
-
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-          <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl">
-            짝 맞추기
-          </h1>
-          <div className="mt-0.5 flex items-center gap-2 text-xs font-bold text-slate-600 sm:text-sm">
-            <span className="inline-flex items-center gap-1 tabular-nums">
-              <Clock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+      <PlayHeader
+        title="짝 맞추기"
+        onHome={() => {
+          clearTimers();
+          stopSpeaking();
+          onGoHome();
+        }}
+        sub={
+          <div className="flex items-center gap-2 text-sm font-bold tabular-nums sm:text-base">
+            <span className="inline-flex items-center gap-1">
+              <Clock className="h-4 w-4" aria-hidden="true" />
               {elapsedSeconds}초
             </span>
-            <span aria-hidden="true" className="text-slate-300">
-              ·
-            </span>
-            <span className="tabular-nums text-emerald-700">
+            <span aria-hidden="true">·</span>
+            <span>
               찾은 짝 {matchedWordIds.length}/{TOTAL_PAIRS}
             </span>
           </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            unlockAudio();
-            onToggleMute();
-          }}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-          title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-        >
-          {isAudioMuted ? (
-            <VolumeX className="h-5 w-5 text-slate-400" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-blue-600" />
-          )}
-        </button>
-      </header>
+        }
+        isAudioMuted={isAudioMuted}
+        onToggleMute={onToggleMute}
+      />
 
       {/* Main Game Stage — fits all 12 cards cleanly in 100dvh */}
       <main className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 items-center justify-center overflow-hidden p-3 sm:p-5">
@@ -312,7 +275,7 @@ export function MatchingGame({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap "
               >
                 <RotateCcw className="h-5 w-5 shrink-0" />
                 <span>다시 하기</span>
@@ -325,7 +288,7 @@ export function MatchingGame({
                   stopSpeaking();
                   onGoHome();
                 }}
-                className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap "
               >
                 <Home className="h-5 w-5 shrink-0" />
                 <span>처음으로</span>
@@ -365,7 +328,7 @@ export function MatchingGame({
                         : `${card.word} 글자 카드${isMatched ? ' (짝 맞춤)' : ''}`
                       : '뒤집힌 카드'
                   }
-                  className={`relative flex h-full min-h-[72px] w-full items-center justify-center rounded-2xl border-2 p-2 transition-colors sm:rounded-3xl sm:p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                  className={`relative flex h-full min-h-[72px] w-full items-center justify-center rounded-2xl border-2 p-2 transition-colors sm:rounded-3xl sm:p-3  ${
                     isMatched
                       ? 'border-emerald-400 bg-emerald-50/75'
                       : isCurrentMismatch
@@ -374,7 +337,7 @@ export function MatchingGame({
                       ? card.type === 'picture'
                         ? 'border-blue-400 bg-white shadow-sm'
                         : 'border-orange-400 bg-white shadow-sm'
-                      : 'border-blue-200 bg-blue-50/90 hover:border-blue-400 hover:bg-blue-100/70 card-tactile'
+                      : 'match-back'
                   } ${isLocked && !isRevealed ? 'cursor-default' : ''}`}
                 >
                   {isRevealed ? (
@@ -408,14 +371,9 @@ export function MatchingGame({
                       )}
                     </motion.div>
                   ) : (
-                    <div
-                      className="flex h-full w-full items-center justify-center rounded-xl border border-dashed border-blue-200/90 bg-white/45 sm:rounded-2xl"
-                      aria-hidden="true"
-                    >
-                      <span className="font-display text-3xl text-blue-300 sm:text-4xl">
-                        ?
-                      </span>
-                    </div>
+                    <span className="font-display text-5xl text-white sm:text-6xl" aria-hidden="true">
+                      ?
+                    </span>
                   )}
                 </motion.button>
               );

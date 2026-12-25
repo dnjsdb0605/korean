@@ -129,7 +129,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
     if (!el) return;
     const updateSize = () => {
       const rect = el.getBoundingClientRect();
-      const side = Math.max(200, Math.min(Math.floor(rect.width), Math.floor(rect.height), 340));
+      const side = Math.max(200, Math.min(Math.floor(rect.width), Math.floor(rect.height), 460));
       setCanvasSize(side);
     };
     updateSize();
@@ -481,7 +481,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
             {strokeInfo.jamo}
           </motion.div>
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 md:justify-center">
+            <div className="flex items-center gap-1.5 text-sm font-medium text-slate-500 md:justify-center">
               <span>{strokeInfo.category}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
@@ -501,7 +501,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
         <button
           type="button"
           onClick={() => triggerSpeak(strokeInfo.spokenText)}
-          className={`flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-transform whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:mt-3 md:w-full ${
+          className={`flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-transform whitespace-nowrap  md:mt-3 md:w-full ${
             isVowel ? 'bg-orange-500 hover:bg-orange-600 btn-tactile-orange' : 'bg-blue-600 hover:bg-blue-700 btn-tactile-blue'
           }`}
           aria-label="글자 소리 다시 듣기"
@@ -512,7 +512,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
       </div>
 
       {/* Center / Right Tracing Notebook Canvas */}
-      <div className="flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-center gap-2.5 md:max-w-lg">
+      <div className="flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-center gap-2.5 md:h-full md:max-h-[580px] md:max-w-lg">
         <div
           ref={containerRef}
           className="relative flex min-h-0 w-full flex-1 items-center justify-center"
@@ -538,7 +538,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
               <motion.div
                 initial={{ scale: 0.7, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="pointer-events-none absolute right-3 top-3 flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                className="pointer-events-none absolute right-3 top-3 flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-bold text-white shadow-sm"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 <span>완성</span>
@@ -557,7 +557,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
               type="button"
               onClick={handlePlayDemo}
               disabled={isDone}
-              className="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 btn-tactile-slate whitespace-nowrap "
             >
               <Eye className="h-4 w-4 text-amber-500" />
               <span>순서 보기</span>
@@ -566,7 +566,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
               type="button"
               onClick={handleReset}
               disabled={isDone}
-              className="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 btn-tactile-slate whitespace-nowrap "
             >
               <RotateCcw className="h-4 w-4 text-slate-500" />
               <span>지우기</span>

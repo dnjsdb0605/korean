@@ -16,9 +16,9 @@ const CONSONANTS = new Set(['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', '�
 
 function getTileColorClasses(jamo: string): string {
   if (CONSONANTS.has(jamo)) {
-    return 'border-blue-200 bg-blue-50 text-blue-700 hover:border-blue-400';
+    return 'jamo jamo-c';
   }
-  return 'border-orange-200 bg-orange-50 text-orange-700 hover:border-orange-400';
+  return 'jamo jamo-v';
 }
 
 export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2AssemblyProps) {
@@ -181,7 +181,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
                 </span>
               ))}
             </div>
-            <p className="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
+            <p className="mt-0.5 text-sm font-medium text-slate-500 sm:text-base">
               {item.hintText}
             </p>
           </div>
@@ -190,7 +190,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
         <button
           type="button"
           onClick={() => triggerSpeak(`${item.word}. ${config.targetSyllable}`)}
-          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:px-4"
+          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap  sm:px-4"
           aria-label="낱말 소리 듣기"
         >
           <Volume2 className={`h-5 w-5 ${isSpeaking ? 'animate-bounce' : ''}`} />
@@ -200,15 +200,17 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
 
       {/* Center Assembly Equation Board */}
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 py-4 card-tactile sm:px-6">
-        <div className="mb-2 text-xs font-medium text-slate-500 sm:mb-4 sm:text-sm">
+        <div className="mb-2 text-sm font-medium text-slate-500 sm:mb-4 sm:text-sm">
           {hasBatchim ? '초성 · 중성 · 받침을 합쳐 글자를 만들어요' : '자음과 모음을 합쳐 글자를 만들어요'}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3.5">
+        <div className="flex flex-wrap items-start justify-center gap-2 sm:gap-4"
+          style={{ '--tiles': config.slots.length + 1 } as React.CSSProperties}
+        >
           {config.slots.map((slot, index) => (
             <React.Fragment key={index}>
               {index > 0 && (
-                <span className="font-display text-2xl text-slate-400 sm:text-3xl" aria-hidden="true">
+                <span className="tile-op font-display text-slate-400" aria-hidden="true">
                   +
                 </span>
               )}
@@ -216,13 +218,13 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
               {slot.value !== null ? (
                 <div className="flex flex-col items-center gap-1">
                   <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl border-2 font-display text-3xl sm:h-20 sm:w-20 sm:text-4xl ${getTileColorClasses(
+                    className={`tile flex items-center justify-center font-display ${getTileColorClasses(
                       slot.value
                     )}`}
                   >
                     {slot.value}
                   </div>
-                  <span className="text-[11px] font-medium text-slate-400">{slot.role}</span>
+                  <span className="text-sm font-medium text-slate-400">{slot.role}</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-1">
@@ -236,7 +238,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
                         : { scale: 1 }
                     }
                     transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl border-3 font-display text-3xl transition-colors sm:h-20 sm:w-20 sm:text-4xl ${
+                    className={`tile flex items-center justify-center border-3 font-display transition-colors ${
                       solved
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                         : isOverDropZone
@@ -247,7 +249,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
                   >
                     {solved ? config.correctJamo : '?'}
                   </motion.div>
-                  <span className="text-[11px] font-bold text-orange-600">
+                  <span className="text-sm font-bold text-orange-600">
                     {slot.role === '종성' ? '받침' : slot.role}
                   </span>
                 </div>
@@ -255,7 +257,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
             </React.Fragment>
           ))}
 
-          <span className="font-display text-2xl text-slate-400 sm:text-3xl" aria-hidden="true">
+          <span className="tile-op font-display text-slate-400" aria-hidden="true">
             =
           </span>
 
@@ -264,7 +266,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
             <motion.div
               animate={solved ? { scale: [1, 1.2, 1], rotate: [0, -4, 4, 0] } : { scale: 1 }}
               transition={{ duration: 0.45 }}
-              className={`flex h-16 w-16 items-center justify-center rounded-2xl border-2 font-display text-4xl sm:h-20 sm:w-20 sm:text-5xl ${
+              className={`tile flex items-center justify-center border-2 font-display ${
                 solved
                   ? 'border-emerald-500 bg-emerald-600 text-white shadow-md'
                   : 'border-slate-200 bg-slate-100 text-slate-800'
@@ -272,7 +274,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
             >
               {config.targetSyllable}
             </motion.div>
-            <span className="text-[11px] font-medium text-slate-500">완성 글자</span>
+            <span className="text-base font-medium text-slate-500">완성</span>
           </div>
         </div>
 
@@ -294,7 +296,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
       </div>
 
       {/* Bottom Draggable Jamo Blocks Dock */}
-      <div className="w-full shrink-0 rounded-2xl border border-slate-200 bg-slate-50/80 px-3 py-3 sm:px-5 sm:py-4">
+      <div className="w-full shrink-0 rounded-3xl bg-white/45 px-3 py-3 sm:px-5 sm:py-4">
         <div className="grid grid-cols-4 gap-2.5 sm:gap-4">
           {shuffledChoices.map((jamo) => {
             const isWrong = wrongJamo === jamo;
@@ -331,9 +333,9 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
                   }}
                   style={{ touchAction: 'none' }}
                   disabled={solved}
-                  className={`flex min-h-[64px] w-full max-w-[96px] cursor-grab select-none items-center justify-center rounded-2xl border-2 bg-white font-display text-3xl shadow-sm active:cursor-grabbing sm:min-h-[76px] sm:text-4xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
+                  className={`flex min-h-[64px] w-full max-w-[112px] cursor-grab select-none items-center justify-center rounded-2xl font-display text-4xl active:cursor-grabbing sm:min-h-[84px] sm:text-5xl  ${
                     isWrong
-                      ? 'border-rose-400 bg-rose-50 text-rose-600'
+                      ? 'jamo jamo-wrong'
                       : getTileColorClasses(jamo)
                   }`}
                   aria-label={`${jamo} 블록`}

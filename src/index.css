@@ -14,6 +14,8 @@
     padding: 0;
     background-color: #fbfbf8;
     color: #1e293b;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     font-family: var(--font-sans);
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
@@ -32,45 +34,270 @@
   font-family: var(--font-display);
 }
 
-/* Tactile wooden/flashcard subtle bevel */
-.card-tactile {
-  box-shadow: 0 3px 0 0 #e2e8f0;
+/* ===== 놀이터 디자인 =====
+   화면마다 자기 색 마당(zone)이 있어요. --z 바탕, --z-edge 블록 옆면, --z-deep 버튼.
+   흰 카드는 그림자와 테두리 없이 마당 위에 놓고, 누르는 블록에만 두께를 줘요. */
+:root {
+  --ink: #1b2433;
+  --sky: #a9dcff;
+  --sand: #ffd98f;
 }
 
-.btn-tactile-blue {
-  box-shadow: 0 4px 0 0 #1d4ed8;
+.zone-l1 { --z: #8ecaff; --z-edge: #5b9fdc; --z-deep: #1660c9; }
+.zone-l2 { --z: #ffb277; --z-edge: #dd8342; --z-deep: #c2410c; }
+.zone-l3 { --z: #93dca0; --z-edge: #5eb06d; --z-deep: #13743a; }
+.zone-l4 { --z: #c7b8ff; --z-edge: #9a86e0; --z-deep: #5f3dc4; }
+.zone-match { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
+.zone-dictation { --z: #86dcea; --z-edge: #4fb0c0; --z-deep: #0b6478; }
+.zone-mimetic { --z: #b5e07a; --z-edge: #86b448; --z-deep: #3f6d12; }
+.zone-sentence { --z: #dcb8f5; --z-edge: #b386d2; --z-deep: #7a35a8; }
+.zone-spelling { --z: #ffb3bf; --z-edge: #dd7f8f; --z-deep: #b4234a; }
+.zone-opposite { --z: #7fdcc5; --z-edge: #4bb096; --z-deep: #0b6b57; }
+.zone-counter { --z: #b3c4ff; --z-edge: #8296de; --z-deep: #3548c0; }
+.zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
+.zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
+
+.zone {
+  background: var(--z);
+  color: var(--ink);
 }
 
-.btn-tactile-blue:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 0 #1d4ed8;
+.zone .border-slate-200 { border-color: transparent; }
+.zone .text-slate-400 { color: #64748b; }
+.zone .text-slate-500 { color: #455368; }
+.zone .text-slate-600 { color: #374357; }
+
+:is(button, [role='button']):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.btn-tactile-orange {
-  box-shadow: 0 4px 0 0 #c2410c;
+/* 알약 버튼 */
+.pill {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pill:hover { background: #f4f7fb; }
+.pill:active { transform: scale(0.96); }
+.pill-icon { padding: 0; }
+@media (max-width: 639px) {
+  header .pill:has(> .hidden) { padding: 0; }
 }
 
-.btn-tactile-orange:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 0 #c2410c;
+/* 진행 징검다리 */
+.stone {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.45);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }
+.stone-now { background: var(--ink); color: #fff; }
+.stone-done { background: #ffd23f; color: #7a4d00; }
 
+/* 누르는 버튼과 블록: 옆면 두께가 있어요 */
+.btn-tactile-blue,
+.btn-tactile-orange,
 .btn-tactile-emerald {
-  box-shadow: 0 4px 0 0 #047857;
+  --side: color-mix(in srgb, var(--z-deep, #1660c9) 70%, #000);
+  background-color: var(--z-deep, #1660c9);
+  box-shadow: 0 4px 0 0 var(--side);
 }
-
-.btn-tactile-emerald:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 0 #047857;
+.btn-tactile-blue:hover,
+.btn-tactile-orange:hover,
+.btn-tactile-emerald:hover {
+  background-color: color-mix(in srgb, var(--z-deep, #1660c9) 90%, #000);
 }
-
-.btn-tactile-slate {
-  box-shadow: 0 3px 0 0 #cbd5e1;
-}
-
+.btn-tactile-slate { box-shadow: 0 4px 0 0 var(--z-edge, #cbd5e1); }
+.btn-tactile-blue:active,
+.btn-tactile-orange:active,
+.btn-tactile-emerald:active,
 .btn-tactile-slate:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #cbd5e1;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--side, var(--z-edge, #cbd5e1));
+}
+
+.zone .card-tactile { --z-edge: #cbd5e1; }
+
+/* 마당 위에 바로 놓이는 맞음·다시 안내 */
+.say :is(.text-emerald-600, .text-amber-600, .text-amber-700),
+.say-line:is(.text-emerald-600, .text-amber-600) {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: #fff;
+}
+.say :is(.text-emerald-600, .text-emerald-700),
+.say-line.text-emerald-600 { color: #0b7047; }
+.say .text-amber-600,
+.say-line.text-amber-600 { color: #a34a00; }
+
+/* 글자 블록: 자음은 파랑, 모음은 주황 */
+.jamo { border: 0; color: #fff; }
+.jamo-c { background: #2f6fe4; box-shadow: 0 6px 0 #1d4ba6; }
+.jamo-v { background: #ea5a26; box-shadow: 0 6px 0 #a93a12; }
+.jamo-wrong { background: #ffe1e6; color: #b4234a; box-shadow: 0 6px 0 #e79aa9; }
+.tile {
+  --t: clamp(50px, min(calc((100vw - 162px) / var(--tiles, 4)), 15dvh), 116px);
+  width: var(--t);
+  height: var(--t);
+  border-radius: calc(var(--t) * 0.22);
+  font-size: calc(var(--t) * 0.62);
+  line-height: 1;
+}
+.tile + span { margin-top: 6px; }
+.tile-op {
+  --t: clamp(50px, min(calc((100vw - 162px) / var(--tiles, 4)), 15dvh), 116px);
+  font-size: 24px;
+  line-height: var(--t);
+}
+.game-pic { width: clamp(88px, 22dvh, 220px); height: clamp(88px, 22dvh, 220px); }
+.match-back { border-color: transparent; background: #2f6fe4; box-shadow: 0 5px 0 #1d4ba6; }
+.match-back:hover { background: #2864d3; }
+
+/* ----- 처음 화면 ----- */
+.home { background: var(--ink); color: var(--ink); }
+.home-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+.home-sky { background: linear-gradient(var(--sky) 0 calc(100% - 56px), var(--sand) calc(100% - 56px)); }
+.home-hero { display: grid; justify-items: center; }
+.home-title { padding-top: 18px; text-align: center; }
+.home-title h1 { font-size: clamp(52px, 7vw, 92px); line-height: 1; white-space: nowrap; }
+.home-title p { margin-top: 12px; font-size: 17px; font-weight: 500; }
+.home-scene { display: block; width: 100%; max-width: 560px; margin-top: 14px; overflow: visible; }
+
+.go {
+  display: inline-flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0 30px 0 26px;
+  border-radius: 999px;
+  background: #d5361b;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 5px 0 #98230f;
+  cursor: pointer;
+}
+.go:hover { background: #c42f16; }
+.go:active { transform: translateY(4px); box-shadow: 0 1px 0 #98230f; }
+
+.letter-ride { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%; }
+.letter-ride:hover { filter: brightness(1.06); }
+.letter-ride:focus-visible { outline: 4px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
+.letter-ride.is-active { animation: letter-boing 0.42s ease-out; }
+.ride-slide { animation: ride-slide 3.6s ease-in-out infinite; pointer-events: none; }
+.ride-swing { transform-origin: 666px 178px; animation: ride-swing 3.2s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes letter-boing { 35% { transform: scale(1.05, 0.93); } 70% { transform: scale(0.98, 1.04); } }
+@keyframes ride-slide { 0%, 100% { transform: translate(12px, -14px); } 55% { transform: translate(-14px, 8px); } }
+@keyframes ride-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+.home-sand { position: relative; margin-top: -1px; background: var(--sand); padding-block: 21px 36px; }
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 14px 16px;
+  border-radius: 24px;
+  background: var(--z);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease-out;
+}
+.stage-art { width: 100%; max-height: 150px; margin-bottom: 10px; overflow: visible; transition: transform 0.25s ease-out; }
+.stage-step { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; }
+.stage-done { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #fff; font-size: 13px; }
+.stage-done svg { color: #d99a00; }
+.stage-title { margin-top: 4px; font-size: 22px; line-height: 1.2; }
+.stage-desc { display: none; margin-top: 6px; font-size: 16px; line-height: 1.45; }
+.stage:active, .game:active { transform: scale(0.97); }
+
+.home-more { background: #fff; padding-block: 32px 40px; }
+.home-more h2 { font-size: 32px; line-height: 1.1; }
+.home-more h3 { margin-bottom: 10px; font-size: 16px; font-weight: 700; }
+.game-groups { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
+.games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* 휴대폰에서 놀이 수가 홀수면 첫 놀이를 넓게 놓아 빈칸을 없애요 */
+@media (max-width: 639px) {
+  .games li:first-child:nth-last-child(odd) { grid-column: span 2; }
+}
+.game {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 132px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: 22px;
+  background: var(--z);
+  font-size: 20px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.18s ease-out;
+}
+.game-art { width: 104px; height: 84px; overflow: visible; }
+.game small { font-size: 14px; font-weight: 700; }
+
+.home-teacher { padding-block: 24px 32px; color: #e9eef6; }
+.home-teacher .home-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.home-teacher h2 { font-size: 16px; font-weight: 700; color: #a3aec0; }
+.teacher-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.teacher-tools button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1.5px solid #4a5870;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.teacher-tools button:hover { background: #2a364a; }
+.teacher-tools button:focus-visible { outline-color: #fff; }
+
+@media (hover: hover) {
+  .stage:hover, .game:hover { transform: translateY(-4px); }
+  .stage:hover .stage-art { transform: scale(1.04); }
+}
+@media (min-width: 640px) {
+  .home-wrap { padding-inline: 28px; }
+  .stage { padding: 20px 20px 24px; border-radius: 28px; }
+  .stage-title { font-size: 26px; }
+  .stage-desc { display: block; }
+  .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .home-sky { background: linear-gradient(var(--sky) 0 calc(100% - 72px), var(--sand) calc(100% - 72px)); }
+  .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; }
+  .home-title { justify-self: start; padding: 0 0 56px; text-align: left; }
+  .home-title p { font-size: 20px; }
+  .home-scene { max-width: none; margin-top: -28px; }
+  .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .game-groups { flex-direction: row; gap: 32px; }
 }
 
 /* Writing notebook grid paper guide */

@@ -185,7 +185,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                 어떤 받침이 들어갈까요?
               </p>
             )}
-            <p className="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
+            <p className="mt-0.5 text-sm font-medium text-slate-500 sm:text-base">
               {hintText}
             </p>
           </div>
@@ -194,7 +194,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
         <button
           type="button"
           onClick={() => triggerSpeak(word)}
-          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:px-4"
+          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap  sm:px-4"
           aria-label="낱말 소리 듣기"
         >
           <Volume2 className={`h-5 w-5 ${isSpeaking ? 'animate-bounce' : ''}`} />
@@ -204,7 +204,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
 
       {/* Center Word Syllable Board */}
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 py-4 card-tactile sm:px-6">
-        <div className="mb-3 text-xs font-medium text-slate-500 sm:mb-5 sm:text-sm">
+        <div className="mb-3 text-sm font-medium text-slate-500 sm:mb-5 sm:text-sm">
           소리를 잘 듣고 빠진 받침을 채워 낱말을 완성해요
         </div>
 
@@ -215,10 +215,10 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
             if (!isTarget) {
               return (
                 <div key={idx} className="flex flex-col items-center gap-1">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-slate-200 bg-slate-50 font-display text-4xl text-slate-800 sm:h-20 sm:w-20 sm:text-5xl">
+                  <div className="tile flex items-center justify-center bg-slate-100 font-display text-slate-800">
                     {ch}
                   </div>
-                  <span className="text-[11px] font-medium text-transparent select-none" aria-hidden="true">
+                  <span className="text-sm font-medium text-transparent select-none" aria-hidden="true">
                     글자
                   </span>
                 </div>
@@ -232,11 +232,11 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                     initial={{ scale: 0.85 }}
                     animate={{ scale: [0.85, 1.16, 1], rotate: [0, -4, 4, 0] }}
                     transition={{ duration: 0.45 }}
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-emerald-500 bg-emerald-600 font-display text-4xl text-white shadow-md sm:h-20 sm:w-20 sm:text-5xl"
+                    className="tile flex items-center justify-center bg-emerald-600 font-display text-white"
                   >
                     {targetSyllable}
                   </motion.div>
-                  <span className="text-[11px] font-bold text-emerald-600">완성!</span>
+                  <span className="text-sm font-bold text-emerald-600">완성!</span>
                 </div>
               );
             }
@@ -244,16 +244,16 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
             return (
               <div
                 key={idx}
-                className="flex items-center gap-1.5 rounded-2xl border-2 border-orange-200 bg-orange-50/50 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+                className="flex items-center gap-1.5 rounded-3xl bg-violet-100 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
               >
                 <div className="flex flex-col items-center gap-1">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-orange-200 bg-white font-display text-3xl text-orange-700 sm:h-16 sm:w-16 sm:text-4xl">
+                  <div className="tile flex items-center justify-center bg-white font-display text-slate-900">
                     {baseSyllable}
                   </div>
-                  <span className="text-[11px] font-medium text-slate-400">글자</span>
+                  <span className="text-sm font-medium text-slate-400">글자</span>
                 </div>
 
-                <span className="mb-4 font-display text-xl text-orange-400 sm:text-2xl" aria-hidden="true">
+                <span className="tile-op self-start font-display text-violet-500" aria-hidden="true">
                   +
                 </span>
 
@@ -262,16 +262,16 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                     ref={dropZoneRef}
                     animate={isOverDropZone ? { scale: 1.08 } : { scale: 1 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl border-3 font-display text-3xl transition-colors sm:h-16 sm:w-16 sm:text-4xl ${
+                    className={`tile flex items-center justify-center border-3 font-display transition-colors ${
                       isOverDropZone
-                        ? 'border-orange-500 bg-orange-100 text-orange-600 shadow-md'
-                        : 'border-dashed border-orange-300 bg-white text-orange-400'
+                        ? 'border-violet-600 bg-violet-200 text-violet-700'
+                        : 'border-dashed border-violet-400 bg-white text-violet-500'
                     }`}
                     aria-label="빈 받침 칸"
                   >
                     ?
                   </motion.div>
-                  <span className="text-[11px] font-bold text-orange-600">받침</span>
+                  <span className="text-sm font-bold text-violet-700">받침</span>
                 </div>
               </div>
             );
@@ -296,7 +296,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
       </div>
 
       {/* Bottom Draggable Batchim Blocks Dock */}
-      <div className="w-full shrink-0 rounded-2xl border border-slate-200 bg-slate-50/80 px-3 py-3 sm:px-5 sm:py-4">
+      <div className="w-full shrink-0 rounded-3xl bg-white/45 px-3 py-3 sm:px-5 sm:py-4">
         <div className="grid grid-cols-4 gap-2.5 sm:gap-4">
           {shuffledChoices.map((jamo) => {
             const isWrong = wrongJamo === jamo;
@@ -333,10 +333,10 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                   }}
                   style={{ touchAction: 'none' }}
                   disabled={solved}
-                  className={`flex min-h-[64px] w-full max-w-[96px] cursor-grab select-none items-center justify-center rounded-2xl border-2 bg-white font-display text-3xl shadow-sm active:cursor-grabbing sm:min-h-[76px] sm:text-4xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
+                  className={`flex min-h-[64px] w-full max-w-[112px] cursor-grab select-none items-center justify-center rounded-2xl font-display text-4xl active:cursor-grabbing sm:min-h-[84px] sm:text-5xl  ${
                     isWrong
-                      ? 'border-rose-400 bg-rose-50 text-rose-600'
-                      : 'border-blue-200 bg-blue-50 text-blue-700 hover:border-blue-400'
+                      ? 'jamo jamo-wrong'
+                      : 'jamo jamo-c'
                   }`}
                   aria-label={`${jamo} 받침 블록`}
                 >

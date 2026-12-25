@@ -1,10 +1,11 @@
-import { ArrowLeft, CalendarCheck2, CheckCircle2, Star } from 'lucide-react';
+import { CalendarCheck2, CheckCircle2, Star } from 'lucide-react';
 import {
   ActivityKey,
   ActivityRecords,
   ClearedLevelsMap,
   LearningLevel,
 } from '../types/app';
+import { PlayHeader } from './PlayHeader';
 import { ACTIVITY_KEYS, getTodayDateString } from '../utils/storage';
 
 interface MyRecordsProps {
@@ -125,25 +126,9 @@ export function MyRecords({
   const legacyStars = stars - trackedStarsTotal;
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-record">
       {/* Compact Top Bar */}
-      <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
-        </button>
-
-        <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl md:text-3xl">
-          내 기록
-        </h1>
-
-        <div className="w-[88px] shrink-0 sm:w-[96px]" aria-hidden="true" />
-      </header>
+      <PlayHeader title="내 기록" onHome={onGoHome} />
 
       {/* Scrollable Summary Content */}
       <main className="mx-auto min-h-0 w-full max-w-4xl flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
@@ -201,7 +186,7 @@ export function MyRecords({
                           {row.label}
                         </p>
                         {(isLevelCleared || (row.key === 'match' && bestMatchSeconds !== null)) && (
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-bold sm:text-sm">
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-bold sm:text-sm">
                             {isLevelCleared && (
                               <span className="inline-flex items-center gap-1 text-emerald-600">
                                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

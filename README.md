@@ -18,6 +18,13 @@ https://dnjsdb0605.github.io/korean/ · s.1you.kr/한글 · 만든 사람 1you (
 5. Gemini API나 서버를 쓰지 않아요. GitHub Pages에서 그대로 돌아가야 해요.
 6. 그림은 이모지 대신 SVG로 그려서 어느 기기에서나 똑같이 보이게 해요.
 
+## 디자인 규칙 (2026-12-25)
+- 한글 자모가 놀이기구예요. 처음 화면 그림은 `PlaygroundArt.tsx`의 `PlaygroundScene`, 단계 그림은 `StageArt`, 놀이 그림은 `GameArt`예요. 새 놀이를 넣으면 `GameArt`에 그림을 하나 더하고 `HomeScreen.tsx`의 1학년·2학년 묶음에 넣어요.
+- 화면마다 자기 색 마당이 있어요. 맨 바깥에 `zone zone-<이름>`을 붙이고, 색은 `index.css`의 `--z`(바탕)·`--z-edge`(블록 옆면)·`--z-deep`(버튼)으로만 정해요.
+- 머리줄은 새로 만들지 말고 `PlayHeader`를 써요. 문제 진행은 징검다리(`done`, `total`)로 보여 줘요.
+- 글자 블록은 자음 파랑(`jamo jamo-c`), 모음 주황(`jamo jamo-v`)이에요. 두께는 누르는 것에만 주고, 흰 카드에는 그림자나 테두리를 넣지 않아요.
+- 마당 위에 바로 놓는 맞음·다시 안내에는 `say`를 붙여요. 어린이 화면 글자는 14px보다 작게 쓰지 않아요.
+
 ## 개발
 ```
 npm install --legacy-peer-deps

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, Star, Volume2, VolumeX } from 'lucide-react';
+import { Star } from 'lucide-react';
+import { PlayHeader } from './components/PlayHeader';
 import { CompleteScreen } from './components/CompleteScreen';
 import { CounterGame } from './components/CounterGame';
 import { DictationGame } from './components/DictationGame';
@@ -40,10 +41,10 @@ import {
 const QUESTIONS_PER_SET = 5;
 
 const STAGE_TITLES: Record<LearningLevel, string> = {
-  1: '1단계 · 자음·모음 따라 쓰기',
-  2: '2단계 · 글자 조립하기',
-  3: '3단계 · 낱말 퀴즈',
-  4: '4단계 · 받침 찾기',
+  1: '따라 쓰기',
+  2: '글자 조립하기',
+  3: '낱말 퀴즈',
+  4: '받침 찾기',
 };
 
 function getLevelActivityKey(level: LearningLevel): ActivityKey {
@@ -518,85 +519,26 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className={`zone zone-l${appState.currentLevel} flex h-[100dvh] w-full flex-col overflow-hidden`}>
       {/* Compact Learning Top Bar (<= 64px height to respect mobile sticky budget) */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={handleGoHome}
-          className="flex h-12 min-w-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5" />
-          <span className="hidden sm:inline">처음으로</span>
-        </button>
-
-        {/* Center Progress Indicator */}
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1">
-          <span className="truncate text-xs font-bold text-slate-600 sm:text-sm">
-            {STAGE_TITLES[appState.currentLevel]}
-          </span>
-          <div className="flex items-center gap-1.5" aria-label={`진행도 ${appState.questionIndex + 1} / ${QUESTIONS_PER_SET}`}>
-            {Array.from({ length: QUESTIONS_PER_SET }).map((_, idx) => {
-              const isCompleted = idx < appState.questionIndex;
-              const isCurrent = idx === appState.questionIndex;
-              return (
-                <div
-                  key={idx}
-                  className={`flex h-5 w-5 items-center justify-center rounded-full transition-colors ${
-                    isCompleted
-                      ? 'text-amber-500'
-                      : isCurrent
-                      ? 'scale-110 text-blue-600'
-                      : 'text-slate-300'
-                  }`}
-                >
-                  <Star
-                    className={`h-4 w-4 ${
-                      isCompleted
-                        ? 'fill-amber-400 text-amber-500'
-                        : isCurrent
-                        ? 'fill-blue-100 text-blue-600'
-                        : 'fill-slate-100 text-slate-300'
-                    }`}
-                  />
-                </div>
-              );
-            })}
-            <span className="ml-1 text-xs font-bold text-slate-500 tabular-nums">
-              {appState.questionIndex + 1}/{QUESTIONS_PER_SET}
-            </span>
-          </div>
-        </div>
-
-        {/* Right Star Tally + Mute Toggle */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div
-            className="hidden items-center gap-1 text-sm font-bold text-slate-800 sm:flex"
-            aria-label={`누적 별 ${appState.stars}개`}
+      <PlayHeader
+        title={STAGE_TITLES[appState.currentLevel]}
+        onHome={handleGoHome}
+        done={appState.questionIndex}
+        total={QUESTIONS_PER_SET}
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        extra={
+          <span
+            className="hidden items-center gap-1 text-base font-bold sm:flex"
+            role="img"
+            aria-label={`모은 별 ${appState.stars}개`}
           >
-            <Star className="h-4 w-4 fill-amber-400 text-amber-500" aria-hidden="true" />
+            <Star className="h-5 w-5 fill-[#FFC93C] text-[#B77900]" aria-hidden="true" />
             <span className="tabular-nums">{appState.stars}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              unlockAudio();
-              handleToggleMute();
-            }}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            aria-label={appState.isAudioMuted ? '소리 켜기' : '소리 끄기'}
-            title={appState.isAudioMuted ? '소리 켜기' : '소리 끄기'}
-          >
-            {appState.isAudioMuted ? (
-              <VolumeX className="h-5 w-5 text-slate-400" />
-            ) : (
-              <Volume2 className="h-5 w-5 text-blue-600" />
-            )}
-          </button>
-        </div>
-      </header>
+          </span>
+        }
+      />
 
       {/* Main Interactive Learning Stage */}
       <main className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center overflow-hidden px-4 py-3 sm:px-8 sm:py-5">

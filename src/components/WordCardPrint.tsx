@@ -61,18 +61,18 @@ export function WordCardPrint({ isAudioMuted, onGoHome }: WordCardPrintProps) {
   };
 
   return (
-    <div className="print-root flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="print-root flex h-[100dvh] w-full flex-col overflow-hidden zone zone-tool">
       {/* Screen-Only Header & Controls */}
-      <header className="no-print shrink-0 border-b border-slate-200/80 bg-[#FBFBF8]">
+      <header className="no-print shrink-0 bg-[var(--z)]">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={onGoHome}
-            className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="pill"
             aria-label="처음 화면으로 돌아가기"
           >
             <ArrowLeft className="h-5 w-5 shrink-0" />
-            <span>처음으로</span>
+            <span className="hidden sm:inline">처음으로</span>
           </button>
 
           <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">

@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Home,
-  RotateCcw,
-  Star,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { CheckCircle2, Home, RotateCcw, Star } from 'lucide-react';
 import {
   getWordById,
   MIMETIC_PUZZLES,
@@ -24,6 +16,7 @@ import {
   stopSpeaking,
   unlockAudio,
 } from '../utils/audio';
+import { PlayHeader } from './PlayHeader';
 import { WordIllustration } from './WordIllustration';
 
 interface MimeticGameProps {
@@ -201,71 +194,20 @@ export function MimeticGame({
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FBFBF8]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-mimetic">
       {/* Compact Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-3 py-2.5 sm:px-6 sm:py-3">
-        <button
-          type="button"
-          onClick={() => {
-            clearAllTimers();
-            stopSpeaking();
-            onGoHome();
-          }}
-          className="flex h-12 min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label="처음 화면으로 돌아가기"
-        >
-          <ArrowLeft className="h-5 w-5 shrink-0" />
-          <span>처음으로</span>
-        </button>
-
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-          <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl">
-            흉내 내는 말
-          </h1>
-          <div
-            className="mt-0.5 flex items-center gap-1.5"
-            aria-label={`진행 ${Math.min(questionIndex + 1, QUESTIONS_PER_ROUND)} / ${QUESTIONS_PER_ROUND}`}
-          >
-            {Array.from({ length: QUESTIONS_PER_ROUND }).map((_, idx) => {
-              const isCompleted = isRoundComplete || idx < questionIndex;
-              const isCurrent = !isRoundComplete && idx === questionIndex;
-              return (
-                <Star
-                  key={idx}
-                  className={`h-4 w-4 transition-colors ${
-                    isCompleted
-                      ? 'fill-amber-400 text-amber-500'
-                      : isCurrent
-                      ? 'fill-emerald-100 text-emerald-600'
-                      : 'fill-slate-100 text-slate-300'
-                  }`}
-                  aria-hidden="true"
-                />
-              );
-            })}
-            <span className="ml-1 text-xs font-bold text-slate-500 tabular-nums sm:text-sm">
-              {isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex + 1}/{QUESTIONS_PER_ROUND}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            unlockAudio();
-            onToggleMute();
-          }}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          aria-label={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-          title={isAudioMuted ? '소리 켜기' : '소리 끄기'}
-        >
-          {isAudioMuted ? (
-            <VolumeX className="h-5 w-5 text-slate-400" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-blue-600" />
-          )}
-        </button>
-      </header>
+      <PlayHeader
+        title="흉내 내는 말"
+        onHome={() => {
+          clearAllTimers();
+          stopSpeaking();
+          onGoHome();
+        }}
+        done={isRoundComplete ? QUESTIONS_PER_ROUND : questionIndex}
+        total={QUESTIONS_PER_ROUND}
+        isAudioMuted={isAudioMuted}
+        onToggleMute={onToggleMute}
+      />
 
       {/* Main Single-Viewport Stage */}
       <main className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center overflow-hidden px-4 py-3 sm:px-6 sm:py-5">
@@ -301,7 +243,7 @@ export function MimeticGame({
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-display text-xl text-white transition-colors hover:bg-blue-700 btn-tactile-blue whitespace-nowrap "
                 >
                   <RotateCcw className="h-5 w-5 shrink-0" />
                   <span>다시 하기</span>
@@ -314,7 +256,7 @@ export function MimeticGame({
                     stopSpeaking();
                     onGoHome();
                   }}
-                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-display text-xl text-slate-700 transition-colors hover:bg-slate-50 btn-tactile-slate whitespace-nowrap "
                 >
                   <Home className="h-5 w-5 shrink-0" />
                   <span>처음으로</span>
@@ -329,14 +271,14 @@ export function MimeticGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-between gap-3 py-1 sm:justify-center sm:gap-5"
+                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1 sm:gap-5"
               >
                 {/* Illustration & Fill-in-the-Blank Sentence Card */}
-                <div className="flex w-full max-w-lg flex-col items-center justify-center gap-3 rounded-3xl border-2 border-slate-200 bg-white px-4 py-4 text-center card-tactile sm:gap-4 sm:px-7 sm:py-6">
+                <div className="flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-3xl border-2 border-slate-200 bg-white px-4 py-4 text-center card-tactile sm:gap-4 sm:px-7 sm:py-6">
                   <WordIllustration
                     wordId={currentPuzzle.wordId}
                     label={wordLabel}
-                    className="h-28 w-28 sm:h-36 sm:w-36"
+                    className="game-pic"
                   />
 
                   <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 font-display text-2xl leading-snug text-slate-900 sm:text-3xl">
@@ -366,7 +308,7 @@ export function MimeticGame({
 
                 {/* Feedback Line */}
                 <div
-                  className="flex min-h-[28px] items-center justify-center gap-1.5 text-center text-base font-bold sm:text-lg"
+                  className="say flex min-h-[28px] items-center justify-center gap-1.5 text-center text-base font-bold sm:text-lg"
                   aria-live="polite"
                 >
                   {isSolved ? (
@@ -377,7 +319,7 @@ export function MimeticGame({
                   ) : feedbackMsg ? (
                     <span className="text-amber-600">{feedbackMsg}</span>
                   ) : (
-                    <span className="text-sm font-medium text-slate-500">
+                    <span className="text-base font-medium text-slate-500">
                       어울리는 말을 골라 보세요
                     </span>
                   )}
@@ -385,7 +327,7 @@ export function MimeticGame({
 
                 {/* 4 Choice Buttons (2x2 Grid) */}
                 <div
-                  className="grid w-full max-w-lg grid-cols-2 gap-2.5 sm:gap-3.5"
+                  className="grid w-full max-w-xl grid-cols-2 gap-2.5 sm:gap-3.5"
                   aria-label="흉내 내는 말 보기"
                 >
                   {choices.map((choice) => {
@@ -405,7 +347,7 @@ export function MimeticGame({
                         }
                         transition={{ duration: 0.36 }}
                         onClick={() => handleChoiceTap(choice)}
-                        className={`flex min-h-[60px] items-center justify-center rounded-2xl border-2 px-3 py-3 font-display text-2xl transition-colors whitespace-nowrap sm:min-h-[70px] sm:text-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                        className={`flex min-h-[60px] items-center justify-center rounded-2xl border-2 px-3 py-3 font-display text-2xl transition-colors whitespace-nowrap sm:min-h-[70px] sm:text-3xl  ${
                           isCorrectChoice
                             ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                             : isShaking
