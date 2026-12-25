@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 102 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 107 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (36 items) =====
@@ -156,6 +156,11 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-janggap', level: 3, word: '장갑', jamo: ['ㅈ', 'ㅏ', 'ㅇ', 'ㄱ', 'ㅏ', 'ㅂ'], emoji: '🧤', hintText: '추운 겨울에 손을 따뜻하게 해 줘요' },
   { id: 'l3-beoseot', level: 3, word: '버섯', jamo: ['ㅂ', 'ㅓ', 'ㅅ', 'ㅓ', 'ㅅ'], emoji: '🍄', hintText: '숲속에서 우산처럼 생긴 모양으로 자라요' },
   { id: 'l3-robot', level: 3, word: '로봇', jamo: ['ㄹ', 'ㅗ', 'ㅂ', 'ㅗ', 'ㅅ'], emoji: '🤖', hintText: '사람처럼 움직이는 똑똑한 기계예요' },
+  { id: 'l3-gimbap', level: 3, word: '김밥', jamo: ['ㄱ', 'ㅣ', 'ㅁ', 'ㅂ', 'ㅏ', 'ㅂ'], emoji: '🍙', hintText: '소풍 갈 때 싸 가요. 김으로 돌돌 말아요' },
+  { id: 'l3-gimchi', level: 3, word: '김치', jamo: ['ㄱ', 'ㅣ', 'ㅁ', 'ㅊ', 'ㅣ'], emoji: '🥬', hintText: '배추로 만든 빨갛고 매운 반찬이에요' },
+  { id: 'l3-ppang', level: 3, word: '빵', jamo: ['ㅃ', 'ㅏ', 'ㅇ'], emoji: '🍞', hintText: '밀가루를 부풀려 폭신하게 구워요' },
+  { id: 'l3-tteok', level: 3, word: '떡', jamo: ['ㄸ', 'ㅓ', 'ㄱ'], emoji: '🍡', hintText: '쌀로 만들어 쫄깃해요. 추석에 많이 먹어요' },
+  { id: 'l3-dalgyal', level: 3, word: '달걀', jamo: ['ㄷ', 'ㅏ', 'ㄹ', 'ㄱ', 'ㅑ', 'ㄹ'], emoji: '🥚', hintText: '닭이 낳아요. 깨면 노른자가 나와요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
@@ -1367,6 +1372,10 @@ export interface SpellingPuzzle {
   sentence: string;
   answer: string;
   wrong: string;
+  /** 낱말 목록에 없는 그림일 때 읽어 줄 그림 이름 */
+  label?: string;
+  /** 소리가 틀린 보기와 다를 때만 써요 (읽다 → 익따) */
+  sound?: string;
 }
 
 export const SPELLING_PUZZLES: SpellingPuzzle[] = [
@@ -1380,6 +1389,12 @@ export const SPELLING_PUZZLES: SpellingPuzzle[] = [
   { wordId: 'l3-subak', sentence: '시원한 ___ 먹어요', answer: '수박을', wrong: '수바글' },
   { wordId: 'l3-yeonpil', sentence: '___ 뾰족하게 깎아요', answer: '연필을', wrong: '연피를' },
   { wordId: 'l3-gongchaek', sentence: '___ 글씨를 써요', answer: '공책에', wrong: '공채게' },
+  // 겹받침: 소리는 받침 하나만 나지만 글자는 두 개를 써요
+  { wordId: 'sp-dak', label: '닭', sentence: '마당에 ___ 한 마리가 있어요', answer: '닭', wrong: '닥' },
+  { wordId: 'sp-heuk', label: '흙', sentence: '___ 속에 씨앗을 심어요', answer: '흙', wrong: '흑' },
+  { wordId: 'sp-yeodeol', label: '여덟', sentence: '사탕이 ___ 개 있어요', answer: '여덟', wrong: '여덜' },
+  { wordId: 'sp-gap', label: '값', sentence: '사과가 ___ 싸고 맛있어요', answer: '값도', wrong: '갑도', sound: '갑또' },
+  { wordId: 'sp-ikda', label: '읽다', sentence: '책을 ___ 잠이 들었어요', answer: '읽다', wrong: '익다', sound: '익따' },
 ];
 
 export interface OppositePuzzle {

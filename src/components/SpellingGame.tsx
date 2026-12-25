@@ -59,7 +59,7 @@ export function SpellingGame({
 
   const wordLabel = useMemo(() => {
     if (!currentPuzzle) return '';
-    return getWordById(currentPuzzle.wordId)?.word ?? '';
+    return getWordById(currentPuzzle.wordId)?.word ?? currentPuzzle.label ?? '';
   }, [currentPuzzle]);
 
   const sentenceParts = useMemo(() => {
@@ -344,7 +344,7 @@ export function SpellingGame({
                         <span>{feedbackMsg}</span>
                       </span>
                       <p className="text-sm font-bold text-slate-700 sm:text-base">
-                        소리: [{currentPuzzle.wrong}] → 글자:{' '}
+                        소리: [{currentPuzzle.sound ?? currentPuzzle.wrong}] → 글자:{' '}
                         <span className="text-emerald-700">{currentPuzzle.answer}</span>
                       </p>
                     </>
