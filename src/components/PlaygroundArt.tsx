@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'time';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -306,6 +306,18 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <rect x="4" y="25" width="50" height="50" rx="12" fill={BLUE} {...thin} />
           <text x="29" y="65" textAnchor="middle" fontSize="40" fill="#fff" className="font-display">ㄱ</text>
           <Pic id="l2-gicha" x={56} y={18} size={64} />
+        </>
+      )}
+      {name === 'time' && (
+        <>
+          <rect x="4" y="24" width="48" height="54" rx="9" fill="#fff" {...thin} />
+          <path d="M13 24h30a9 9 0 0 1 9 9v6H4v-6a9 9 0 0 1 9-9Z" fill={BLUE} {...thin} />
+          <text x="28" y="65" textAnchor="middle" fontSize="19" fill={INK} className="font-display">어제</text>
+          <rect x="68" y="14" width="48" height="54" rx="9" fill="#fff" {...thin} />
+          <path d="M77 14h30a9 9 0 0 1 9 9v6H68v-6a9 9 0 0 1 9-9Z" fill={ORANGE} {...thin} />
+          <text x="92" y="55" textAnchor="middle" fontSize="19" fill={INK} className="font-display">내일</text>
+          <path d="M55 74Q60 79 65 72" fill="none" {...thin} />
+          <path d="M61 71L66 72L64 77" fill="none" {...thin} />
         </>
       )}
     </svg>

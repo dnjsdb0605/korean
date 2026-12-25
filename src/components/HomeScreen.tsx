@@ -26,6 +26,7 @@ interface HomeScreenProps {
   onOpenPunctuation: () => void;
   onOpenReading: () => void;
   onOpenInitial: () => void;
+  onOpenTime: () => void;
   onOpenRecords: () => void;
 }
 
@@ -60,6 +61,7 @@ export function HomeScreen({
   onOpenPunctuation,
   onOpenReading,
   onOpenInitial,
+  onOpenTime,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
@@ -108,6 +110,7 @@ export function HomeScreen({
         { art: 'honorific', name: '높임말', open: onOpenHonorific },
         { art: 'punctuation', name: '문장 부호', open: onOpenPunctuation },
         { art: 'reading', name: '짧은 글 읽기', open: onOpenReading },
+        { art: 'time', name: '어제와 내일', open: onOpenTime },
       ],
     },
   ];

@@ -135,6 +135,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-lime-800',
     symbol: '글',
   },
+  {
+    key: 'time',
+    label: '어제와 내일',
+    accentBg: 'bg-sky-50',
+    accentText: 'text-sky-800',
+    symbol: '때',
+  },
 ];
 
 export function MyRecords({

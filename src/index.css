@@ -58,6 +58,7 @@
 .zone-punctuation { --z: #ffcf8a; --z-edge: #d9a052; --z-deep: #9a4f00; }
 .zone-reading { --z: #dfe486; --z-edge: #b3b84e; --z-deep: #5c6312; }
 .zone-initial { --z: #ffab9e; --z-edge: #d97c6e; --z-deep: #a8321f; }
+.zone-time { --z: #9bdcf2; --z-edge: #62aec8; --z-deep: #0d5f80; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 
@@ -308,14 +309,20 @@
   .home-scene { max-width: none; margin-top: -28px; }
   .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
-/* 놀이 칸은 그림(104px)보다 넓어야 해요. 7개는 태블릿에서 4칸 두 줄(첫 놀이는 두 칸), 넓은 화면에서 한 줄 */
+/* 놀이 칸은 그림(104px)보다 넓어야 해요. 7개는 640~999px에서 4칸 두 줄(첫 놀이 두 칸), 8개는 640~1159px에서 4칸 두 줄·1160px 이상 한 줄 */
 @media (min-width: 640px) and (max-width: 999px) {
   .games:has(li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .games:has(li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .games:has(li:nth-child(7)) li:first-child { grid-column: span 2; }
+  .games:has(li:nth-child(7):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .games:has(li:nth-child(7):last-child) li:first-child { grid-column: span 2; }
 }
 @media (min-width: 1000px) {
   .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+}
+@media (min-width: 640px) and (max-width: 1159px) {
+  .games:has(li:nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1160px) {
+  .games:has(li:nth-child(8):last-child) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 /* Writing notebook grid paper guide */

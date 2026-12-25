@@ -24,6 +24,7 @@ import { SentenceGame } from './components/SentenceGame';
 import { SheetMenu, SheetTarget } from './components/SheetMenu';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
+import { TimeGame } from './components/TimeGame';
 import { CardScope, WordCardPrint } from './components/WordCardPrint';
 import { WorksheetCategory, WorksheetPrint } from './components/WorksheetPrint';
 import { BatchimPuzzle, pickRandomBatchimPuzzles, pickRandomQuestions } from './data/hangulData';
@@ -482,6 +483,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'initial', true));
   }, []);
 
+  const handleOpenTime = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('time');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleTimeComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'time', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -517,6 +534,7 @@ export default function App() {
         onOpenPunctuation={handleOpenPunctuation}
         onOpenReading={handleOpenReading}
         onOpenInitial={handleOpenInitial}
+        onOpenTime={handleOpenTime}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -709,6 +727,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleInitialComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'time') {
+    return (
+      <TimeGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleTimeComplete}
         onGoHome={handleGoHome}
       />
     );

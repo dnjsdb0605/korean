@@ -1680,3 +1680,32 @@ export const INITIAL_PUZZLES: InitialPuzzle[] = [
   { jamo: 'ㅎ', answerId: 'l2-hama', wrongIds: ['l2-gom', 'l3-saja'] },
   { jamo: 'ㅎ', answerId: 'l3-horangi', wrongIds: ['l3-goyangi', 'l3-girin'] },
 ];
+
+export type TimeWord = '그저께' | '어제' | '지금' | '내일' | '모레';
+
+export interface TimePuzzle {
+  id: string;
+  wordId: string;
+  kind: 'verb' | 'time';
+  time: '어제' | '지금' | '내일';
+  sentence: string;
+  choices: string[];
+  answer: string;
+}
+
+export const TIME_PUZZLES: TimePuzzle[] = [
+  { id: 'gicha', wordId: 'l2-gicha', kind: 'verb', time: '어제', sentence: '어제 기차를 ___', choices: ['탔어요', '타고 있어요', '탈 거예요'], answer: '탔어요' },
+  { id: 'subak', wordId: 'l3-subak', kind: 'verb', time: '어제', sentence: '어제 수박을 ___', choices: ['먹었어요', '먹고 있어요', '먹을 거예요'], answer: '먹었어요' },
+  { id: 'janggap', wordId: 'l3-janggap', kind: 'verb', time: '어제', sentence: '어제 장갑을 ___', choices: ['샀어요', '사고 있어요', '살 거예요'], answer: '샀어요' },
+  { id: 'hakgyo', wordId: 'l3-hakgyo', kind: 'verb', time: '내일', sentence: '내일 학교에 ___', choices: ['갈 거예요', '갔어요', '가고 있어요'], answer: '갈 거예요' },
+  { id: 'horangi', wordId: 'l3-horangi', kind: 'verb', time: '내일', sentence: '내일 호랑이를 ___', choices: ['볼 거예요', '봤어요', '보고 있어요'], answer: '볼 거예요' },
+  { id: 'robot', wordId: 'l3-robot', kind: 'verb', time: '내일', sentence: '내일 로봇을 ___', choices: ['만들 거예요', '만들었어요', '만들고 있어요'], answer: '만들 거예요' },
+  { id: 'ori', wordId: 'l2-ori', kind: 'time', time: '지금', sentence: '___ 오리가 헤엄치고 있어요', choices: ['지금', '어제', '내일'], answer: '지금' },
+  { id: 'tokki', wordId: 'l3-tokki', kind: 'time', time: '지금', sentence: '___ 토끼가 풀을 먹고 있어요', choices: ['지금', '어제', '내일'], answer: '지금' },
+  { id: 'dongsaeng', wordId: 'l3-dongsaeng', kind: 'time', time: '지금', sentence: '___ 동생이 그림을 그리고 있어요', choices: ['지금', '어제', '내일'], answer: '지금' },
+  { id: 'byeol', wordId: 'l2-byeol', kind: 'time', time: '지금', sentence: '___ 별이 반짝이고 있어요', choices: ['지금', '어제', '내일'], answer: '지금' },
+  { id: 'ttalgi', wordId: 'l3-ttalgi', kind: 'time', time: '어제', sentence: '___ 딸기를 땄어요', choices: ['어제', '내일', '모레'], answer: '어제' },
+  { id: 'usan', wordId: 'l3-usan', kind: 'time', time: '어제', sentence: '___ 우산을 잃어버렸어요', choices: ['어제', '내일', '모레'], answer: '어제' },
+  { id: 'bihaenggi', wordId: 'l3-bihaenggi', kind: 'time', time: '내일', sentence: '___ 비행기를 탈 거예요', choices: ['내일', '어제', '그저께'], answer: '내일' },
+  { id: 'chingu', wordId: 'l3-chingu', kind: 'time', time: '내일', sentence: '___ 친구를 만날 거예요', choices: ['내일', '어제', '그저께'], answer: '내일' },
+];

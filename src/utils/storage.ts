@@ -18,6 +18,7 @@ export const ACTIVITY_KEYS: ActivityKey[] = [
   'punctuation',
   'reading',
   'initial',
+  'time',
 ];
 
 export function getTodayDateString(): string {
@@ -46,6 +47,7 @@ export function createEmptyRecords(): ActivityRecords {
       punctuation: 0,
       reading: 0,
       initial: 0,
+      time: 0,
     },
     rounds: {
       l1: 0,
@@ -63,6 +65,7 @@ export function createEmptyRecords(): ActivityRecords {
       punctuation: 0,
       reading: 0,
       initial: 0,
+      time: 0,
     },
     todayDate: '',
     todayRounds: 0,
