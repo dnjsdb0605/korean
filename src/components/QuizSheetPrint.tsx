@@ -15,9 +15,9 @@ const ITEMS_PER_PAGE = 8;
 const COUNT_OPTIONS = [8, 16, 24] as const;
 
 const STAGE_GUIDE: Record<QuizStage, string> = {
-  1: '그림을 보고 첫 자음에 ○표 해요',
+  1: '그림을 보고 첫 자음에 ○⁠표 해요',
   2: '빠진 자음이나 모음을 써넣어요',
-  3: '그림에 알맞은 낱말에 ○표 해요',
+  3: '그림에 알맞은 낱말에 ○⁠표 해요',
   4: '빠진 받침을 써넣어요',
 };
 
@@ -48,20 +48,20 @@ function QuizCellContent({
 
       {item.stage === 1 && (
         <div className="quiz-s1 flex h-full w-full items-center justify-between gap-2 pl-4 sm:gap-3">
-          <div className="quiz-s1-pic flex h-24 w-24 shrink-0 items-center justify-center sm:h-28 sm:w-28">
+          <div className="quiz-s1-pic flex h-24 w-24 shrink-0 items-center justify-center sm:h-20 sm:w-20 lg:h-28 lg:w-28">
             <WordIllustration
               wordId={item.wordId}
               label={item.word}
               className="h-full w-full"
             />
           </div>
-          <div className="quiz-s1-choices flex flex-1 items-center justify-around gap-1">
+          <div className="quiz-s1-choices flex min-w-0 flex-1 items-center justify-around gap-1">
             {item.choices.map((choice, idx) => {
               const isCorrect = isAnswerKey && choice === item.answer;
               return (
                 <span
                   key={`${choice}-${idx}`}
-                  className={`quiz-s1-choice inline-flex h-12 w-12 items-center justify-center rounded-full font-sans text-3xl font-bold leading-none sm:h-14 sm:w-14 sm:text-4xl ${
+                  className={`quiz-s1-choice inline-flex aspect-square min-w-0 max-w-14 flex-1 items-center justify-center rounded-full font-sans text-3xl font-bold leading-none sm:text-2xl lg:text-4xl ${
                     isCorrect
                       ? 'quiz-choice-correct border-2 border-[#d92d20] text-[#d92d20]'
                       : 'text-slate-900'

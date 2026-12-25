@@ -636,18 +636,20 @@
   }
 
   .quiz-s1-pic {
-    width: 34mm !important;
-    height: 34mm !important;
+    width: 30mm !important;
+    height: 30mm !important;
   }
 
   .quiz-s1-choices {
-    gap: 1mm !important;
+    gap: 1.5mm !important;
   }
 
   .quiz-s1-choice {
-    width: 16mm !important;
-    height: 16mm !important;
-    font-size: 13mm !important;
+    flex: none !important;
+    max-width: none !important;
+    width: 14.5mm !important;
+    height: 14.5mm !important;
+    font-size: 11mm !important;
     line-height: 1 !important;
   }
 
