@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Eraser, Volume2, VolumeX } from 'lucide-react';
+import {
+  BASIC_CONSONANTS,
+  BASIC_VOWELS,
+  BATCHIMS,
+  BatchimEntry,
+  ConsonantEntry,
+  VowelEntry,
+  composeSyllable,
+} from '../data/ganada';
 import { playPopSound, speakKorean, stopSpeaking, unlockAudio } from '../utils/audio';
 
 interface GanadaChartProps {
@@ -8,58 +17,10 @@ interface GanadaChartProps {
   onGoHome: () => void;
 }
 
-interface ConsonantEntry {
-  jamo: string;
-  name: string;
-  choseongIndex: number;
-}
-
-interface VowelEntry {
-  jamo: string;
-  sound: string;
-  jungseongIndex: number;
-}
-
-const BASIC_CONSONANTS: ConsonantEntry[] = [
-  { jamo: 'ㄱ', name: '기역', choseongIndex: 0 },
-  { jamo: 'ㄴ', name: '니은', choseongIndex: 2 },
-  { jamo: 'ㄷ', name: '디귿', choseongIndex: 3 },
-  { jamo: 'ㄹ', name: '리을', choseongIndex: 5 },
-  { jamo: 'ㅁ', name: '미음', choseongIndex: 6 },
-  { jamo: 'ㅂ', name: '비읍', choseongIndex: 7 },
-  { jamo: 'ㅅ', name: '시옷', choseongIndex: 9 },
-  { jamo: 'ㅇ', name: '이응', choseongIndex: 11 },
-  { jamo: 'ㅈ', name: '지읒', choseongIndex: 12 },
-  { jamo: 'ㅊ', name: '치읓', choseongIndex: 14 },
-  { jamo: 'ㅋ', name: '키읔', choseongIndex: 15 },
-  { jamo: 'ㅌ', name: '티읕', choseongIndex: 16 },
-  { jamo: 'ㅍ', name: '피읖', choseongIndex: 17 },
-  { jamo: 'ㅎ', name: '히읗', choseongIndex: 18 },
-];
-
-const BASIC_VOWELS: VowelEntry[] = [
-  { jamo: 'ㅏ', sound: '아', jungseongIndex: 0 },
-  { jamo: 'ㅑ', sound: '야', jungseongIndex: 2 },
-  { jamo: 'ㅓ', sound: '어', jungseongIndex: 4 },
-  { jamo: 'ㅕ', sound: '여', jungseongIndex: 6 },
-  { jamo: 'ㅗ', sound: '오', jungseongIndex: 8 },
-  { jamo: 'ㅛ', sound: '요', jungseongIndex: 12 },
-  { jamo: 'ㅜ', sound: '우', jungseongIndex: 13 },
-  { jamo: 'ㅠ', sound: '유', jungseongIndex: 17 },
-  { jamo: 'ㅡ', sound: '으', jungseongIndex: 18 },
-  { jamo: 'ㅣ', sound: '이', jungseongIndex: 20 },
-];
-
-const HANGUL_BASE_CODE = 0xac00;
-const JUNGSEONG_COUNT = 21;
-const JONGSEONG_COUNT = 28;
-
-function composeSyllable(choseongIndex: number, jungseongIndex: number): string {
-  const codePoint =
-    HANGUL_BASE_CODE +
-    choseongIndex * JUNGSEONG_COUNT * JONGSEONG_COUNT +
-    jungseongIndex * JONGSEONG_COUNT;
-  return String.fromCharCode(codePoint);
+interface ComposedFormula {
+  base: string;
+  batchim: string;
+  composed: string;
 }
 
 export function GanadaChart({
@@ -69,6 +30,8 @@ export function GanadaChart({
 }: GanadaChartProps) {
   const [selectedRow, setSelectedRow] = useState<number | null>(null);
   const [selectedCol, setSelectedCol] = useState<number | null>(null);
+  const [selectedBatchim, setSelectedBatchim] = useState<BatchimEntry | null>(null);
+  const [lastFormula, setLastFormula] = useState<ComposedFormula | null>(null);
   const [activeCellKey, setActiveCellKey] = useState<string | null>(null);
   const activeTimerRef = useRef<number | null>(null);
 
@@ -83,11 +46,41 @@ export function GanadaChart({
 
   const hasHighlight = selectedRow !== null || selectedCol !== null;
 
+  const handleSelectBatchim = useCallback(
+    (batchim: BatchimEntry | null) => {
+      unlockAudio();
+      playPopSound(isAudioMuted);
+      setLastFormula(null);
+
+      if (batchim === null) {
+        setSelectedBatchim(null);
+        return;
+      }
+
+      if (selectedBatchim?.jamo === batchim.jamo) {
+        setSelectedBatchim(null);
+        return;
+      }
+
+      setSelectedBatchim(batchim);
+      speakKorean(`${batchim.name} 받침`, { muted: isAudioMuted, rate: 0.85 });
+    },
+    [isAudioMuted, selectedBatchim]
+  );
+
   const handleCellClick = useCallback(
-    (rowIdx: number, colIdx: number, syllable: string) => {
+    (rowIdx: number, colIdx: number, baseSyllable: string, syllable: string) => {
       unlockAudio();
       playPopSound(isAudioMuted);
       speakKorean(syllable, { muted: isAudioMuted, rate: 0.82 });
+
+      if (selectedBatchim !== null) {
+        setLastFormula({
+          base: baseSyllable,
+          batchim: selectedBatchim.jamo,
+          composed: syllable,
+        });
+      }
 
       const key = `${rowIdx}-${colIdx}`;
       setActiveCellKey(key);
@@ -99,7 +92,7 @@ export function GanadaChart({
         activeTimerRef.current = null;
       }, 750);
     },
-    [isAudioMuted]
+    [isAudioMuted, selectedBatchim]
   );
 
   const handleConsonantHeaderClick = useCallback(
@@ -144,6 +137,23 @@ export function GanadaChart({
     }
   }, [isAudioMuted]);
 
+  const isFormulaShown = selectedBatchim !== null && lastFormula !== null;
+
+  const instructionText =
+    selectedBatchim === null
+      ? '글자를 누르면 소리를 들을 수 있어요'
+      : lastFormula !== null
+      ? `${lastFormula.base} + ${lastFormula.batchim} = ${lastFormula.composed}`
+      : selectedBatchim.sameSoundAs
+      ? `받침 ${selectedBatchim.jamo}은 받침 ${selectedBatchim.sameSoundAs}과 소리가 같아요`
+      : `받침 ${selectedBatchim.jamo}을 붙였어요. 글자를 눌러 보세요`;
+
+  const instructionToneClass = isFormulaShown
+    ? 'font-sans text-[18px] font-bold text-slate-900'
+    : 'font-sans text-sm font-semibold text-slate-700';
+
+  const jongseongIndex = selectedBatchim?.jongseongIndex ?? 0;
+
   return (
     <div className="flex h-[100dvh] w-full flex-col overflow-hidden zone zone-tool">
       {/* Compact Classroom Top Bar */}
@@ -165,8 +175,11 @@ export function GanadaChart({
           <h1 className="font-display text-xl leading-tight text-slate-900 whitespace-nowrap sm:text-2xl md:text-3xl">
             가나다표
           </h1>
-          <p className="hidden text-sm font-medium text-slate-500 sm:block">
-            글자를 누르면 소리를 들을 수 있어요
+          <p
+            aria-live="polite"
+            className={`hidden h-7 items-center justify-center leading-none whitespace-nowrap sm:flex ${instructionToneClass}`}
+          >
+            {instructionText}
           </p>
         </div>
 
@@ -207,10 +220,60 @@ export function GanadaChart({
         </div>
       </header>
 
-      {/* Mobile full-width instruction line (non-sticky so header stays slim) */}
-      <p className="shrink-0 bg-[var(--z)] px-3 pt-2 text-center text-xs font-medium text-slate-500 sm:hidden">
-        글자를 누르면 소리를 들을 수 있어요
+      {/* Mobile full-width instruction line (fixed height so chart never shifts) */}
+      <p
+        aria-live="polite"
+        className={`flex h-7 shrink-0 items-center justify-center bg-[var(--z)] px-3 text-center leading-none whitespace-nowrap sm:hidden ${instructionToneClass}`}
+      >
+        {instructionText}
       </p>
+
+      {/* Batchim Selector Strip (single horizontal row, scrolls independently on narrow screens) */}
+      <div className="w-full shrink-0 bg-[var(--z)] px-2 pt-1.5 pb-1 sm:px-4 md:px-6 lg:px-8">
+        <div
+          role="group"
+          aria-label="받침 고르기"
+          className="mx-auto flex w-full max-w-[1440px] flex-nowrap items-center gap-1.5 overflow-x-auto pb-1"
+        >
+          <span className="hidden shrink-0 pr-1 text-sm font-bold text-slate-700 whitespace-nowrap sm:inline">
+            받침
+          </span>
+
+          <button
+            type="button"
+            aria-pressed={selectedBatchim === null}
+            aria-label="받침 없음"
+            onClick={() => handleSelectBatchim(null)}
+            className={`flex h-12 min-w-[64px] shrink-0 items-center justify-center rounded-xl border-2 px-3.5 text-base font-bold whitespace-nowrap transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 cursor-pointer ${
+              selectedBatchim === null
+                ? 'border-violet-700 bg-violet-600 text-white'
+                : 'border-violet-200 bg-white text-violet-700 hover:border-violet-400 hover:bg-violet-50'
+            }`}
+          >
+            없음
+          </button>
+
+          {BATCHIMS.map((batchim) => {
+            const isSelected = selectedBatchim?.jamo === batchim.jamo;
+            return (
+              <button
+                key={batchim.jamo}
+                type="button"
+                aria-pressed={isSelected}
+                aria-label={`받침 ${batchim.name} 붙이기`}
+                onClick={() => handleSelectBatchim(batchim)}
+                className={`flex h-12 min-w-[48px] shrink-0 items-center justify-center rounded-xl border-2 font-display text-xl whitespace-nowrap transition-colors active:scale-95 sm:text-2xl lg:flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 cursor-pointer ${
+                  isSelected
+                    ? 'border-violet-700 bg-violet-600 text-white'
+                    : 'border-violet-200 bg-white text-violet-700 hover:border-violet-400 hover:bg-violet-50'
+                }`}
+              >
+                {batchim.jamo}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Full-Bleed Scrollable Interactive Ganada Grid */}
       <main className="min-h-0 flex-1 overflow-auto px-2 pb-6 pt-1 sm:px-4 md:px-6 lg:px-8">
@@ -284,9 +347,14 @@ export function GanadaChart({
 
                   {/* 10 Computed Syllable Cells */}
                   {BASIC_VOWELS.map((vowel, colIdx) => {
-                    const syllable = composeSyllable(
+                    const baseSyllable = composeSyllable(
                       consonant.choseongIndex,
                       vowel.jungseongIndex
+                    );
+                    const syllable = composeSyllable(
+                      consonant.choseongIndex,
+                      vowel.jungseongIndex,
+                      jongseongIndex
                     );
                     const cellKey = `${rowIdx}-${colIdx}`;
                     const isActive = activeCellKey === cellKey;
@@ -309,14 +377,21 @@ export function GanadaChart({
                         'border-orange-300 bg-orange-100/90 text-orange-950 hover:bg-orange-200/80';
                     }
 
+                    const cellFontClass =
+                      selectedBatchim !== null
+                        ? 'font-sans font-bold'
+                        : 'font-display';
+
                     return (
                       <button
                         key={cellKey}
                         type="button"
                         role="gridcell"
                         aria-label={`${syllable} 소리 듣기`}
-                        onClick={() => handleCellClick(rowIdx, colIdx, syllable)}
-                        className={`relative flex aspect-square min-h-[52px] w-full items-center justify-center rounded-xl border-2 font-display text-2xl transition-transform duration-150 ease-out active:scale-95 sm:rounded-2xl sm:text-3xl md:text-4xl lg:text-5xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${cellTone}`}
+                        onClick={() =>
+                          handleCellClick(rowIdx, colIdx, baseSyllable, syllable)
+                        }
+                        className={`relative flex aspect-square min-h-[52px] w-full items-center justify-center rounded-xl border-2 text-2xl transition-transform duration-150 ease-out active:scale-95 sm:rounded-2xl sm:text-3xl md:text-4xl lg:text-5xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${cellFontClass} ${cellTone}`}
                       >
                         {syllable}
                       </button>
