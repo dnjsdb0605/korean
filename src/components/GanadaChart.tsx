@@ -150,7 +150,7 @@ export function GanadaChart({
 
   const instructionToneClass = isFormulaShown
     ? 'font-sans text-[18px] font-bold text-slate-900'
-    : 'font-sans text-sm font-semibold text-slate-700';
+    : 'font-sans text-sm font-semibold text-slate-700 sm:text-base';
 
   const jongseongIndex = selectedBatchim?.jongseongIndex ?? 0;
 
@@ -233,7 +233,7 @@ export function GanadaChart({
         <div
           role="group"
           aria-label="받침 고르기"
-          className="mx-auto flex w-full max-w-[1440px] flex-nowrap items-center gap-1.5 overflow-x-auto pb-1"
+          className="mx-auto flex w-full max-w-[1440px] flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]"
         >
           <span className="hidden shrink-0 pr-1 text-sm font-bold text-slate-700 whitespace-nowrap sm:inline">
             받침
@@ -276,7 +276,7 @@ export function GanadaChart({
       </div>
 
       {/* Full-Bleed Scrollable Interactive Ganada Grid */}
-      <main className="min-h-0 flex-1 overflow-auto px-2 pb-6 pt-1 sm:px-4 md:px-6 lg:px-8">
+      <main className="min-h-0 flex-1 overflow-auto px-2 pb-6 sm:px-4 md:px-6 lg:px-8">
         <div
           className="mx-auto w-full min-w-[640px] max-w-[1440px]"
           role="grid"
