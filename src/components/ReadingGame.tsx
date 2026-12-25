@@ -329,7 +329,7 @@ export function ReadingGame({
                     <hr className="h-px w-full border-0 bg-slate-200" />
 
                     {/* Comprehension Question */}
-                    <p className="w-full text-left font-display text-xl leading-snug text-slate-900 break-keep sm:text-2xl">
+                    <p className="w-full px-1 text-left font-display text-xl leading-snug text-slate-900 break-keep sm:text-2xl">
                       {currentPuzzle.question}
                     </p>
                   </div>

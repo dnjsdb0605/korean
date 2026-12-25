@@ -297,14 +297,17 @@
   .home-sky { background: linear-gradient(var(--sky) 0 calc(100% - 72px), var(--sand) calc(100% - 72px)); }
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; }
   .home-title { justify-self: start; padding: 28px 0 56px; text-align: left; }
-  .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .home-title p { font-size: 20px; }
   .home-scene { max-width: none; margin-top: -28px; }
   .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
-/* 놀이 9개를 한 줄에 놓으려면 칸이 그림(104px)보다 넓어야 해요 */
-@media (min-width: 1200px) {
-  .game-groups { flex-direction: row; gap: 32px; }
+/* 놀이 칸은 그림(104px)보다 넓어야 해요. 7개는 태블릿에서 4칸 두 줄(첫 놀이는 두 칸), 넓은 화면에서 한 줄 */
+@media (min-width: 640px) and (max-width: 999px) {
+  .games:has(li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .games:has(li:nth-child(7)) li:first-child { grid-column: span 2; }
+}
+@media (min-width: 1000px) {
+  .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 }
 
 /* Writing notebook grid paper guide */
