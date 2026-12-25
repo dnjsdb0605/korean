@@ -336,7 +336,7 @@ export function InitialGame({
                 {/* Target Initial Consonant Block & Listen Button Card */}
                 <div className="flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-3xl border-2 border-slate-200 bg-white px-4 py-4 text-center card-tactile sm:gap-4 sm:px-7 sm:py-6">
                   <div
-                    className="jamo jamo-c flex h-[108px] w-[108px] items-center justify-center rounded-3xl font-display text-6xl leading-none select-none sm:h-[148px] sm:w-[148px] sm:text-8xl"
+                    className="jamo jamo-c initial-block flex items-center justify-center font-display leading-none select-none"
                     aria-hidden="true"
                   >
                     {currentPuzzle.jamo}
@@ -376,7 +376,7 @@ export function InitialGame({
                       {feedbackMsg}
                     </span>
                   ) : (
-                    <span className="text-base font-medium text-slate-500">
+                    <span className="text-base font-medium text-slate-700">
                       알맞은 그림을 눌러 보세요
                     </span>
                   )}
@@ -406,7 +406,7 @@ export function InitialGame({
                         }
                         transition={{ duration: 0.36 }}
                         onClick={() => handleChoiceTap(wordId)}
-                        className={`flex min-h-[112px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-2 py-2.5 transition-colors sm:min-h-[168px] sm:gap-2 sm:px-3 sm:py-3.5 ${
+                        className={`flex min-h-[112px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-2 py-2.5 transition-colors sm:gap-2 sm:px-3 sm:py-3 ${
                           isCorrectChoice
                             ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                             : isShaking
@@ -419,7 +419,7 @@ export function InitialGame({
                         <WordIllustration
                           wordId={wordId}
                           label=""
-                          className="h-20 w-20 sm:h-32 sm:w-32"
+                          className="initial-pic"
                         />
                         <span className="flex h-7 items-center justify-center font-display text-lg leading-none whitespace-nowrap sm:text-xl">
                           {isSolved ? word : ''}

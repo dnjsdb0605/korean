@@ -149,6 +149,7 @@
 }
 .say :is(.text-emerald-600, .text-emerald-700),
 .say-line.text-emerald-600 { color: #0b7047; }
+.say .text-slate-500 { color: #334155; }
 .say .text-amber-600,
 .say-line.text-amber-600 { color: #a34a00; }
 
@@ -172,6 +173,9 @@
   line-height: var(--t);
 }
 .game-pic { width: clamp(88px, 22dvh, 220px); height: clamp(88px, 22dvh, 220px); }
+/* 첫 자음 찾기: 화면 높이에 맞춰 자음 블록과 그림 크기를 줄여요 */
+.initial-block { --s: clamp(76px, 15dvh, 148px); width: var(--s); height: var(--s); padding-top: calc(var(--s) * 0.05); border-radius: calc(var(--s) * 0.2); font-size: calc(var(--s) * 0.74); }
+.initial-pic { --s: min(clamp(72px, 14dvh, 128px), 22vw); width: var(--s); height: var(--s); }
 .match-back { border-color: transparent; background: #2f6fe4; box-shadow: 0 5px 0 #1d4ba6; }
 .match-back:hover { background: #2864d3; }
 
