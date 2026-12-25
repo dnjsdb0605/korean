@@ -120,7 +120,7 @@ export function TimeGame({
   const promptText =
     currentPuzzle?.kind === 'verb'
       ? '빈칸에 어울리는 말을 골라 보세요'
-      : '언제 일어난 일일까요?';
+      : '빈칸에 어울리는 때를 골라 보세요';
 
   const clearAllTimers = useCallback(() => {
     if (speakTimerRef.current !== null) {
@@ -160,7 +160,7 @@ export function TimeGame({
       const promptToSpeak =
         currentPuzzle.kind === 'verb'
           ? '빈칸에 어울리는 말을 골라 보세요'
-          : '언제 일어난 일일까요?';
+          : '빈칸에 어울리는 때를 골라 보세요';
       speakTimerRef.current = window.setTimeout(() => {
         speakKorean(promptToSpeak, {
           muted: isAudioMuted,
@@ -251,7 +251,7 @@ export function TimeGame({
   const blankBox = (
     <span
       aria-label={isSolved && currentPuzzle ? currentPuzzle.answer : '빈칸'}
-      className={`inline-flex min-h-[38px] min-w-[74px] items-center justify-center rounded-xl border-2 px-2.5 align-middle transition-colors sm:min-h-[46px] sm:min-w-[104px] sm:px-3 ${
+      className={`inline-flex h-[38px] min-w-[74px] items-center justify-center rounded-xl border-2 px-2.5 align-middle transition-colors sm:h-[46px] sm:min-w-[104px] sm:px-3 ${
         isSolved
           ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
           : 'border-dashed border-sky-500 bg-sky-50/70'
@@ -377,14 +377,14 @@ export function TimeGame({
                   <WordIllustration
                     wordId={currentPuzzle.wordId}
                     label={wordLabel}
-                    className="reading-pic"
+                    className="time-pic"
                   />
 
                   <p className="font-display text-xl leading-snug text-slate-900 sm:text-3xl sm:leading-relaxed">
                     {currentPuzzle.kind === 'verb' ? (
                       <>
                         {beforeBlank}
-                        <span className="inline-flex items-baseline gap-0.5 whitespace-nowrap">
+                        <span className="whitespace-nowrap">
                           {blankBox}
                           <span>.</span>
                         </span>
