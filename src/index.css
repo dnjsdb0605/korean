@@ -290,17 +290,19 @@
   .stage { padding: 20px 20px 24px; border-radius: 28px; }
   .stage-title { font-size: 26px; }
   .stage-desc { display: block; }
-  .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
   .home-sky { background: linear-gradient(var(--sky) 0 calc(100% - 72px), var(--sand) calc(100% - 72px)); }
   .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; }
-  .home-title { justify-self: start; padding: 0 0 56px; text-align: left; }
+  .home-title { justify-self: start; padding: 28px 0 56px; text-align: left; }
+  .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .home-title p { font-size: 20px; }
   .home-scene { max-width: none; margin-top: -28px; }
   .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
-@media (min-width: 1100px) {
+/* 놀이 9개를 한 줄에 놓으려면 칸이 그림(104px)보다 넓어야 해요 */
+@media (min-width: 1200px) {
   .game-groups { flex-direction: row; gap: 32px; }
 }
 
