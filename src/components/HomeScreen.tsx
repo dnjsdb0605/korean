@@ -23,6 +23,7 @@ interface HomeScreenProps {
   onOpenCounter: () => void;
   onOpenHonorific: () => void;
   onOpenPunctuation: () => void;
+  onOpenReading: () => void;
   onOpenRecords: () => void;
 }
 
@@ -54,6 +55,7 @@ export function HomeScreen({
   onOpenCounter,
   onOpenHonorific,
   onOpenPunctuation,
+  onOpenReading,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
@@ -100,6 +102,7 @@ export function HomeScreen({
         { art: 'counter', name: '세는 말', open: onOpenCounter },
         { art: 'honorific', name: '높임말', open: onOpenHonorific },
         { art: 'punctuation', name: '문장 부호', open: onOpenPunctuation },
+        { art: 'reading', name: '짧은 글 읽기', open: onOpenReading },
       ],
     },
   ];

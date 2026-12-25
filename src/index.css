@@ -56,6 +56,7 @@
 .zone-counter { --z: #b3c4ff; --z-edge: #8296de; --z-deep: #3548c0; }
 .zone-honorific { --z: #f7a8d8; --z-edge: #cf76ae; --z-deep: #9c2a73; }
 .zone-punctuation { --z: #ffcf8a; --z-edge: #d9a052; --z-deep: #9a4f00; }
+.zone-reading { --z: #dfe486; --z-edge: #b3b84e; --z-deep: #5c6312; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 

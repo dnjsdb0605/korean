@@ -17,6 +17,7 @@ import { MimeticGame } from './components/MimeticGame';
 import { MyRecords } from './components/MyRecords';
 import { OppositeGame } from './components/OppositeGame';
 import { PunctuationGame } from './components/PunctuationGame';
+import { ReadingGame } from './components/ReadingGame';
 import { SentenceGame } from './components/SentenceGame';
 import { SpellingGame } from './components/SpellingGame';
 import { StarBurst } from './components/StarBurst';
@@ -385,6 +386,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'punctuation', true));
   }, []);
 
+  const handleOpenReading = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('reading');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleReadingComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'reading', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -417,6 +434,7 @@ export default function App() {
         onOpenCounter={handleOpenCounter}
         onOpenHonorific={handleOpenHonorific}
         onOpenPunctuation={handleOpenPunctuation}
+        onOpenReading={handleOpenReading}
         onOpenRecords={handleOpenRecords}
       />
     );
@@ -557,6 +575,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handlePunctuationComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'reading') {
+    return (
+      <ReadingGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleReadingComplete}
         onGoHome={handleGoHome}
       />
     );

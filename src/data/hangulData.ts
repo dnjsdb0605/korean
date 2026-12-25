@@ -1479,3 +1479,29 @@ export const PUNCTUATION_PUZZLES: PunctuationPuzzle[] = [
   { id: 'bihaenggi', wordId: 'l3-bihaenggi', sentence: '우아, 비행기가 아주 크구나', mark: '!' },
   { id: 'mul', wordId: 'l2-mul', sentence: '앗, 물이 정말 차갑구나', mark: '!' },
 ];
+
+export type ReadingKind = '누가' | '어디' | '무엇';
+
+export interface ReadingPuzzle {
+  id: string;
+  wordId: string;
+  kind: ReadingKind;
+  sentences: string[];
+  question: string;
+  choices: string[];
+  answer: string;
+  clue: number;
+}
+
+export const READING_PUZZLES: ReadingPuzzle[] = [
+  { id: 'gangaji', wordId: 'l3-gangaji', kind: '어디', sentences: ['강아지가 공원에 갔어요.', '나무 아래에서 공을 찾았어요.', '공을 물고 집에 왔어요.'], question: '강아지는 어디에서 공을 찾았나요?', choices: ['나무 아래', '집 안', '의자 밑'], answer: '나무 아래', clue: 1 },
+  { id: 'tteok', wordId: 'l3-tteok', kind: '누가', sentences: ['나는 동생과 할머니 댁에 갔어요.', '할머니께서 떡을 주셨어요.', '동생과 떡을 나누어 먹었어요.'], question: '떡을 누가 주셨나요?', choices: ['할머니', '동생', '어머니'], answer: '할머니', clue: 1 },
+  { id: 'tokki', wordId: 'l3-tokki', kind: '무엇', sentences: ['토끼가 밭에 갔어요.', '당근은 없고 오이가 있었어요.', '토끼는 오이를 맛있게 먹었어요.'], question: '토끼는 무엇을 먹었나요?', choices: ['오이', '당근', '배추'], answer: '오이', clue: 2 },
+  { id: 'gicha', wordId: 'l2-gicha', kind: '어디', sentences: ['토요일에 기차를 탔어요.', '창밖으로 높은 산이 보였어요.', '기차는 바다 앞에 멈추었어요.'], question: '기차는 어디에 멈추었나요?', choices: ['바다 앞', '산 위', '학교 앞'], answer: '바다 앞', clue: 2 },
+  { id: 'usan', wordId: 'l3-usan', kind: '무엇', sentences: ['아침에 비가 왔어요.', '나는 우산을 쓰고, 동생은 장화를 신었어요.', '우리는 함께 학교에 갔어요.'], question: '동생은 무엇을 신었나요?', choices: ['장화', '운동화', '양말'], answer: '장화', clue: 1 },
+  { id: 'gong', wordId: 'l2-gong', kind: '누가', sentences: ['친구들과 공놀이를 했어요.', '민지가 공을 멀리 찼어요.', '준호가 뛰어가서 공을 잡았어요.'], question: '누가 공을 잡았나요?', choices: ['준호', '민지', '선생님'], answer: '준호', clue: 2 },
+  { id: 'goyangi', wordId: 'l3-goyangi', kind: '어디', sentences: ['고양이가 보이지 않았어요.', '침대 밑에도 없었어요.', '고양이는 상자 안에서 자고 있었어요.'], question: '고양이는 어디에서 자고 있었나요?', choices: ['상자 안', '침대 밑', '의자 위'], answer: '상자 안', clue: 2 },
+  { id: 'sopung', wordId: 'l3-chaekgabang', kind: '무엇', sentences: ['오늘은 소풍날이에요.', '아버지께서 김밥을 싸 주셨어요.', '나는 딸기도 가방에 넣었어요.'], question: '아버지께서 무엇을 싸 주셨나요?', choices: ['김밥', '딸기', '빵'], answer: '김밥', clue: 1 },
+  { id: 'chaek', wordId: 'l2-chaek', kind: '누가', sentences: ['우리는 도서관에 갔어요.', '누나는 공룡 책을 골랐어요.', '동생은 동물 책을 골랐어요.'], question: '공룡 책은 누가 골랐나요?', choices: ['누나', '동생', '친구'], answer: '누나', clue: 1 },
+  { id: 'daramjwi', wordId: 'l3-daramjwi', kind: '어디', sentences: ['가을이 왔어요.', '다람쥐가 도토리를 많이 모았어요.', '도토리를 나무 구멍 속에 숨겼어요.'], question: '다람쥐는 도토리를 어디에 숨겼나요?', choices: ['나무 구멍 속', '땅속', '바위 밑'], answer: '나무 구멍 속', clue: 2 },
+];

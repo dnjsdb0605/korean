@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -291,6 +291,14 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <circle cx="21" cy="62" r="5" fill="#fff" />
           <text x="60" y="59" textAnchor="middle" fontSize="42" fill={INK} className="font-display">?</text>
           <text x="99" y="64" textAnchor="middle" fontSize="32" fill="#fff" className="font-display">!</text>
+        </>
+      )}
+      {name === 'reading' && (
+        <>
+          <path d="M60 26 C48 16 26 15 8 21 V78 C26 72 48 73 60 83 C72 73 94 72 112 78 V21 C94 15 72 16 60 26 Z" fill="#fff" {...thin} />
+          <path d="M60 26V83" {...thin} />
+          <path d="M19 34C29 32 40 33 49 37M19 47C29 45 40 46 49 50M19 60C26 58 33 59 39 60" fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+          <text x="86" y="62" textAnchor="middle" fontSize="40" fill={ORANGE} className="font-display">?</text>
         </>
       )}
     </svg>

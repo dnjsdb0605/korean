@@ -121,6 +121,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-orange-800',
     symbol: '?!',
   },
+  {
+    key: 'reading',
+    label: '짧은 글 읽기',
+    accentBg: 'bg-lime-50',
+    accentText: 'text-lime-800',
+    symbol: '글',
+  },
 ];
 
 export function MyRecords({
