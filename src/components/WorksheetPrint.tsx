@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Printer } from 'lucide-react';
-import { HANGUL_WORDS, JAMO_STROKE_DATA } from '../data/hangulData';
-import { WordItem } from '../types/app';
+import {
+  HANGUL_WORDS,
+  JAMO_STROKE_DATA,
+  SENTENCE_PUZZLES,
+} from '../data/hangulData';
 import { playPopSound, unlockAudio } from '../utils/audio';
 import { WordIllustration } from './WordIllustration';
 
@@ -10,40 +13,69 @@ interface WorksheetPrintProps {
   onGoHome: () => void;
 }
 
-type WorksheetCategory = 'consonants' | 'vowels' | 'level2' | 'level3';
+type WorksheetCategory =
+  | 'consonants'
+  | 'vowels'
+  | 'level2'
+  | 'level3'
+  | 'sentences';
+
+interface WorksheetItem {
+  id: string;
+  word: string;
+}
 
 interface GridCellData {
   char: string;
   tone: 'dark' | 'light' | 'empty';
+  spaceMark?: boolean;
 }
 
 const JAMO_PER_PAGE = 10;
 const WORDS_PER_PAGE = 5;
+const SENTENCES_PER_PAGE = 3;
 const JAMO_COLS = 8;
 const WORD_COLS = 7;
+const SENTENCE_COLS = 10;
+const SENTENCE_ROWS = 4;
 
 const CATEGORY_OPTIONS: { id: WorksheetCategory; label: string }[] = [
   { id: 'consonants', label: '자음' },
   { id: 'vowels', label: '모음' },
   { id: 'level2', label: '2단계 낱말' },
   { id: 'level3', label: '3단계 낱말' },
+  { id: 'sentences', label: '문장' },
 ];
 
-const CATEGORY_ITEMS: Record<WorksheetCategory, WordItem[]> = {
+const CATEGORY_ITEMS: Record<WorksheetCategory, WorksheetItem[]> = {
   consonants: HANGUL_WORDS.filter(
     (item) => item.level === 1 && JAMO_STROKE_DATA[item.word]?.category === '자음'
-  ),
+  ).map((item) => ({ id: item.id, word: item.word })),
   vowels: HANGUL_WORDS.filter(
     (item) => item.level === 1 && JAMO_STROKE_DATA[item.word]?.category === '모음'
-  ),
-  level2: HANGUL_WORDS.filter((item) => item.level === 2),
-  level3: HANGUL_WORDS.filter((item) => item.level === 3),
+  ).map((item) => ({ id: item.id, word: item.word })),
+  level2: HANGUL_WORDS.filter((item) => item.level === 2).map((item) => ({
+    id: item.id,
+    word: item.word,
+  })),
+  level3: HANGUL_WORDS.filter((item) => item.level === 3).map((item) => ({
+    id: item.id,
+    word: item.word,
+  })),
+  sentences: SENTENCE_PUZZLES.map((puzzle) => ({
+    id: puzzle.wordId,
+    word: puzzle.parts.join(' '),
+  })),
 };
 
 function getItemsPerPage(category: WorksheetCategory): number {
-  return category === 'consonants' || category === 'vowels'
-    ? JAMO_PER_PAGE
-    : WORDS_PER_PAGE;
+  if (category === 'consonants' || category === 'vowels') {
+    return JAMO_PER_PAGE;
+  }
+  if (category === 'sentences') {
+    return SENTENCES_PER_PAGE;
+  }
+  return WORDS_PER_PAGE;
 }
 
 function createInitialSelections(): Record<WorksheetCategory, string[]> {
@@ -52,6 +84,9 @@ function createInitialSelections(): Record<WorksheetCategory, string[]> {
     vowels: CATEGORY_ITEMS.vowels.slice(0, JAMO_PER_PAGE).map((item) => item.id),
     level2: CATEGORY_ITEMS.level2.slice(0, WORDS_PER_PAGE).map((item) => item.id),
     level3: CATEGORY_ITEMS.level3.slice(0, WORDS_PER_PAGE).map((item) => item.id),
+    sentences: CATEGORY_ITEMS.sentences
+      .slice(0, SENTENCES_PER_PAGE)
+      .map((item) => item.id),
   };
 }
 
@@ -111,7 +146,56 @@ function buildWordGridCells(word: string): GridCellData[] {
   return [...row1, ...row2];
 }
 
-type CellVariant = 'consonant' | 'vowel' | 'word';
+function buildSentenceGridCells(sentence: string): GridCellData[] {
+  const cells: GridCellData[] = Array.from(
+    { length: SENTENCE_COLS * SENTENCE_ROWS },
+    () => ({ char: '', tone: 'empty' })
+  );
+
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
+  let row = 0;
+  let col = 0;
+
+  for (let wIdx = 0; wIdx < words.length; wIdx++) {
+    const chars = Array.from(words[wIdx]);
+    if (wIdx > 0 && col > 0) {
+      if (col + 1 + chars.length <= SENTENCE_COLS) {
+        cells[row * SENTENCE_COLS + col] = {
+          char: '',
+          tone: 'empty',
+          spaceMark: true,
+        };
+        col += 1;
+      } else {
+        if (col < SENTENCE_COLS && row < SENTENCE_ROWS) {
+          cells[row * SENTENCE_COLS + col] = {
+            char: '',
+            tone: 'empty',
+            spaceMark: true,
+          };
+        }
+        row += 1;
+        col = 0;
+      }
+    }
+
+    if (row >= SENTENCE_ROWS) break;
+
+    for (const ch of chars) {
+      if (col >= SENTENCE_COLS) {
+        row += 1;
+        col = 0;
+      }
+      if (row >= SENTENCE_ROWS) break;
+      cells[row * SENTENCE_COLS + col] = { char: ch, tone: 'light' };
+      col += 1;
+    }
+  }
+
+  return cells;
+}
+
+type CellVariant = 'consonant' | 'vowel' | 'word' | 'sentence';
 
 function WorksheetCell({
   cell,
@@ -125,7 +209,11 @@ function WorksheetCell({
       ? 'worksheet-cell-char-consonant text-[34px] sm:text-[50px] md:text-[67px]'
       : variant === 'vowel'
       ? 'text-2xl sm:text-4xl md:text-[48px]'
+      : variant === 'sentence'
+      ? 'text-base sm:text-3xl md:text-[38px]'
       : 'text-xl sm:text-4xl md:text-[46px]';
+
+  const isPeriod = variant === 'sentence' && cell.char === '.';
 
   return (
     <div className="worksheet-cell relative flex aspect-square items-center justify-center border-r border-b border-slate-400 bg-white select-none">
@@ -139,7 +227,11 @@ function WorksheetCell({
       />
       {cell.char && (
         <span
-          className={`worksheet-cell-char relative z-10 font-sans font-medium leading-none ${sizeClass} ${
+          className={`worksheet-cell-char z-10 font-sans font-medium leading-none ${
+            isPeriod
+              ? 'worksheet-cell-period absolute bottom-[12%] left-[18%]'
+              : 'relative'
+          } ${sizeClass} ${
             cell.tone === 'dark'
               ? 'worksheet-cell-char-dark text-slate-900'
               : 'worksheet-cell-char-light text-[#CBD5E1]'
@@ -147,6 +239,22 @@ function WorksheetCell({
         >
           {cell.char}
         </span>
+      )}
+      {cell.spaceMark && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 14"
+          fill="none"
+          className="worksheet-space-mark pointer-events-none absolute bottom-[10%] left-1/2 z-10 h-auto w-[35%] -translate-x-1/2"
+        >
+          <path
+            d="M3 3L12 11L21 3"
+            stroke="#7fb0e8"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       )}
     </div>
   );
@@ -160,6 +268,7 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
 
   const currentPool = CATEGORY_ITEMS[category];
   const isJamoCategory = category === 'consonants' || category === 'vowels';
+  const isSentenceCategory = category === 'sentences';
   const itemsPerPage = getItemsPerPage(category);
 
   const selectedIdSet = useMemo(
@@ -354,7 +463,9 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
             pages.map((pageItems, pageIdx) => (
               <section
                 key={`${category}-${pageIdx}`}
-                className="worksheet-sheet rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-6"
+                className={`worksheet-sheet rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-6 ${
+                  isSentenceCategory ? 'worksheet-sheet-sentence' : ''
+                }`}
                 aria-label={`따라 쓰기 학습지 ${pageIdx + 1}쪽`}
               >
                 <div className="no-print mb-2 flex items-center justify-between text-xs font-semibold text-slate-400 tabular-nums">
@@ -391,6 +502,40 @@ export function WorksheetPrint({ isAudioMuted, onGoHome }: WorksheetPrintProps) 
                               variant={category === 'consonants' ? 'consonant' : 'vowel'}
                             />
                           ))}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : isSentenceCategory ? (
+                  <div className="worksheet-sentence-list flex flex-col gap-4 sm:gap-5">
+                    {pageItems.map((item) => {
+                      const cells = buildSentenceGridCells(item.word);
+                      return (
+                        <div
+                          key={item.id}
+                          className="worksheet-sentence-block flex w-full flex-col gap-1.5 sm:gap-2"
+                        >
+                          <div className="worksheet-sentence-head flex items-center gap-2 sm:gap-3">
+                            <div className="worksheet-sentence-pic flex h-10 w-10 shrink-0 items-center justify-center sm:h-12 sm:w-12">
+                              <WordIllustration
+                                wordId={item.id}
+                                label={item.word}
+                                className="h-10 w-10 sm:h-12 sm:w-12 print:h-[14mm] print:w-[14mm]"
+                              />
+                            </div>
+                            <p className="worksheet-sentence-text min-w-0 font-sans text-[13px] font-bold leading-snug text-slate-900 whitespace-nowrap sm:text-xl">
+                              {item.word}
+                            </p>
+                          </div>
+                          <div className="worksheet-sentence-grid grid w-full grid-cols-10 border-t border-l border-slate-400">
+                            {cells.map((cell, cellIdx) => (
+                              <WorksheetCell
+                                key={cellIdx}
+                                cell={cell}
+                                variant="sentence"
+                              />
+                            ))}
+                          </div>
                         </div>
                       );
                     })}

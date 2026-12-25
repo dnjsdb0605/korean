@@ -30,7 +30,7 @@ interface ReadingGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): ReadingPuzzle[] {
-  const requiredKinds: ReadingKind[] = ['누가', '어디', '무엇'];
+  const requiredKinds: ReadingKind[] = ['누가', '언제', '어디', '무엇', '왜'];
   const guaranteed = requiredKinds.map((kind) => {
     const pool = shuffleArray(READING_PUZZLES.filter((puzzle) => puzzle.kind === kind));
     return pool[0];

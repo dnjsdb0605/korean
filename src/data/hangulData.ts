@@ -1477,6 +1477,8 @@ export const SENTENCE_PUZZLES: SentencePuzzle[] = [
   { wordId: 'l2-gong', parts: ['친구와', '공을', '차요.'] },
   { wordId: 'l3-halmeoni', parts: ['할머니께', '인사를', '드려요.'] },
   { wordId: 'l2-dal', parts: ['밤하늘에', '달이', '떠요.'] },
+  { wordId: 'l3-bihaenggi', parts: ['비행기가', '하늘을', '날아요.'] },
+  { wordId: 'l2-uyu', parts: ['동생이', '우유를', '마셔요.'] },
 ];
 
 export interface SpellingPuzzle {
@@ -1592,7 +1594,7 @@ export const PUNCTUATION_PUZZLES: PunctuationPuzzle[] = [
   { id: 'mul', wordId: 'l2-mul', sentence: '앗, 물이 정말 차갑구나', mark: '!' },
 ];
 
-export type ReadingKind = '누가' | '어디' | '무엇';
+export type ReadingKind = '누가' | '언제' | '어디' | '무엇' | '왜';
 
 export interface ReadingPuzzle {
   id: string;
@@ -1616,6 +1618,16 @@ export const READING_PUZZLES: ReadingPuzzle[] = [
   { id: 'sopung', wordId: 'l3-chaekgabang', kind: '무엇', sentences: ['오늘은 소풍날이에요.', '아버지께서 김밥을 싸 주셨어요.', '나는 딸기도 가방에 넣었어요.'], question: '아버지께서 무엇을 싸 주셨나요?', choices: ['김밥', '딸기', '빵'], answer: '김밥', clue: 1 },
   { id: 'chaek', wordId: 'l2-chaek', kind: '누가', sentences: ['우리는 도서관에 갔어요.', '누나는 공룡 책을 골랐어요.', '동생은 동물 책을 골랐어요.'], question: '공룡 책은 누가 골랐나요?', choices: ['누나', '동생', '친구'], answer: '누나', clue: 1 },
   { id: 'daramjwi', wordId: 'l3-daramjwi', kind: '어디', sentences: ['가을이 왔어요.', '다람쥐가 도토리를 많이 모았어요.', '도토리를 나무 구멍 속에 숨겼어요.'], question: '다람쥐는 도토리를 어디에 숨겼나요?', choices: ['나무 구멍 속', '땅속', '바위 밑'], answer: '나무 구멍 속', clue: 2 },
+  { id: 'haebaragi', wordId: 'l3-haebaragi', kind: '언제', sentences: ['봄에 해바라기 씨앗을 심었어요.', '날마다 물을 주었어요.', '여름에 노란 꽃이 피었어요.'], question: '노란 꽃은 언제 피었나요?', choices: ['여름', '봄', '겨울'], answer: '여름', clue: 2 },
+  { id: 'dal', wordId: 'l2-dal', kind: '언제', sentences: ['낮에 비가 왔어요.', '저녁에 비가 그쳤어요.', '밤에 둥근 달이 떴어요.'], question: '둥근 달은 언제 떴나요?', choices: ['밤', '낮', '저녁'], answer: '밤', clue: 2 },
+  { id: 'jiugae', wordId: 'l3-jiugae', kind: '언제', sentences: ['월요일에 지우개를 잃어버렸어요.', '화요일에도 찾지 못했어요.', '수요일에 책상 밑에서 찾았어요.'], question: '지우개를 언제 찾았나요?', choices: ['수요일', '월요일', '화요일'], answer: '수요일', clue: 2 },
+  { id: 'uyu', wordId: 'l2-uyu', kind: '언제', sentences: ['민수는 아침에 우유를 마셨어요.', '점심에는 밥을 먹었어요.', '저녁에는 국수를 먹었어요.'], question: '민수는 우유를 언제 마셨나요?', choices: ['아침', '점심', '저녁'], answer: '아침', clue: 0 },
+  { id: 'janggap', wordId: 'l3-janggap', kind: '왜', sentences: ['눈이 많이 왔어요.', '나는 손이 시려서 장갑을 꼈어요.', '친구와 눈사람을 만들었어요.'], question: '나는 장갑을 왜 꼈나요?', choices: ['손이 시려서', '비가 와서', '배가 고파서'], answer: '손이 시려서', clue: 1 },
+  { id: 'gom', wordId: 'l2-gom', kind: '왜', sentences: ['곰은 하루 종일 걸었어요.', '다리가 아파서 나무 밑에 앉았어요.', '시원한 바람이 불었어요.'], question: '곰은 왜 나무 밑에 앉았나요?', choices: ['다리가 아파서', '배가 고파서', '비가 와서'], answer: '다리가 아파서', clue: 1 },
+  { id: 'ppang', wordId: 'l3-ppang', kind: '왜', sentences: ['형이 빵을 만들었어요.', '빵이 뜨거워서 조금 기다렸어요.', '우리는 빵을 맛있게 먹었어요.'], question: '왜 조금 기다렸나요?', choices: ['빵이 뜨거워서', '빵이 작아서', '빵이 없어서'], answer: '빵이 뜨거워서', clue: 1 },
+  { id: 'geobugi', wordId: 'l3-geobugi', kind: '왜', sentences: ['거북이는 쉬지 않고 걸었어요.', '토끼는 낮잠을 자서 늦었어요.', '거북이가 먼저 도착했어요.'], question: '토끼는 왜 늦었나요?', choices: ['낮잠을 자서', '길을 잃어서', '다리가 아파서'], answer: '낮잠을 자서', clue: 1 },
+  { id: 'gimchi', wordId: 'l3-gimchi', kind: '누가', sentences: ['온 가족이 김치를 담갔어요.', '아버지께서 배추를 씻으셨어요.', '어머니께서 양념을 넣으셨어요.'], question: '누가 배추를 씻으셨나요?', choices: ['아버지', '어머니', '할머니'], answer: '아버지', clue: 1 },
+  { id: 'yeonpil', wordId: 'l3-yeonpil', kind: '무엇', sentences: ['미술 시간에 그림을 그렸어요.', '나는 연필로 집을 그렸어요.', '짝은 색연필로 꽃을 그렸어요.'], question: '나는 무엇을 그렸나요?', choices: ['집', '꽃', '나무'], answer: '집', clue: 1 },
 ];
 
 export interface InitialPuzzle {
