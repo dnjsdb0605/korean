@@ -24,6 +24,8 @@ interface Level4BatchimProps {
   onSuccess: () => void;
 }
 
+const IDLE_TEXT = '알맞은 받침 블록을 빈칸으로 끌어다 놓거나 터치하세요';
+const SOUND_DIFF_IDLE_TEXT = '소리와 쓰는 글자가 달라요. 글자 모양을 잘 보세요';
 const PEEK_DURATION_MS = 2000;
 const NORMAL_ADVANCE_MS = 1250;
 const SOUND_DIFF_ADVANCE_MS = 3200;
@@ -62,7 +64,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
   const [nudgePeekBtn, setNudgePeekBtn] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ type: 'idle' | 'error' | 'success'; text: string }>({
     type: 'idle',
-    text: '알맞은 받침 블록을 빈칸으로 끌어다 놓거나 터치하세요',
+    text: hasDiffSound ? SOUND_DIFF_IDLE_TEXT : IDLE_TEXT,
   });
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [visualPulse, setVisualPulse] = useState<boolean>(false);
@@ -160,7 +162,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
     setNudgePeekBtn(false);
     setFeedback({
       type: 'idle',
-      text: '알맞은 받침 블록을 빈칸으로 끌어다 놓거나 터치하세요',
+      text: hasDiffSound ? SOUND_DIFF_IDLE_TEXT : IDLE_TEXT,
     });
 
     const speakTimer = window.setTimeout(() => {
@@ -174,7 +176,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
       clearAllTimers();
       stopSpeaking();
     };
-  }, [puzzle.wordId, puzzle.syllableIndex, word, triggerSpeak, clearAllTimers]);
+  }, [puzzle.wordId, puzzle.syllableIndex, word, hasDiffSound, triggerSpeak, clearAllTimers]);
 
   const isPointInDropZone = (clientX: number, clientY: number): boolean => {
     const el = dropZoneRef.current;
@@ -325,142 +327,135 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
       </div>
 
       {/* Center Word Syllable Board */}
-      <div
-        className={`flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 card-tactile sm:px-6 ${
-          hasDiffSound ? 'py-2.5 sm:py-4' : 'py-4'
-        }`}
-      >
-        <div
-          className={`text-center text-sm font-medium text-slate-500 sm:text-sm ${
-            hasDiffSound ? 'mb-2 sm:mb-4' : 'mb-3 sm:mb-5'
-          }`}
-        >
-          {hasDiffSound
-            ? '소리와 쓰는 글자가 달라요. 글자 모양을 잘 보세요'
-            : '소리를 잘 듣고 빠진 받침을 채워 낱말을 완성해요'}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
-          {wordChars.map((ch, idx) => {
-            const isTarget = idx === puzzle.syllableIndex;
-
-            if (!isTarget) {
-              return (
-                <div key={idx} className="flex flex-col items-center gap-1">
-                  <div className="tile flex items-center justify-center bg-slate-100 font-display text-slate-800">
-                    {ch}
-                  </div>
-                  <span className="text-sm font-medium text-transparent select-none" aria-hidden="true">
-                    글자
-                  </span>
-                </div>
-              );
-            }
-
-            if (solved) {
-              return (
-                <div key={idx} className="flex flex-col items-center gap-1">
-                  <motion.div
-                    initial={{ scale: 0.85 }}
-                    animate={{ scale: [0.85, 1.16, 1], rotate: [0, -4, 4, 0] }}
-                    transition={{ duration: 0.45 }}
-                    className="tile flex items-center justify-center bg-emerald-600 font-display text-white"
-                  >
-                    {targetSyllable}
-                  </motion.div>
-                  <span className="text-sm font-bold text-emerald-600">완성!</span>
-                </div>
-              );
-            }
-
-            return (
-              <div
-                key={idx}
-                className="relative flex items-center gap-1.5 rounded-3xl bg-violet-100 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
-              >
-                <div className="flex flex-col items-center gap-1">
-                  <div className="tile flex items-center justify-center bg-white font-display text-slate-900">
-                    {baseSyllable}
-                  </div>
-                  <span className="text-sm font-medium text-slate-400">글자</span>
-                </div>
-
-                <span className="tile-op self-start font-display text-violet-500" aria-hidden="true">
-                  +
-                </span>
-
-                <div className="flex flex-col items-center gap-1">
-                  <motion.div
-                    ref={dropZoneRef}
-                    animate={isOverDropZone ? { scale: 1.08 } : { scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                    className={`tile flex items-center justify-center border-3 font-display transition-colors ${
-                      isOverDropZone
-                        ? 'border-violet-600 bg-violet-200 text-violet-700'
-                        : 'border-dashed border-violet-400 bg-white text-violet-500'
-                    }`}
-                    aria-label="빈 받침 칸"
-                  >
-                    ?
-                  </motion.div>
-                  <span className="text-sm font-bold text-violet-700">받침</span>
-                </div>
-
-                {/* Peek Overlay: covers [글자 + 받침] box without moving any layout */}
-                <AnimatePresence>
-                  {hasDiffSound && isPeeking && (
-                    <motion.div
-                      key="peek-overlay"
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.92 }}
-                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                      className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-3xl bg-violet-600 text-white"
-                      aria-live="polite"
-                    >
-                      <span className="l4-peek-char font-display select-none">
-                        {targetSyllable}
-                      </span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Peek Shape Button (only for puzzles where sound differs from spelling) */}
-        {hasDiffSound && (
-          <motion.button
-            type="button"
-            onClick={handlePeekShape}
-            disabled={solved}
-            tabIndex={solved ? -1 : 0}
-            aria-hidden={solved}
-            animate={
-              nudgePeekBtn
-                ? { scale: [1, 1.12, 0.97, 1.07, 1] }
-                : { scale: 1 }
-            }
-            transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
-            className={`mt-2.5 flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-2 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap sm:mt-4 sm:px-5 sm:text-base ${
-              solved
-                ? 'invisible pointer-events-none'
-                : nudgePeekBtn || isPeeking
-                ? 'border-violet-500 bg-violet-100 text-violet-900'
-                : 'border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100'
-            }`}
-          >
-            <Eye className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>글자 모양 보기</span>
-          </motion.button>
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 py-4 card-tactile sm:px-6">
+        {/* 소리와 글자가 다른 문제는 아래 안내 한 줄만 써요. 낮은 화면에서도 버튼이 들어가게요 */}
+        {!hasDiffSound && (
+          <div className="mb-3 text-center text-sm font-medium text-slate-500 sm:mb-5">
+            소리를 잘 듣고 빠진 받침을 채워 낱말을 완성해요
+          </div>
         )}
+
+        <div className="l4-board">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+            {wordChars.map((ch, idx) => {
+              const isTarget = idx === puzzle.syllableIndex;
+
+              if (!isTarget) {
+                return (
+                  <div key={idx} className="flex flex-col items-center gap-1">
+                    <div className="tile flex items-center justify-center bg-slate-100 font-display text-slate-800">
+                      {ch}
+                    </div>
+                    <span className="text-sm font-medium text-transparent select-none" aria-hidden="true">
+                      글자
+                    </span>
+                  </div>
+                );
+              }
+
+              if (solved) {
+                return (
+                  <div key={idx} className="flex flex-col items-center gap-1">
+                    <motion.div
+                      initial={{ scale: 0.85 }}
+                      animate={{ scale: [0.85, 1.16, 1], rotate: [0, -4, 4, 0] }}
+                      transition={{ duration: 0.45 }}
+                      className="tile flex items-center justify-center bg-emerald-600 font-display text-white"
+                    >
+                      {targetSyllable}
+                    </motion.div>
+                    <span className="text-sm font-bold text-emerald-600">완성!</span>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={idx}
+                  className="relative flex items-center gap-1.5 rounded-3xl bg-violet-100 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+                >
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="tile flex items-center justify-center bg-white font-display text-slate-900">
+                      {baseSyllable}
+                    </div>
+                    <span className="text-sm font-medium text-slate-400">글자</span>
+                  </div>
+
+                  <span className="tile-op self-start font-display text-violet-500" aria-hidden="true">
+                    +
+                  </span>
+
+                  <div className="flex flex-col items-center gap-1">
+                    <motion.div
+                      ref={dropZoneRef}
+                      animate={isOverDropZone ? { scale: 1.08 } : { scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                      className={`tile flex items-center justify-center border-3 font-display transition-colors ${
+                        isOverDropZone
+                          ? 'border-violet-600 bg-violet-200 text-violet-700'
+                          : 'border-dashed border-violet-400 bg-white text-violet-500'
+                      }`}
+                      aria-label="빈 받침 칸"
+                    >
+                      ?
+                    </motion.div>
+                    <span className="text-sm font-bold text-violet-700">받침</span>
+                  </div>
+
+                  {/* Peek Overlay: covers [글자 + 받침] box without moving any layout */}
+                  <AnimatePresence>
+                    {hasDiffSound && isPeeking && (
+                      <motion.div
+                        key="peek-overlay"
+                        initial={{ opacity: 0, scale: 0.92 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.92 }}
+                        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                        className="pointer-events-none l4-peek absolute inset-0 z-10 flex items-center justify-center rounded-3xl text-white"
+                        aria-live="polite"
+                      >
+                        <span className="l4-peek-char font-display select-none">
+                          {targetSyllable}
+                        </span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Peek Shape Button (only for puzzles where sound differs from spelling) */}
+          {hasDiffSound && (
+            <motion.button
+              type="button"
+              onClick={handlePeekShape}
+              disabled={solved}
+              tabIndex={solved ? -1 : 0}
+              aria-hidden={solved}
+              animate={
+                nudgePeekBtn
+                  ? { scale: [1, 1.12, 0.97, 1.07, 1] }
+                  : { scale: 1 }
+              }
+              transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
+              className={`flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-2 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap sm:px-5 sm:text-base ${
+                solved
+                  ? 'invisible pointer-events-none'
+                  : nudgePeekBtn || isPeeking
+                  ? 'border-violet-500 bg-violet-100 text-violet-900'
+                  : 'border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100'
+              }`}
+            >
+              <Eye className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>글자 모양 보기</span>
+            </motion.button>
+          )}
+        </div>
 
         {/* Inline accessible state message (color + icon + text) */}
         <div
-          className={`flex items-center justify-center gap-1.5 text-center text-sm font-medium ${
-            hasDiffSound ? 'mt-2 sm:mt-3.5' : 'mt-4'
-          } ${
+          className={`mt-4 flex items-center justify-center gap-1.5 text-center text-sm font-medium ${
             feedback.type === 'success'
               ? 'text-emerald-700'
               : feedback.type === 'error'
