@@ -13,8 +13,8 @@ https://dnjsdb0605.github.io/korean/ · s.1you.kr/한글 · 만든 사람 1you (
    - 자모 더하기: `src/data/hangulData.ts`의 `HANGUL_WORDS`(1단계 한 줄, `hintText`는 '치약의 ㅊ'처럼)와 `JAMO_STROKE_DATA`(획순대로, 좌표 0~1, 예시 낱말 `sampleWord`의 첫 글자에 그 자모가 들어 있게).
    - 낱말 더하기: `hangulData.ts`(2단계는 `ASSEMBLY_CONFIGS`도: 빈칸 1개, 보기 4개는 서로 다르고 정답 포함)와 `src/components/WordIllustration.tsx`의 전용 SVG 그림 `case '<id>'`. 3단계 `jamo`는 낱말 전체를 자모로 나눈 것.
    - 끝말잇기 더하기: `hangulData.ts`의 `WORD_TRAINS`. 보기 3장 중 앞 낱말의 끝 글자로 시작하는 그림은 하나뿐이어야 해요. 다르게 부르는 이름(강아지=개)도 살펴요. 두음 법칙으로 바꿔 잇지 않아요.
-- 글자 더하기 문제는 `src/data/blend.ts`의 `BLEND_PUZZLES`에 있어요. 틀린 보기는 자음·모음·받침 가운데 한 군데만 달라야 하고, 그림 낱말은 답으로 시작하거나(모음 문제) 답과 똑같아야 해요(받침 문제).
-- 새 놀이는 문제를 `shuffleArray(...).slice(0, 5)`로 고르지 말고 `hangulData.ts`의 `pickFresh('놀이 이름', ...)`로 골라요. 그래야 방금 푼 문제가 다음 판에 안 나와요. 조건이 있으면 `shuffleFresh`로 섞고 `rememberRound`로 기억해요.
+   - 글자 더하기 문제는 `src/data/blend.ts`의 `BLEND_PUZZLES`에 있어요. 틀린 보기는 자음·모음·받침 가운데 한 군데만 달라야 하고, 그림 낱말은 답으로 시작하거나(모음 문제) 답과 똑같아야 해요(받침 문제).
+   - 새 놀이는 문제를 `shuffleArray(...).slice(0, 5)`로 고르지 말고 `hangulData.ts`의 `pickFresh('놀이 이름', ...)`로 골라요. 그래야 방금 푼 문제가 다음 판에 안 나와요. 조건이 있으면 `shuffleFresh`로 섞고 `rememberRound`로 기억해요.
    - 새 놀이·자료: 필요한 컴포넌트를 새로 만들고, 처음 화면에 들어가는 길만 더해요.
 3. 바꾸지 않는 것: `.github/`, `index.html`의 OG 태그, `public/og.png`, `vite.config.ts`, 저장 키 `hangul_playground_state_v1`와 저장 형식(새 값은 더하기만, 예전 기록이 그대로 읽혀야 해요).
 4. 화면 글은 1·2학년이 읽을 수 있는 쉬운 존댓말로, 글자는 크게. 버튼은 손가락으로 누르기 좋게(48px 이상).
