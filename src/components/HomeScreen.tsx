@@ -26,6 +26,7 @@ interface HomeScreenProps {
   onOpenPunctuation: () => void;
   onOpenReading: () => void;
   onOpenInitial: () => void;
+  onOpenBlend: () => void;
   onOpenTime: () => void;
   onOpenChain: () => void;
   onOpenRecords: () => void;
@@ -62,6 +63,7 @@ export function HomeScreen({
   onOpenPunctuation,
   onOpenReading,
   onOpenInitial,
+  onOpenBlend,
   onOpenTime,
   onOpenChain,
   onOpenRecords,
@@ -92,6 +94,7 @@ export function HomeScreen({
       grade: '1학년 놀이',
       games: [
         { art: 'initial', name: '첫 자음 찾기', open: onOpenInitial },
+        { art: 'blend', name: '글자 더하기', open: onOpenBlend },
         {
           art: 'match',
           name: '짝 맞추기',

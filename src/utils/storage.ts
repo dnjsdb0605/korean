@@ -18,6 +18,7 @@ export const ACTIVITY_KEYS: ActivityKey[] = [
   'punctuation',
   'reading',
   'initial',
+  'blend',
   'time',
   'chain',
 ];
@@ -48,6 +49,7 @@ export function createEmptyRecords(): ActivityRecords {
       punctuation: 0,
       reading: 0,
       initial: 0,
+      blend: 0,
       time: 0,
       chain: 0,
     },
@@ -67,6 +69,7 @@ export function createEmptyRecords(): ActivityRecords {
       punctuation: 0,
       reading: 0,
       initial: 0,
+      blend: 0,
       time: 0,
       chain: 0,
     },

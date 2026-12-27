@@ -17,6 +17,7 @@ export type ScreenView =
   | 'punctuation'
   | 'reading'
   | 'initial'
+  | 'blend'
   | 'time'
   | 'chain'
   | 'worksheet'
@@ -42,6 +43,7 @@ export type ActivityKey =
   | 'punctuation'
   | 'reading'
   | 'initial'
+  | 'blend'
   | 'time'
   | 'chain';
 

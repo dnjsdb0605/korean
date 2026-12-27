@@ -60,6 +60,7 @@
 .zone-initial { --z: #ffab9e; --z-edge: #d97c6e; --z-deep: #a8321f; }
 .zone-time { --z: #9bdcf2; --z-edge: #62aec8; --z-deep: #0d5f80; }
 .zone-chain { --z: #aebcff; --z-edge: #7d8edb; --z-deep: #3a47b8; }
+.zone-blend { --z: #eef57a; --z-edge: #c4cc43; --z-deep: #4e6600; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 
@@ -159,6 +160,7 @@
 .jamo { border: 0; color: #fff; }
 .jamo-c { background: #2f6fe4; box-shadow: 0 6px 0 #1d4ba6; }
 .jamo-v { background: #ea5a26; box-shadow: 0 6px 0 #a93a12; }
+.jamo-b { background: #7c5ce6; box-shadow: 0 6px 0 #5538b5; }
 .jamo-wrong { background: #ffe1e6; color: #b4234a; box-shadow: 0 6px 0 #e79aa9; }
 .tile {
   --t: clamp(50px, min(calc((100vw - 162px) / var(--tiles, 4)), 15dvh), 116px);
@@ -178,6 +180,37 @@
 /* 첫 자음 찾기: 화면 높이에 맞춰 자음 블록과 그림 크기를 줄여요 */
 .initial-block { --s: clamp(76px, 15dvh, 148px); width: var(--s); height: var(--s); padding-top: calc(var(--s) * 0.05); border-radius: calc(var(--s) * 0.2); font-size: calc(var(--s) * 0.74); }
 .initial-pic { --s: min(clamp(72px, 14dvh, 128px), 22vw); width: var(--s); height: var(--s); }
+/* 글자 더하기: 블록·정답 칸·미리 비워 둔 그림 자리가 화면 크기에 맞춰 한눈에 들어와요 */
+.blend-top { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+.blend-eq { --bs: clamp(54px, min(14vw, 12dvh), 84px); gap: clamp(6px, 2vw, 14px); padding-top: 16px; padding-bottom: 6px; }
+.blend-block { width: var(--bs); height: var(--bs); padding-top: calc(var(--bs) * 0.05); border-radius: calc(var(--bs) * 0.22); font-size: calc(var(--bs) * 0.64); }
+.blend-op { font-size: clamp(24px, calc(var(--bs) * 0.42), 36px); line-height: 1; }
+.blend-answer { width: var(--bs); height: var(--bs); border-width: 3px; border-radius: calc(var(--bs) * 0.22); font-size: calc(var(--bs) * 0.56); }
+.blend-reward { display: flex; width: 100%; height: clamp(60px, 11dvh, 80px); align-items: center; justify-content: center; }
+.blend-pic { --s: clamp(56px, 10dvh, 76px); width: var(--s); height: var(--s); }
+.blend-reward-text { font-size: clamp(20px, 3.2dvh, 26px); line-height: 1.2; }
+.blend-meta { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.blend-prompt { font-size: clamp(18px, 3dvh, 26px); }
+.blend-choice { min-height: clamp(58px, 11dvh, 84px); font-size: clamp(32px, 5.5dvh, 44px); }
+@media (min-width: 640px) {
+  .blend-meta { flex-direction: row; gap: 14px; }
+}
+@media (max-height: 460px) {
+  .zone-blend header { padding-block: 6px; }
+  .blend-main { padding-block: 4px; }
+  .blend-stage { gap: 6px; }
+  .blend-card { gap: 6px; padding: 8px 16px; }
+  .blend-top { flex-direction: row; justify-content: center; gap: 16px; }
+  .blend-eq { --bs: 48px; gap: 8px; padding-top: 14px; padding-bottom: 5px; }
+  .blend-batchim-label { top: -14px; font-size: 11px; }
+  .blend-reward { width: 176px; height: 56px; justify-content: flex-start; }
+  .blend-pic { --s: 52px; }
+  .blend-reward-text { font-size: 18px; }
+  .blend-meta { flex-direction: row; gap: 12px; }
+  .blend-prompt { font-size: 18px; }
+  .blend-say { min-height: 28px; }
+  .blend-choice { min-height: 48px; font-size: 28px; }
+}
 /* 끝말잇기: 낱말 칸이 기차처럼 이어져요. 칸 크기는 화면 높이와 칸 수에 맞춰요 */
 .chain-stage { display: flex; width: 100%; flex-direction: column; align-items: center; gap: clamp(8px, 2.4dvh, 24px); }
 .train {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Printer, Star } from 'lucide-react';
 import { PlayHeader } from './components/PlayHeader';
+import { BlendGame } from './components/BlendGame';
 import { CompleteScreen } from './components/CompleteScreen';
 import { CounterGame } from './components/CounterGame';
 import { DictationGame } from './components/DictationGame';
@@ -519,6 +520,22 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'chain', true));
   }, []);
 
+  const handleOpenBlend = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('blend');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleBlendComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'blend', true));
+  }, []);
+
   const handleOpenRecords = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -554,6 +571,7 @@ export default function App() {
         onOpenPunctuation={handleOpenPunctuation}
         onOpenReading={handleOpenReading}
         onOpenInitial={handleOpenInitial}
+        onOpenBlend={handleOpenBlend}
         onOpenTime={handleOpenTime}
         onOpenChain={handleOpenChain}
         onOpenRecords={handleOpenRecords}
@@ -778,6 +796,17 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleChainComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'blend') {
+    return (
+      <BlendGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleBlendComplete}
         onGoHome={handleGoHome}
       />
     );

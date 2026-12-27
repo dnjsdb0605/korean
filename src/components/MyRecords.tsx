@@ -66,6 +66,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     symbol: '첫',
   },
   {
+    key: 'blend',
+    label: '글자 더하기',
+    accentBg: 'bg-lime-50',
+    accentText: 'text-lime-800',
+    symbol: '더',
+  },
+  {
     key: 'match',
     label: '짝 맞추기',
     accentBg: 'bg-amber-50',

@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'time' | 'chain';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'blend' | 'time' | 'chain';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -306,6 +306,13 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <rect x="4" y="25" width="50" height="50" rx="12" fill={BLUE} {...thin} />
           <text x="29" y="65" textAnchor="middle" fontSize="40" fill="#fff" className="font-display">ㄱ</text>
           <Pic id="l2-gicha" x={56} y={18} size={64} />
+        </>
+      )}
+      {name === 'blend' && (
+        <>
+          <Block x={6} y={24} size={42} color={BLUE} edge="#1D4ED8" text="ㄱ" tilt={-5} />
+          <path d="M54 48h12M60 42v12" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+          <Block x={72} y={24} size={42} color={ORANGE} edge="#C2410C" text="ㅏ" tilt={5} />
         </>
       )}
       {name === 'chain' && (
