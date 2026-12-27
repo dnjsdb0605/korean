@@ -6,7 +6,9 @@ import {
   INITIAL_PUZZLES,
   InitialPuzzle,
   getWordById,
+  rememberRound,
   shuffleArray,
+  shuffleFresh,
 } from '../data/hangulData';
 import {
   playCorrectSound,
@@ -45,7 +47,7 @@ function getInitialConsonant(word: string): string {
 }
 
 function pickRoundPuzzles(): InitialPuzzle[] {
-  const shuffled = shuffleArray(INITIAL_PUZZLES);
+  const shuffled = shuffleFresh('initial', INITIAL_PUZZLES, (puzzle) => puzzle.answerId);
   const picked: InitialPuzzle[] = [];
   const usedJamos = new Set<string>();
 
@@ -56,7 +58,7 @@ function pickRoundPuzzles(): InitialPuzzle[] {
     if (picked.length >= QUESTIONS_PER_ROUND) break;
   }
 
-  return picked;
+  return rememberRound('initial', picked, (puzzle) => puzzle.answerId);
 }
 
 export function InitialGame({

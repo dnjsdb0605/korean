@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Headphones, Home, RotateCcw, Star, Volume2, VolumeX } from 'lucide-react';
 import { PlayHeader } from './PlayHeader';
-import { HANGUL_WORDS, shuffleArray } from '../data/hangulData';
+import { HANGUL_WORDS, pickFresh, shuffleArray } from '../data/hangulData';
 import { WordItem } from '../types/app';
 import {
   playCorrectSound,
@@ -32,7 +32,7 @@ const DISTRACTOR_COUNT = 2;
 
 function pickDictationRoundWords(): WordItem[] {
   const pool = HANGUL_WORDS.filter((item) => item.level === 2 || item.level === 3);
-  return shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('dictation', pool, (item) => item.id, QUESTIONS_PER_ROUND);
 }
 
 function buildSyllableTiles(target: WordItem): SyllableTile[] {

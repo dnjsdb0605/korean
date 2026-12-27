@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, Clock, Home, RotateCcw, Star, Trophy } from 'lucide-react';
 import { PlayHeader } from './PlayHeader';
-import { HANGUL_WORDS, shuffleArray } from '../data/hangulData';
+import { HANGUL_WORDS, pickFresh, shuffleArray } from '../data/hangulData';
 import {
   playCorrectSound,
   playFanfareSound,
@@ -40,7 +40,7 @@ const COMPLETE_DELAY_MS = 650;
 
 function createShuffledDeck(): MatchCard[] {
   const pool = HANGUL_WORDS.filter((item) => item.level === 2 || item.level === 3);
-  const picked = shuffleArray(pool).slice(0, TOTAL_PAIRS);
+  const picked = pickFresh('match', pool, (item) => item.id, TOTAL_PAIRS);
   const cards: MatchCard[] = [];
 
   for (const item of picked) {

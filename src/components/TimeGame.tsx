@@ -6,7 +6,9 @@ import {
   TimePuzzle,
   TimeWord,
   getWordById,
+  rememberRound,
   shuffleArray,
+  shuffleFresh,
 } from '../data/hangulData';
 import {
   playCorrectSound,
@@ -55,28 +57,18 @@ const WRONG_HELP: Record<TimeWord, string> = {
 };
 
 function pickRoundQuestions(): RoundTimeQuestion[] {
-  const verbPast = shuffleArray(
-    TIME_PUZZLES.filter((p) => p.kind === 'verb' && p.time === '어제')
-  )[0];
-  const verbFuture = shuffleArray(
-    TIME_PUZZLES.filter((p) => p.kind === 'verb' && p.time === '내일')
-  )[0];
-  const timeNow = shuffleArray(
-    TIME_PUZZLES.filter((p) => p.kind === 'time' && p.time === '지금')
-  )[0];
-  const timePastOrFuture = shuffleArray(
-    TIME_PUZZLES.filter(
-      (p) => p.kind === 'time' && (p.time === '어제' || p.time === '내일')
-    )
-  )[0];
+  const pool = shuffleFresh('time', TIME_PUZZLES, (p) => p.id);
+  const verbPast = pool.filter((p) => p.kind === 'verb' && p.time === '어제')[0];
+  const verbFuture = pool.filter((p) => p.kind === 'verb' && p.time === '내일')[0];
+  const timeNow = pool.filter((p) => p.kind === 'time' && p.time === '지금')[0];
+  const timePastOrFuture = pool.filter((p) => p.kind === 'time' && p.time !== '지금')[0];
 
   const guaranteed = [verbPast, verbFuture, timeNow, timePastOrFuture];
   const pickedIds = new Set(guaranteed.map((p) => p.id));
-  const extra = shuffleArray(
-    TIME_PUZZLES.filter((p) => !pickedIds.has(p.id))
-  )[0];
+  const extra = pool.filter((p) => !pickedIds.has(p.id))[0];
+  const picked = rememberRound('time', shuffleArray([...guaranteed, extra]), (p) => p.id);
 
-  return shuffleArray([...guaranteed, extra]).map((puzzle) => ({
+  return picked.map((puzzle) => ({
     puzzle,
     shuffledChoices: shuffleArray(puzzle.choices),
   }));

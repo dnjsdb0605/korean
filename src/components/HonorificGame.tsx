@@ -5,6 +5,7 @@ import {
   HONORIFIC_PUZZLES,
   HonorificPuzzle,
   getWordById,
+  pickFresh,
   shuffleArray,
 } from '../data/hangulData';
 import {
@@ -29,7 +30,7 @@ interface HonorificGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): HonorificPuzzle[] {
-  return shuffleArray(HONORIFIC_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('honorific', HONORIFIC_PUZZLES, (puzzle) => puzzle.id, QUESTIONS_PER_ROUND);
 }
 
 export function HonorificGame({

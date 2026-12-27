@@ -6,7 +6,9 @@ import {
   PunctuationMark,
   PunctuationPuzzle,
   getWordById,
+  rememberRound,
   shuffleArray,
+  shuffleFresh,
 } from '../data/hangulData';
 import {
   playCorrectSound,
@@ -43,16 +45,14 @@ const MARK_INFO: Record<PunctuationMark, { name: string; explanation: string }> 
 
 function pickRoundPuzzles(): PunctuationPuzzle[] {
   const requiredMarks: PunctuationMark[] = ['.', '?', '!'];
+  const pool = shuffleFresh('punctuation', PUNCTUATION_PUZZLES, (puzzle) => puzzle.id);
   const guaranteed = requiredMarks.map((mark) => {
-    const pool = shuffleArray(PUNCTUATION_PUZZLES.filter((puzzle) => puzzle.mark === mark));
-    return pool[0];
+    return pool.filter((puzzle) => puzzle.mark === mark)[0];
   });
   const pickedIds = new Set(guaranteed.map((puzzle) => puzzle.id));
-  const extras = shuffleArray(
-    PUNCTUATION_PUZZLES.filter((puzzle) => !pickedIds.has(puzzle.id))
-  ).slice(0, QUESTIONS_PER_ROUND - guaranteed.length);
+  const extras = pool.filter((puzzle) => !pickedIds.has(puzzle.id)).slice(0, QUESTIONS_PER_ROUND - guaranteed.length);
 
-  return shuffleArray([...guaranteed, ...extras]);
+  return rememberRound('punctuation', shuffleArray([...guaranteed, ...extras]), (puzzle) => puzzle.id);
 }
 
 export function PunctuationGame({

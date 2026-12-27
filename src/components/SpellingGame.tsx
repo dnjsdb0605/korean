@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Home, RotateCcw, Star, Volume2 } from 'lucide-react';
 import {
   getWordById,
+  pickFresh,
   shuffleArray,
   SPELLING_PUZZLES,
   SpellingPuzzle,
@@ -29,7 +30,7 @@ interface SpellingGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): SpellingPuzzle[] {
-  return shuffleArray(SPELLING_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('spelling', SPELLING_PUZZLES, (puzzle) => puzzle.wordId, QUESTIONS_PER_ROUND);
 }
 
 export function SpellingGame({

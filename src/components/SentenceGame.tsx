@@ -5,6 +5,7 @@ import {
   getWordById,
   SENTENCE_PUZZLES,
   SentencePuzzle,
+  pickFresh,
   shuffleArray,
 } from '../data/hangulData';
 import {
@@ -34,7 +35,7 @@ interface PartTile {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): SentencePuzzle[] {
-  return shuffleArray(SENTENCE_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('sentence', SENTENCE_PUZZLES, (puzzle) => puzzle.wordId, QUESTIONS_PER_ROUND);
 }
 
 function buildShuffledTiles(puzzle: SentencePuzzle): PartTile[] {

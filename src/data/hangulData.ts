@@ -1394,9 +1394,31 @@ export function shuffleArray<T>(items: T[]): T[] {
   return arr;
 }
 
+/** 놀이마다 바로 앞 판에 나온 문제. 화면을 새로 열면 잊어요(저장하지 않아요) */
+const lastRoundIds = new Map<string, Set<string>>();
+
+/** 섞되, 바로 앞 판에 나온 문제는 맨 뒤로 보내요. 앞에서부터 고르면 방금 푼 문제가 또 나오지 않아요 */
+export function shuffleFresh<T>(game: string, items: T[], idOf: (item: T) => string): T[] {
+  const last = lastRoundIds.get(game);
+  const shuffled = shuffleArray(items);
+  if (!last) return shuffled;
+  return [...shuffled.filter((item) => !last.has(idOf(item))), ...shuffled.filter((item) => last.has(idOf(item)))];
+}
+
+/** 이번 판에 고른 문제를 기억해 둬요. 고른 문제를 그대로 돌려줘요 */
+export function rememberRound<T>(game: string, picked: T[], idOf: (item: T) => string): T[] {
+  lastRoundIds.set(game, new Set(picked.map(idOf)));
+  return picked;
+}
+
+/** 방금 푼 문제를 피해 count개를 골라요. 남은 문제가 모자라면 앞 판 문제로 채워요 */
+export function pickFresh<T>(game: string, items: T[], idOf: (item: T) => string, count = 5): T[] {
+  return rememberRound(game, shuffleFresh(game, items, idOf).slice(0, count), idOf);
+}
+
 export function pickRandomQuestions(level: LearningLevel, count = 5): WordItem[] {
   const pool = HANGUL_WORDS.filter((item) => item.level === level);
-  return shuffleArray(pool).slice(0, count);
+  return pickFresh(`level${level}`, pool, (item) => item.id, count);
 }
 
 export function buildQuizChoices(target: WordItem): WordItem[] {
@@ -1443,7 +1465,7 @@ export const BATCHIM_PUZZLES: BatchimPuzzle[] = [
 ];
 
 export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {
-  return shuffleArray(BATCHIM_PUZZLES).slice(0, count);
+  return pickFresh('level4', BATCHIM_PUZZLES, (puzzle) => puzzle.wordId, count);
 }
 
 export function getWordById(wordId: string): WordItem | undefined {
@@ -1765,11 +1787,15 @@ export function pickWordTrains(count = 5): WordTrain[] {
     }
     return null;
   };
-  const shuffled = shuffleArray(WORD_TRAINS);
-  const longFirst = shuffled.filter((t) => links(t) >= 2);
-  for (const first of longFirst) {
-    const found = search([first], shuffled.filter((t) => t !== first), count - links(first));
-    if (found) return [...found].sort((a, b) => links(b) - links(a));
+  const trainId = (train: WordTrain) => train.id;
+  const shuffled = shuffleFresh('chain', WORD_TRAINS, trainId);
+  const last = lastRoundIds.get('chain');
+  // 앞 판에 나온 기차를 모두 뺀 채로 먼저 짜 보고, 안 되면 다 넣고 짜요
+  for (const pool of [shuffled.filter((t) => !last?.has(t.id)), shuffled]) {
+    for (const first of pool.filter((t) => links(t) >= 2)) {
+      const found = search([first], pool.filter((t) => t !== first), count - links(first));
+      if (found) return rememberRound('chain', [...found].sort((x, y) => links(y) - links(x)), trainId);
+    }
   }
   return shuffled.slice(0, 1);
 }

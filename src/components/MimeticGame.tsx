@@ -5,6 +5,7 @@ import {
   getWordById,
   MIMETIC_PUZZLES,
   MimeticPuzzle,
+  pickFresh,
   shuffleArray,
 } from '../data/hangulData';
 import {
@@ -29,7 +30,7 @@ interface MimeticGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): MimeticPuzzle[] {
-  return shuffleArray(MIMETIC_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('mimetic', MIMETIC_PUZZLES, (puzzle) => puzzle.wordId, QUESTIONS_PER_ROUND);
 }
 
 function buildChoices(target: MimeticPuzzle): string[] {

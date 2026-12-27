@@ -5,6 +5,7 @@ import {
   COUNTER_PUZZLES,
   CounterPuzzle,
   getWordById,
+  pickFresh,
   shuffleArray,
 } from '../data/hangulData';
 import {
@@ -29,7 +30,7 @@ interface CounterGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): CounterPuzzle[] {
-  return shuffleArray(COUNTER_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('counter', COUNTER_PUZZLES, (puzzle) => puzzle.wordId, QUESTIONS_PER_ROUND);
 }
 
 export function CounterGame({

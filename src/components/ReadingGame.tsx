@@ -6,7 +6,9 @@ import {
   ReadingKind,
   ReadingPuzzle,
   getWordById,
+  rememberRound,
   shuffleArray,
+  shuffleFresh,
 } from '../data/hangulData';
 import {
   playCorrectSound,
@@ -31,16 +33,14 @@ const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): ReadingPuzzle[] {
   const requiredKinds: ReadingKind[] = ['누가', '언제', '어디', '무엇', '왜'];
+  const pool = shuffleFresh('reading', READING_PUZZLES, (puzzle) => puzzle.id);
   const guaranteed = requiredKinds.map((kind) => {
-    const pool = shuffleArray(READING_PUZZLES.filter((puzzle) => puzzle.kind === kind));
-    return pool[0];
+    return pool.filter((puzzle) => puzzle.kind === kind)[0];
   });
   const pickedIds = new Set(guaranteed.map((puzzle) => puzzle.id));
-  const extras = shuffleArray(
-    READING_PUZZLES.filter((puzzle) => !pickedIds.has(puzzle.id))
-  ).slice(0, QUESTIONS_PER_ROUND - guaranteed.length);
+  const extras = pool.filter((puzzle) => !pickedIds.has(puzzle.id)).slice(0, QUESTIONS_PER_ROUND - guaranteed.length);
 
-  return shuffleArray([...guaranteed, ...extras]);
+  return rememberRound('reading', shuffleArray([...guaranteed, ...extras]), (puzzle) => puzzle.id);
 }
 
 export function ReadingGame({

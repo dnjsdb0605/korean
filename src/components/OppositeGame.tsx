@@ -4,6 +4,7 @@ import { CheckCircle2, Home, RotateCcw, Star } from 'lucide-react';
 import {
   OPPOSITE_PUZZLES,
   OppositePuzzle,
+  pickFresh,
   shuffleArray,
 } from '../data/hangulData';
 import {
@@ -28,7 +29,7 @@ interface OppositeGameProps {
 const QUESTIONS_PER_ROUND = 5;
 
 function pickRoundPuzzles(): OppositePuzzle[] {
-  return shuffleArray(OPPOSITE_PUZZLES).slice(0, QUESTIONS_PER_ROUND);
+  return pickFresh('opposite', OPPOSITE_PUZZLES, (puzzle) => puzzle.id, QUESTIONS_PER_ROUND);
 }
 
 export function OppositeGame({
