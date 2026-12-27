@@ -22,6 +22,8 @@ export type ScreenView =
   | 'worksheet'
   | 'sheets'
   | 'quizSheet'
+  | 'grade2Sheet'
+  | 'readingSheet'
   | 'records';
 
 export type ActivityKey =

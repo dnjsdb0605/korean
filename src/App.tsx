@@ -19,6 +19,7 @@ import { MyRecords } from './components/MyRecords';
 import { OppositeGame } from './components/OppositeGame';
 import { PunctuationGame } from './components/PunctuationGame';
 import { QuizSheetPrint } from './components/QuizSheetPrint';
+import { Grade2SheetPrint, ReadingSheetPrint } from './components/Grade2SheetPrint';
 import { ReadingGame } from './components/ReadingGame';
 import { SentenceGame } from './components/SentenceGame';
 import { SheetMenu, SheetTarget } from './components/SheetMenu';
@@ -331,6 +332,8 @@ export default function App() {
     if (target.kind === 'quiz') {
       setQuizSheetStage(target.stage);
       setScreen('quizSheet');
+    } else if (target.kind === 'grade2' || target.kind === 'reading') {
+      setScreen(target.kind === 'grade2' ? 'grade2Sheet' : 'readingSheet');
     } else if (target.kind === 'worksheet') {
       setWorksheetInitialCategory(target.category);
       setScreen('worksheet');
@@ -625,6 +628,14 @@ export default function App() {
         onGoHome={handleBackToSheets}
       />
     );
+  }
+
+  if (screen === 'grade2Sheet') {
+    return <Grade2SheetPrint isAudioMuted={appState.isAudioMuted} onGoBack={handleBackToSheets} />;
+  }
+
+  if (screen === 'readingSheet') {
+    return <ReadingSheetPrint isAudioMuted={appState.isAudioMuted} onGoBack={handleBackToSheets} />;
   }
 
   if (screen === 'cards') {

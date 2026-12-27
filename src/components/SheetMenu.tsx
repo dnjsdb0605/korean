@@ -1,14 +1,16 @@
-import { ClipboardList, FileText, PenLine, Printer } from 'lucide-react';
+import { BookOpen, ClipboardList, FileText, PenLine, Printer } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { QuizStage } from '../data/quizSheet';
 import { playPopSound, unlockAudio } from '../utils/audio';
 import { PlayHeader } from './PlayHeader';
-import { StageArt } from './PlaygroundArt';
+import { GameArt, StageArt } from './PlaygroundArt';
 import { CardScope } from './WordCardPrint';
 import { WorksheetCategory } from './WorksheetPrint';
 
 export type SheetTarget =
   | { kind: 'quiz'; stage: QuizStage }
+  | { kind: 'grade2' }
+  | { kind: 'reading' }
   | { kind: 'worksheet'; category: WorksheetCategory }
   | { kind: 'cards'; scope: CardScope };
 
@@ -119,6 +121,12 @@ const STAGE_CARDS: StageCardConfig[] = [
   },
 ];
 
+/** 2학년 놀이 문제를 종이로 푸는 학습지 */
+const GRADE2_BUTTONS: StageSheetButton[] = [
+  { label: '2학년 놀이 문제', icon: ClipboardList, primary: true, target: { kind: 'grade2' } },
+  { label: '짧은 글 읽기', icon: BookOpen, primary: true, target: { kind: 'reading' } },
+];
+
 export function SheetMenu({
   isAudioMuted,
   onToggleMute,
@@ -137,6 +145,25 @@ export function SheetMenu({
     unlockAudio();
     playPopSound(isAudioMuted);
     onOpen(target);
+  };
+
+  const renderButton = (btn: StageSheetButton) => {
+    const Icon = btn.icon;
+    return (
+      <button
+        key={btn.label}
+        type="button"
+        onClick={() => handleOpen(btn.target)}
+        className={`flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-base font-bold transition-colors cursor-pointer sm:text-lg ${
+          btn.primary
+            ? 'bg-blue-600 text-white hover:bg-blue-700 btn-tactile-blue'
+            : 'bg-slate-100 text-slate-800 hover:bg-slate-200 card-tactile btn-tactile-slate'
+        }`}
+      >
+        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span>{btn.label}</span>
+      </button>
+    );
   };
 
   return (
@@ -171,28 +198,19 @@ export function SheetMenu({
                 </div>
 
                 <div className="flex flex-col gap-2.5">
-                  {card.buttons.map((btn) => {
-                    const Icon = btn.icon;
-                    return (
-                      <button
-                        key={btn.label}
-                        type="button"
-                        onClick={() => handleOpen(btn.target)}
-                        className={`flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-base font-bold transition-colors cursor-pointer sm:text-lg ${
-                          btn.primary
-                            ? 'bg-blue-600 text-white hover:bg-blue-700 btn-tactile-blue'
-                            : 'bg-slate-100 text-slate-800 hover:bg-slate-200 card-tactile btn-tactile-slate'
-                        }`}
-                      >
-                        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                        <span>{btn.label}</span>
-                      </button>
-                    );
-                  })}
+                  {card.buttons.map(renderButton)}
                 </div>
               </section>
             );
           })}
+
+          <section className="flex flex-col gap-4 rounded-3xl bg-white p-5 sm:col-span-2 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-2xl leading-tight text-slate-900 sm:text-[26px]">2학년 놀이</h2>
+              <GameArt name="reading" className="h-16 w-auto shrink-0" />
+            </div>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4">{GRADE2_BUTTONS.map(renderButton)}</div>
+          </section>
         </div>
       </main>
     </div>

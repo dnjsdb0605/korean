@@ -413,6 +413,47 @@
   .games:has(li:nth-child(8):last-child) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
+/* ===== 2학년 학습지 (A4 세로, 여백 10mm) =====
+   모든 크기를 --u(종이의 1mm)로 정해서 화면 미리보기와 종이가 똑같아요 */
+.a4 { container-type: inline-size; background: #fff; color: #0f172a; }
+.a4-in { --u: calc(100cqw / 210); box-sizing: border-box; height: calc(297 * var(--u)); padding: calc(10 * var(--u)); font-family: var(--font-sans); }
+.a4-head { display: flex; height: calc(12 * var(--u)); align-items: flex-start; justify-content: space-between; border-bottom: calc(0.3 * var(--u)) solid #94a3b8; font-size: calc(5 * var(--u)); font-weight: 700; line-height: 1.5; }
+.a4-name { font-size: calc(4.4 * var(--u)); font-weight: 500; }
+.a4-answer { color: #d92d20; font-weight: 700; }
+
+.g2-list { display: grid; height: calc(265 * var(--u)); grid-template-rows: repeat(8, 1fr); }
+.g2-row { position: relative; display: flex; align-items: center; gap: calc(6 * var(--u)); padding-left: calc(9 * var(--u)); }
+.g2-row + .g2-row { border-top: calc(0.25 * var(--u)) solid #cbd5e1; }
+.g2-num { position: absolute; top: calc(3.5 * var(--u)); left: 0; width: calc(8 * var(--u)); font-size: calc(5 * var(--u)); font-weight: 700; line-height: 1; }
+.g2-pics { display: flex; flex-shrink: 0; gap: calc(3 * var(--u)); }
+.g2-pic { width: calc(26 * var(--u)); height: calc(26 * var(--u)); flex-shrink: 0; }
+.g2-body { min-width: 0; flex: 1; }
+.g2-sentence { display: flex; align-items: center; gap: calc(2.4 * var(--u)); font-size: calc(6.8 * var(--u)); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.g2-blank { display: inline-flex; width: calc((var(--n) * 8 + 7) * var(--u)); height: calc(12.5 * var(--u)); flex-shrink: 0; align-items: center; justify-content: center; border: calc(0.4 * var(--u)) solid #64748b; border-radius: calc(1.6 * var(--u)); }
+.g2-choices { display: flex; align-items: center; gap: calc(7 * var(--u)); margin-top: calc(2.4 * var(--u)); font-size: calc(5.6 * var(--u)); line-height: 1.2; white-space: nowrap; }
+.g2-kind { padding: calc(0.6 * var(--u)) calc(2.2 * var(--u)); border: calc(0.25 * var(--u)) solid #94a3b8; border-radius: 99px; color: #475569; font-size: calc(3.7 * var(--u)); font-weight: 700; }
+.g2-choice { font-weight: 700; }
+.g2-mark { font-size: 1.35em; line-height: 0.8; }
+
+.rd-list { display: grid; height: calc(265 * var(--u)); grid-template-rows: repeat(2, 1fr); }
+.rd-block { padding-top: calc(8 * var(--u)); }
+.rd-block + .rd-block { border-top: calc(0.25 * var(--u)) solid #cbd5e1; }
+.rd-text { position: relative; display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)) calc(13 * var(--u)); border: calc(0.4 * var(--u)) solid #64748b; border-radius: calc(4 * var(--u)); font-size: calc(6.6 * var(--u)); font-weight: 500; line-height: 2; }
+.rd-text .g2-num { top: calc(5 * var(--u)); left: calc(5 * var(--u)); }
+.rd-pic { width: calc(31 * var(--u)); height: calc(31 * var(--u)); flex-shrink: 0; }
+.rd-clue { text-decoration: underline; text-decoration-color: #d92d20; text-decoration-thickness: calc(0.7 * var(--u)); text-underline-offset: calc(1.8 * var(--u)); }
+.rd-question { margin-top: calc(9 * var(--u)); font-size: calc(6.8 * var(--u)); font-weight: 700; line-height: 1.4; }
+.rd-choices { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: calc(9 * var(--u)); text-align: center; font-size: calc(6.6 * var(--u)); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.rd-choice { justify-self: center; padding: calc(2.6 * var(--u)) calc(5 * var(--u)); border: calc(0.7 * var(--u)) solid transparent; border-radius: 99px; }
+.rd-right { border-color: #d92d20; color: #d92d20; font-weight: 700; }
+.rd-line { display: flex; height: calc(20 * var(--u)); align-items: flex-end; padding: 0 calc(3 * var(--u)) calc(2 * var(--u)); border-bottom: calc(0.4 * var(--u)) solid #64748b; font-size: calc(6.8 * var(--u)); line-height: 1.2; }
+
+@media print {
+  .a4 { container-type: normal; break-inside: avoid; }
+  .a4 + .a4 { break-before: page; }
+  .a4-in { --u: 1mm; width: 190mm; height: 277mm; padding: 0; overflow: hidden; }
+}
+
 /* Writing notebook grid paper guide */
 .notebook-grid {
   background-color: #ffffff;
