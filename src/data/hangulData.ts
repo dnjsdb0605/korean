@@ -30,6 +30,10 @@ export interface BatchimPuzzle {
   syllableIndex: number;
   answer: string;
   choices: string[];
+  /** 쓰는 글자와 소리가 다른 받침일 때만 써요 (숲 → 숩) */
+  sound?: string;
+  /** 보기 중에서 answer와 소리가 같은 받침 (숲의 ㅂ) */
+  sameSound?: string;
 }
 
 function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Point2D[] {
@@ -46,7 +50,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 119 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 초등 1·2학년 낱말과 자모. 1단계 자모, 2단계 글자 조립, 3단계 낱말 퀴즈, 4단계 받침에만 나오는 낱말
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (40 items) =====
@@ -173,6 +177,16 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-dwaeji', level: 3, word: '돼지', jamo: ['ㄷ', 'ㅙ', 'ㅈ', 'ㅣ'], emoji: '🐷', hintText: '코가 납작하고 꿀꿀 소리를 내요' },
   { id: 'l3-wonsungi', level: 3, word: '원숭이', jamo: ['ㅇ', 'ㅝ', 'ㄴ', 'ㅅ', 'ㅜ', 'ㅇ', 'ㅇ', 'ㅣ'], emoji: '🐒', hintText: '나무를 잘 타고 바나나를 좋아해요' },
   { id: 'l3-chijeu', level: 3, word: '치즈', jamo: ['ㅊ', 'ㅣ', 'ㅈ', 'ㅡ'], emoji: '🧀', hintText: '우유로 만들어요. 피자에 넣으면 쭉 늘어나요' },
+
+  // ===== Level 4: 받침 찾기에만 나오는 낱말 (소리와 글자가 다른 받침, 8 items) =====
+  { id: 'l4-kkot', level: 4, word: '꽃', jamo: ['ㄲ', 'ㅗ', 'ㅊ'], emoji: '🌷', hintText: '봄에 활짝 피고 향기가 좋아요' },
+  { id: 'l4-ip', level: 4, word: '잎', jamo: ['ㅇ', 'ㅣ', 'ㅍ'], emoji: '🌿', hintText: '나뭇가지에 초록색으로 돋아나요' },
+  { id: 'l4-sup', level: 4, word: '숲', jamo: ['ㅅ', 'ㅜ', 'ㅍ'], emoji: '🌲', hintText: '나무가 아주 많이 모여 있어요' },
+  { id: 'l4-bueok', level: 4, word: '부엌', jamo: ['ㅂ', 'ㅜ', 'ㅇ', 'ㅓ', 'ㅋ'], emoji: '🍳', hintText: '음식을 만들고 설거지하는 곳이에요' },
+  { id: 'l4-sot', level: 4, word: '솥', jamo: ['ㅅ', 'ㅗ', 'ㅌ'], emoji: '🍲', hintText: '밥을 짓고 국을 끓일 때 써요' },
+  { id: 'l4-bat', level: 4, word: '밭', jamo: ['ㅂ', 'ㅏ', 'ㅌ'], emoji: '🥬', hintText: '배추와 무를 심어 기르는 땅이에요' },
+  { id: 'l4-sutgarak', level: 4, word: '숟가락', jamo: ['ㅅ', 'ㅜ', 'ㄷ', 'ㄱ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㄱ'], emoji: '🥄', hintText: '밥이나 국을 떠서 먹을 때 써요' },
+  { id: 'l4-jeotso', level: 4, word: '젖소', jamo: ['ㅈ', 'ㅓ', 'ㅈ', 'ㅅ', 'ㅗ'], emoji: '🐄', hintText: '얼룩무늬가 있고 우유를 줘요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {
@@ -1462,10 +1476,48 @@ export const BATCHIM_PUZZLES: BatchimPuzzle[] = [
   { wordId: 'l2-bit', syllableIndex: 0, answer: 'ㅅ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'] },
   { wordId: 'l3-beoseot', syllableIndex: 1, answer: 'ㅅ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅅ'] },
   { wordId: 'l3-robot', syllableIndex: 1, answer: 'ㅅ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ'] },
+  // 쓰는 글자와 소리가 다른 받침: 보기에 소리가 같은 받침(sameSound)이 하나 들어 있어요
+  { wordId: 'l4-kkot', syllableIndex: 0, answer: 'ㅊ', choices: ['ㄱ', 'ㅁ', 'ㅅ', 'ㅊ'], sound: '꼳', sameSound: 'ㅅ' },
+  { wordId: 'l4-ip', syllableIndex: 0, answer: 'ㅍ', choices: ['ㄴ', 'ㄹ', 'ㅂ', 'ㅍ'], sound: '입', sameSound: 'ㅂ' },
+  { wordId: 'l4-sup', syllableIndex: 0, answer: 'ㅍ', choices: ['ㄱ', 'ㄴ', 'ㅂ', 'ㅍ'], sound: '숩', sameSound: 'ㅂ' },
+  { wordId: 'l4-bueok', syllableIndex: 1, answer: 'ㅋ', choices: ['ㄱ', 'ㄴ', 'ㅁ', 'ㅋ'], sound: '부억', sameSound: 'ㄱ' },
+  { wordId: 'l4-sot', syllableIndex: 0, answer: 'ㅌ', choices: ['ㄱ', 'ㅁ', 'ㅅ', 'ㅌ'], sound: '솓', sameSound: 'ㅅ' },
+  { wordId: 'l4-bat', syllableIndex: 0, answer: 'ㅌ', choices: ['ㄴ', 'ㅅ', 'ㅇ', 'ㅌ'], sound: '받', sameSound: 'ㅅ' },
+  { wordId: 'l4-sutgarak', syllableIndex: 0, answer: 'ㄷ', choices: ['ㄴ', 'ㄷ', 'ㅅ', 'ㅇ'], sound: '숟까락', sameSound: 'ㅅ' },
+  { wordId: 'l4-jeotso', syllableIndex: 0, answer: 'ㅈ', choices: ['ㄱ', 'ㄴ', 'ㅅ', 'ㅈ'], sound: '젇쏘', sameSound: 'ㅅ' },
 ];
 
+/** 한 판에 나오는 '소리와 글자가 다른 받침' 문제 수. 쉬운 문제를 먼저 풀고 맨 뒤에 나와요 */
+const TRICKY_PER_ROUND = 2;
+
 export function pickRandomBatchimPuzzles(count = 5): BatchimPuzzle[] {
-  return pickFresh('level4', BATCHIM_PUZZLES, (puzzle) => puzzle.wordId, count);
+  const idOf = (puzzle: BatchimPuzzle) => puzzle.wordId;
+  const pool = shuffleFresh('level4', BATCHIM_PUZZLES, idOf);
+  const tricky = pool.filter((puzzle) => puzzle.sound).slice(0, Math.min(TRICKY_PER_ROUND, count));
+  const easy = pool.filter((puzzle) => !puzzle.sound).slice(0, count - tricky.length);
+  return rememberRound('level4', [...easy, ...tricky], idOf);
+}
+
+/** 받침이 바뀐 글자를 만들어요 (숲, ㅂ → 숩) */
+function withBatchim(syllable: string, jamo: string): string {
+  const JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  const code = syllable.charCodeAt(0) - 0xac00;
+  return String.fromCharCode(0xac00 + code - (code % 28) + Math.max(0, JONG.indexOf(jamo)));
+}
+
+/** 맞혔을 때 보여 줄 글. 소리와 글자가 다른 받침은 소리도 알려 줘요 */
+export function batchimSuccessText(puzzle: BatchimPuzzle): string {
+  const syllable = getWordById(puzzle.wordId)?.word[puzzle.syllableIndex] ?? '';
+  if (!puzzle.sound) return `정답이에요! '${syllable}' 글자가 완성되었어요`;
+  const last = puzzle.sound.charCodeAt(puzzle.sound.length - 1) - 0xac00;
+  return `‘${syllable}’의 받침은 ${puzzle.answer}이에요. 소리는 [${puzzle.sound}]${last % 28 ? '이에요' : '예요'}`;
+}
+
+/** 틀렸을 때 보여 줄 글. 소리가 같은 받침을 골랐으면 글자 모양을 보라고 알려 줘요 */
+export function batchimWrongText(puzzle: BatchimPuzzle, chosen: string): string {
+  if (chosen !== puzzle.sameSound) return `'${chosen}' 말고 다른 받침을 골라볼까요?`;
+  const syllable = getWordById(puzzle.wordId)?.word[puzzle.syllableIndex] ?? '';
+  return `‘${withBatchim(syllable, chosen)}’도 소리는 같아요. 글자 모양을 보고 골라요`;
 }
 
 export function getWordById(wordId: string): WordItem | undefined {
@@ -1489,6 +1541,11 @@ export const MIMETIC_PUZZLES: MimeticPuzzle[] = [
   { wordId: 'l2-gicha', answer: '칙칙폭폭', sentence: '기차가 ___ 달려요' },
   { wordId: 'l3-gangaji', answer: '멍멍', sentence: '강아지가 ___ 짖어요' },
   { wordId: 'l3-goyangi', answer: '야옹', sentence: '고양이가 ___ 하고 울어요' },
+  { wordId: 'l3-dwaeji', answer: '꿀꿀', sentence: '돼지가 ___ 울어요' },
+  { wordId: 'l3-jadongcha', answer: '부릉부릉', sentence: '자동차가 ___ 달려요' },
+  { wordId: 'l2-bap', answer: '모락모락', sentence: '밥에서 김이 ___ 나요' },
+  { wordId: 'l2-mul', answer: '꿀꺽꿀꺽', sentence: '물을 ___ 마셔요' },
+  { wordId: 'l3-gwaja', answer: '바삭바삭', sentence: '과자를 ___ 씹어 먹어요' },
 ];
 
 export interface SentencePuzzle {
@@ -1579,6 +1636,11 @@ export const COUNTER_PUZZLES: CounterPuzzle[] = [
   { wordId: 'l2-mul', sentence: '물을 한 ___ 마셔요', answer: '잔', choices: ['잔', '채', '권'] },
   { wordId: 'l2-jip', sentence: '집이 한 ___ 있어요', answer: '채', choices: ['채', '벌', '자루'] },
   { wordId: 'l3-dongsaeng', sentence: '동생이 한 ___ 있어요', answer: '명', choices: ['명', '그릇', '벌'] },
+  { wordId: 'l3-haebaragi', sentence: '해바라기가 한 ___ 피었어요', answer: '송이', choices: ['송이', '마리', '잔'] },
+  { wordId: 'l3-janggap', sentence: '장갑을 한 ___ 샀어요', answer: '켤레', choices: ['켤레', '그루', '권'] },
+  { wordId: 'l3-halmeoni', sentence: '할머니 한 ___이 계세요', answer: '분', choices: ['분', '잔', '벌'] },
+  { wordId: 'l2-dubu', sentence: '두부를 한 ___ 샀어요', answer: '모', choices: ['모', '자루', '명'] },
+  { wordId: 'l2-pija', sentence: '피자를 한 ___ 먹었어요', answer: '조각', choices: ['조각', '채', '송이'] },
 ];
 
 export interface HonorificPuzzle {
@@ -1615,13 +1677,18 @@ export const PUNCTUATION_PUZZLES: PunctuationPuzzle[] = [
   { id: 'tokki', wordId: 'l3-tokki', sentence: '토끼가 풀을 먹습니다', mark: '.' },
   { id: 'yeonpil', wordId: 'l3-yeonpil', sentence: '책상 위에 연필이 있습니다', mark: '.' },
   { id: 'gicha', wordId: 'l2-gicha', sentence: '기차가 역에 도착했습니다', mark: '.' },
+  { id: 'nabi', wordId: 'l2-nabi', sentence: '나비가 꽃에 앉았습니다', mark: '.' },
+  { id: 'subak', wordId: 'l3-subak', sentence: '수박을 맛있게 먹었습니다', mark: '.' },
   { id: 'usan', wordId: 'l3-usan', sentence: '이 우산은 누구 거예요', mark: '?' },
   { id: 'girin', wordId: 'l3-girin', sentence: '기린은 왜 목이 길까요', mark: '?' },
   { id: 'gong', wordId: 'l2-gong', sentence: '우리 같이 공놀이할까요', mark: '?' },
   { id: 'ttalgi', wordId: 'l3-ttalgi', sentence: '딸기는 무슨 색인가요', mark: '?' },
+  { id: 'moja', wordId: 'l2-moja', sentence: '내 모자를 어디에 두었나요', mark: '?' },
   { id: 'mujigae', wordId: 'l3-mujigae', sentence: '와, 무지개가 정말 예쁘구나', mark: '!' },
   { id: 'bihaenggi', wordId: 'l3-bihaenggi', sentence: '우아, 비행기가 아주 크구나', mark: '!' },
   { id: 'mul', wordId: 'l2-mul', sentence: '앗, 물이 정말 차갑구나', mark: '!' },
+  { id: 'gimchi', wordId: 'l3-gimchi', sentence: '앗, 김치가 아주 맵구나', mark: '!' },
+  { id: 'goyangi', wordId: 'l3-goyangi', sentence: '와, 고양이가 참 귀엽구나', mark: '!' },
 ];
 
 export type ReadingKind = '누가' | '언제' | '어디' | '무엇' | '왜';

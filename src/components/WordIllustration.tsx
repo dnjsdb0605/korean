@@ -2333,6 +2333,151 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
+    // ===== 4단계 받침 찾기에만 쓰는 그림 (소리와 글자가 다른 받침) =====
+    case 'l4-kkot': // 꽃 (분홍 꽃잎 다섯 장)
+      return (
+        <g>
+          <ellipse cx="60" cy="110" rx="26" ry="5" fill="#DCFCE7" />
+          <path d="M60 62 C62 80 61 94 60 109" fill="none" stroke="#16A34A" strokeWidth="6" strokeLinecap="round" />
+          <path d="M61 96 C64 80 78 74 92 76 C90 90 78 99 61 96 Z" fill="#4ADE80" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 102 C54 90 42 86 30 89 C34 101 46 107 60 102 Z" fill="#22C55E" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          {[0, 72, 144, 216, 288].map((deg) => (
+            <path key={deg} d="M60 44 C44 36 44 12 60 9 C76 12 76 36 60 44 Z" fill="#F9A8D4" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" transform={`rotate(${deg} 60 44)`} />
+          ))}
+          <circle cx="60" cy="44" r="11.5" fill="#FACC15" stroke={STROKE} strokeWidth="3" />
+          <path d="M55 43 h0.1 M62 40 h0.1 M61 48 h0.1" stroke="#B45309" strokeWidth="3.4" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l4-ip': // 잎 (가지에 달린 커다란 초록 잎 한 장)
+      return (
+        <g>
+          <path d="M8 104 C22 100 32 94 40 84" fill="none" stroke="#92400E" strokeWidth="7" strokeLinecap="round" />
+          <path d="M36 88 C18 58 40 18 106 12 C110 72 78 106 36 88 Z" fill="#4ADE80" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M36 88 C52 98 92 88 106 12 C96 44 70 70 36 88 Z" fill="#22C55E" />
+          <path d="M36 88 C18 58 40 18 106 12 C110 72 78 106 36 88 Z" fill="none" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M37 87 C58 68 78 46 94 26" fill="none" stroke="#166534" strokeWidth="3.6" strokeLinecap="round" />
+          <path d="M53 72 L50 52 M53 72 L72 76 M68 57 L66 38 M68 57 L87 59" fill="none" stroke="#166534" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l4-sup': // 숲 (빽빽하게 모인 나무들과 오솔길)
+      return (
+        <g>
+          <path d="M4 92 C30 82 90 82 116 92 V108 C116 111 114 112 112 112 H8 C6 112 4 111 4 108 Z" fill="#BBF7D0" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          {[[24, 22], [60, 12], [96, 22]].map(([x, y]) => (
+            <g key={x} stroke={STROKE} strokeWidth="3" strokeLinejoin="round">
+              <path d={`M${x - 4} ${y + 52} H${x + 4} V${y + 70} H${x - 4} Z`} fill="#A16207" />
+              <path d={`M${x} ${y} L${x + 19} ${y + 32} H${x + 11} L${x + 23} ${y + 56} H${x - 23} L${x - 11} ${y + 32} H${x - 19} Z`} fill="#15803D" />
+            </g>
+          ))}
+          {[[42, 42], [79, 42]].map(([x, y]) => (
+            <g key={x} stroke={STROKE} strokeWidth="3" strokeLinejoin="round">
+              <path d={`M${x - 4} ${y + 32} H${x + 4} V${y + 54} H${x - 4} Z`} fill="#A16207" />
+              <circle cx={x} cy={y + 18} r="19" fill="#4ADE80" />
+            </g>
+          ))}
+          {[[14, 62], [106, 62]].map(([x, y]) => (
+            <g key={x} stroke={STROKE} strokeWidth="3" strokeLinejoin="round">
+              <path d={`M${x - 3.5} ${y + 24} H${x + 3.5} V${y + 42} H${x - 3.5} Z`} fill="#A16207" />
+              <circle cx={x} cy={y + 14} r="12.5" fill="#22C55E" />
+            </g>
+          ))}
+          <path d="M56 111 C54 104 66 102 60 95 H65 C74 102 66 105 72 111 Z" fill="#FDE68A" stroke={STROKE} strokeWidth="2.4" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'l4-bueok': // 부엌 (가스레인지 위 냄비, 싱크대, 찬장)
+      return (
+        <g>
+          <rect x="6" y="8" width="108" height="104" rx="10" fill="#FEF9C3" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="12" y="14" width="42" height="26" rx="3" fill="#FDBA74" stroke={STROKE} strokeWidth="2.8" />
+          <path d="M33 14 V40 M28 30 V34 M38 30 V34" stroke={STROKE} strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M72 14 H98 L104 34 H66 Z" fill="#CBD5E1" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M20 68 V57 C20 49 34 49 34 57" fill="none" stroke={STROKE} strokeWidth="7" strokeLinecap="round" />
+          <path d="M20 68 V57 C20 49 34 49 34 57" fill="none" stroke="#CBD5E1" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M34 63 V67" stroke="#38BDF8" strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M72 52 H98 V66 C98 69 96 70 94 70 H76 C74 70 72 69 72 66 Z" fill="#EF4444" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M66 57 H72 M98 57 H104 M70 52 H100 M85 52 V47" stroke={STROKE} strokeWidth="3" strokeLinecap="round" />
+          <path d="M6 72 H114 V102 C114 108 110 112 104 112 H16 C10 112 6 108 6 102 Z" fill="#7DD3FC" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="6" y="70" width="108" height="8" fill="#F8FAFC" stroke={STROKE} strokeWidth="2.8" />
+          <path d="M34 78 V112 M60 78 V112" stroke={STROKE} strokeWidth="2.6" />
+          <path d="M28 90 V97 M40 90 V97" stroke={STROKE} strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="68" y="90" width="38" height="16" rx="3" fill="#1E293B" stroke={STROKE} strokeWidth="2.4" />
+          <path d="M71 84 h0.1 M80 84 h0.1 M94 84 h0.1 M103 84 h0.1" stroke={STROKE} strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M74 101 H100" stroke="#FB923C" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l4-sot': // 솥 (검은 가마솥과 장작불)
+      return (
+        <g>
+          <path d="M46 26 C40 20 50 15 45 8 M61 24 C55 18 65 12 60 5 M76 26 C70 20 80 15 75 8" fill="none" stroke="#94A3B8" strokeWidth="3.6" strokeLinecap="round" />
+          <path d="M60 112 C36 112 34 96 42 84 C46 92 50 90 52 80 C58 86 62 84 66 78 C70 90 76 90 80 84 C88 98 82 112 60 112 Z" fill="#F97316" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 109 C48 109 48 100 53 94 C56 99 60 98 62 91 C70 98 72 109 60 109 Z" fill="#FDE047" />
+          <path d="M14 50 H106 C106 78 88 92 60 92 C32 92 14 78 14 50 Z" fill="#475569" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M24 62 C28 74 36 81 46 84" fill="none" stroke="#94A3B8" strokeWidth="4" strokeLinecap="round" />
+          <path d="M18 50 C22 36 40 32 60 32 C80 32 98 36 102 50 Z" fill="#64748B" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="8" y="47" width="104" height="9" rx="4.5" fill="#334155" stroke={STROKE} strokeWidth="2.4" />
+          <path d="M52 32 V29 C52 25 68 25 68 29 V32 Z" fill="#334155" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M16 108 L42 102 M104 108 L78 102" stroke={STROKE} strokeWidth="11" strokeLinecap="round" />
+          <path d="M16 108 L42 102 M104 108 L78 102" stroke="#A16207" strokeWidth="6" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l4-bat': // 밭 (이랑마다 줄지어 심은 배추)
+      return (
+        <g>
+          <rect x="6" y="10" width="108" height="100" rx="14" fill="#BAE6FD" />
+          <circle cx="94" cy="26" r="9" fill="#FACC15" stroke={STROKE} strokeWidth="2.6" />
+          <path d="M6 48 C24 32 44 34 58 44 C74 32 98 34 114 48 V60 H6 Z" fill="#86EFAC" stroke={STROKE} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M6 54 H114 V96 C114 104 108 110 100 110 H20 C12 110 6 104 6 96 Z" fill="#92400E" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M8 71 H112 M7 90 H113" stroke="#B45309" strokeWidth="5" />
+          {[[24, 62], [48, 62], [72, 62], [96, 62], [24, 81], [48, 81], [72, 81], [96, 81], [24, 101], [48, 101], [72, 101], [96, 101]].map(([x, y]) => (
+            <g key={`${x}-${y}`} stroke={STROKE} strokeWidth="2.2" strokeLinejoin="round">
+              <path d={`M${x} ${y + 5} C${x - 13} ${y + 5} ${x - 12} ${y - 8} ${x - 7} ${y - 8} C${x - 3} ${y - 12} ${x + 3} ${y - 12} ${x + 7} ${y - 8} C${x + 12} ${y - 8} ${x + 13} ${y + 5} ${x} ${y + 5} Z`} fill="#4ADE80" />
+              <path d={`M${x} ${y + 4} C${x - 5} ${y} ${x - 4} ${y - 5} ${x} ${y - 6} C${x + 4} ${y - 5} ${x + 5} ${y} ${x} ${y + 4} Z`} fill="#D9F99D" strokeWidth="1.6" />
+            </g>
+          ))}
+        </g>
+      );
+
+    case 'l4-sutgarak': // 숟가락
+      return (
+        <g transform="rotate(38 60 60)">
+          <path d="M56 50 H64 L67 112 C67 119 53 119 53 112 Z" fill="#CBD5E1" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 -4 C78 -4 84 14 82 28 C80 44 70 54 60 54 C50 54 40 44 38 28 C36 14 42 -4 60 -4 Z" fill="#E2E8F0" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 4 C71 4 75 16 74 27 C72 38 66 46 60 46 C54 46 48 38 46 27 C45 16 49 4 60 4 Z" fill="#CBD5E1" />
+          <path d="M52 12 C49 17 49 23 50 28" fill="none" stroke="#FFFFFF" strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M60 66 V104" stroke="#F8FAFC" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l4-jeotso': // 젖소 (얼룩무늬 몸과 분홍 젖)
+      return (
+        <g>
+          <ellipse cx="62" cy="108" rx="46" ry="6" fill="#DCFCE7" />
+          <path d="M104 50 C114 56 112 72 108 82" fill="none" stroke={STROKE} strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M108 80 C103 84 104 92 109 94 C113 90 113 84 108 80 Z" fill="#1E293B" stroke={STROKE} strokeWidth="2" />
+          <path d="M44 80 H55 V104 H44 Z M89 80 H100 V104 H89 Z" fill="#E2E8F0" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M62 78 H86 C88 90 82 94 80 94 V98 M68 94 V98 C62 94 60 88 62 78" fill="#F9A8D4" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M66 93 H82 V98 H77 V94 H71 V98 H66 Z" fill="#F9A8D4" stroke={STROKE} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M34 48 C40 40 96 38 104 48 C110 60 108 78 102 84 C86 88 52 88 42 84 C34 78 30 60 34 48 Z" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 42 C74 40 82 44 78 54 C74 62 60 62 58 54 C56 48 56 44 60 42 Z M94 44 C104 46 108 56 107 68 C100 72 92 66 92 58 C92 52 90 48 94 44 Z M64 85 C62 76 72 70 80 74 C86 78 84 84 82 86 Z" fill="#1E293B" />
+          <path d="M38 84 H49 V106 H38 Z M82 84 H93 V106 H82 Z" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M38 100 H49 V106 H38 Z M82 100 H93 V106 H82 Z" fill="#475569" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M18 24 C14 20 13 14 16 11 C19 16 23 19 27 20 Z M44 24 C48 20 49 14 46 11 C43 16 39 19 35 20 Z" fill="#FDE68A" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M17 32 C8 26 3 30 3 35 C6 41 13 41 18 38 Z M45 32 C54 26 59 30 59 35 C56 41 49 41 44 38 Z" fill="#1E293B" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M31 18 C44 18 48 28 46 40 C45 48 44 52 44 56 H18 C18 52 17 48 16 40 C14 28 18 18 31 18 Z" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M33 19 C44 19 47 28 45 40 C38 42 32 34 33 19 Z" fill="#1E293B" />
+          <ellipse cx="31" cy="58" rx="17" ry="11.5" fill="#F9A8D4" stroke={STROKE} strokeWidth="3" />
+          <path d="M25 56 V59 M37 56 V59" stroke={STROKE} strokeWidth="3.6" strokeLinecap="round" />
+          <circle cx="24" cy="38" r="3.4" fill={STROKE} />
+          <circle cx="39" cy="37" r="4.6" fill="#FFFFFF" />
+          <circle cx="39" cy="38" r="3.2" fill={STROKE} />
+        </g>
+      );
+
     default:
       return (
         <g>
