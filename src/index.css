@@ -59,6 +59,7 @@
 .zone-reading { --z: #dfe486; --z-edge: #b3b84e; --z-deep: #5c6312; }
 .zone-initial { --z: #ffab9e; --z-edge: #d97c6e; --z-deep: #a8321f; }
 .zone-time { --z: #9bdcf2; --z-edge: #62aec8; --z-deep: #0d5f80; }
+.zone-chain { --z: #aebcff; --z-edge: #7d8edb; --z-deep: #3a47b8; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
 .zone-tool { --z: #dfe7f1; --z-edge: #b5c1d1; --z-deep: #1660c9; }
 
@@ -177,6 +178,85 @@
 /* 첫 자음 찾기: 화면 높이에 맞춰 자음 블록과 그림 크기를 줄여요 */
 .initial-block { --s: clamp(76px, 15dvh, 148px); width: var(--s); height: var(--s); padding-top: calc(var(--s) * 0.05); border-radius: calc(var(--s) * 0.2); font-size: calc(var(--s) * 0.74); }
 .initial-pic { --s: min(clamp(72px, 14dvh, 128px), 22vw); width: var(--s); height: var(--s); }
+/* 끝말잇기: 낱말 칸이 기차처럼 이어져요. 칸 크기는 화면 높이와 칸 수에 맞춰요 */
+.chain-stage { display: flex; width: 100%; flex-direction: column; align-items: center; gap: clamp(8px, 2.4dvh, 24px); }
+.train {
+  --gap: clamp(8px, 1.6vw, 18px);
+  --car: min(clamp(96px, 27dvh, 208px), calc((100vw - 32px - var(--gap) * (var(--cars) - 1)) / var(--cars)), 208px);
+  --wheel: calc(var(--car) * 0.17);
+  display: flex;
+  gap: var(--gap);
+  padding-top: calc(var(--car) * 0.17);
+  padding-bottom: calc(var(--wheel) * 0.6);
+}
+.car { position: relative; width: var(--car); height: calc(min(var(--car), clamp(96px, 25dvh, 190px))); }
+/* 바퀴와 연결 고리 */
+.car::before {
+  content: '';
+  position: absolute;
+  inset: auto 14% calc(var(--wheel) * -0.55);
+  height: var(--wheel);
+  background:
+    radial-gradient(circle, #fff 0 22%, var(--ink) 24% 68%, transparent 70%) left / var(--wheel) 100% no-repeat,
+    radial-gradient(circle, #fff 0 22%, var(--ink) 24% 68%, transparent 70%) right / var(--wheel) 100% no-repeat;
+  z-index: 1;
+}
+.car + .car::after {
+  content: '';
+  position: absolute;
+  bottom: 12%;
+  left: calc(var(--gap) * -1);
+  width: var(--gap);
+  height: 6px;
+  background: var(--ink);
+}
+.car-engine .car-body::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 14%;
+  width: 20%;
+  height: calc(var(--car) * 0.15);
+  border-radius: 6px 6px 0 0;
+  background: #d5361b;
+}
+.car-body {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding-bottom: 5%;
+  border-radius: calc(var(--car) * 0.13);
+  background: #fff;
+}
+.car-pic { width: 62%; height: 62%; }
+.car-word { font-size: clamp(18px, calc(var(--car) * 0.19), 34px); line-height: 1.05; white-space: nowrap; }
+.car-word b, .car-hint b { font-weight: 400; }
+.car-link { color: #c42f16; }
+.car-hint { font-size: clamp(30px, calc(var(--car) * 0.36), 64px); line-height: 1; }
+.car-next .car-body { border: 4px dashed var(--z-deep); background: rgb(255 255 255 / 0.72); }
+.car-later .car-body { background: rgb(255 255 255 / 0.35); }
+.car-later::before { opacity: 0.35; }
+.chain-choices { display: grid; width: 100%; max-width: 620px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.8vw, 18px); }
+.chain-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(6px, 1.4dvh, 14px) 8px 4px; border-radius: 20px; cursor: pointer; }
+.chain-choice:disabled { cursor: default; }
+.chain-pic { --s: min(clamp(72px, 19dvh, 148px), 24vw); width: var(--s); height: var(--s); }
+/* 휴대폰을 눕힌 낮은 화면에서는 칸을 줄이고 보기의 그림과 이름을 옆으로 놓아요 */
+@media (max-height: 460px) {
+  .chain-stage { gap: 6px; }
+  .train { --car: min(104px, calc((100vw - 32px - var(--gap) * (var(--cars) - 1)) / var(--cars))); }
+  .car { height: 68px; }
+  .car-body { gap: 0; padding-bottom: 8px; }
+  .car-pic { height: 34px; }
+  .car-word { font-size: 18px; }
+  .car-hint { font-size: 30px; }
+  .chain-choice { flex-direction: row; gap: 6px; padding: 4px 6px; }
+  .chain-pic { --s: 56px; }
+}
 /* 짧은 글 읽기: 낮은 화면에서는 그림을 줄여 보기까지 한눈에 보이게 해요 */
 .reading-pic { --s: clamp(52px, calc(22dvh - 80px), 96px); width: var(--s); height: var(--s); }
 /* 어제와 내일: 화면이 높을수록 그림을 크게, 낮은 화면에서는 보기까지 한눈에 보이게 */
@@ -316,6 +396,12 @@
   .games:has(li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .games:has(li:nth-child(7):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .games:has(li:nth-child(7):last-child) li:first-child { grid-column: span 2; }
+}
+/* 놀이 5개는 640~999px에서 위 3칸·아래 2칸 */
+@media (min-width: 640px) and (max-width: 999px) {
+  .games:has(li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .games:has(li:nth-child(5):last-child) li { grid-column: span 2; }
+  .games:has(li:nth-child(5):last-child) li:nth-child(n + 4) { grid-column: span 3; }
 }
 @media (min-width: 1000px) {
   .games { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }

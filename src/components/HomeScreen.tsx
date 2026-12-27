@@ -27,6 +27,7 @@ interface HomeScreenProps {
   onOpenReading: () => void;
   onOpenInitial: () => void;
   onOpenTime: () => void;
+  onOpenChain: () => void;
   onOpenRecords: () => void;
 }
 
@@ -62,6 +63,7 @@ export function HomeScreen({
   onOpenReading,
   onOpenInitial,
   onOpenTime,
+  onOpenChain,
   onOpenRecords,
 }: HomeScreenProps) {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
@@ -98,6 +100,7 @@ export function HomeScreen({
         },
         { art: 'dictation', name: '받아쓰기', open: onOpenDictation },
         { art: 'mimetic', name: '흉내 내는 말', open: onOpenMimetic },
+        { art: 'chain', name: '끝말잇기', open: onOpenChain },
       ],
     },
     {

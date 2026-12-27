@@ -87,6 +87,13 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     symbol: '말',
   },
   {
+    key: 'chain',
+    label: '끝말잇기',
+    accentBg: 'bg-indigo-50',
+    accentText: 'text-indigo-700',
+    symbol: '끝',
+  },
+  {
     key: 'sentence',
     label: '문장 만들기',
     accentBg: 'bg-violet-50',

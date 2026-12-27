@@ -18,6 +18,7 @@ export type ScreenView =
   | 'reading'
   | 'initial'
   | 'time'
+  | 'chain'
   | 'worksheet'
   | 'sheets'
   | 'quizSheet'
@@ -39,7 +40,8 @@ export type ActivityKey =
   | 'punctuation'
   | 'reading'
   | 'initial'
-  | 'time';
+  | 'time'
+  | 'chain';
 
 export interface ActivityRecords {
   stars: Record<ActivityKey, number>;

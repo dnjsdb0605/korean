@@ -201,7 +201,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'time';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'time' | 'chain';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -306,6 +306,27 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <rect x="4" y="25" width="50" height="50" rx="12" fill={BLUE} {...thin} />
           <text x="29" y="65" textAnchor="middle" fontSize="40" fill="#fff" className="font-display">ㄱ</text>
           <Pic id="l2-gicha" x={56} y={18} size={64} />
+        </>
+      )}
+      {name === 'chain' && (
+        <>
+          <path d="M55 64h12" {...thin} strokeWidth="5" />
+          <path d="M13 26V12h14v14" fill={ORANGE} {...thin} />
+          <rect x="4" y="26" width="52" height="46" rx="9" fill="#fff" {...thin} />
+          <rect x="66" y="26" width="50" height="46" rx="9" fill={YELLOW} {...thin} />
+          <text x="30" y="58" textAnchor="middle" fontSize="23" fill={INK} className="font-display">
+            나<tspan fill="#d5361b">비</tspan>
+          </text>
+          <text x="91" y="58" textAnchor="middle" fontSize="23" className="font-display">
+            <tspan fill="#d5361b">비</tspan>
+            <tspan fill={INK}>?</tspan>
+          </text>
+          {[17, 43, 78, 104].map((x) => (
+            <circle key={x} cx={x} cy="77" r="7.5" fill={INK} />
+          ))}
+          {[17, 43, 78, 104].map((x) => (
+            <circle key={x} cx={x} cy="77" r="2.6" fill="#fff" />
+          ))}
         </>
       )}
       {name === 'time' && (
