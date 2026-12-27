@@ -1717,3 +1717,59 @@ export const TIME_PUZZLES: TimePuzzle[] = [
   { id: 'bihaenggi', wordId: 'l3-bihaenggi', kind: 'time', time: '내일', sentence: '___ 비행기를 탈 거예요', choices: ['내일', '어제', '그저께'], answer: '내일' },
   { id: 'chingu', wordId: 'l3-chingu', kind: 'time', time: '내일', sentence: '___ 친구를 만날 거예요', choices: ['내일', '어제', '그저께'], answer: '내일' },
 ];
+
+/** 끝말잇기: 앞 낱말의 끝 글자로 시작하는 낱말을 이어 만든 기차 */
+export interface WordTrain {
+  id: string;
+  /** 차례로 이어지는 낱말. 첫 낱말은 기관차로 처음부터 보여 줘요 */
+  wordIds: string[];
+  /** wordIds[i + 1]을 찾을 때 함께 보여 줄 틀린 그림 2장 */
+  wrongIds: string[][];
+}
+
+export const WORD_TRAINS: WordTrain[] = [
+  { id: 'namu', wordIds: ['l2-banana', 'l3-namu', 'l3-mujigae', 'l3-gaemi'], wrongIds: [['l3-beoseot', 'l3-tokki'], ['l2-nabi', 'l3-subak'], ['l2-geomi', 'l3-gureum']] },
+  { id: 'nabi', wordIds: ['l2-banana', 'l2-nabi', 'l3-bihaenggi', 'l3-girin'], wrongIds: [['l3-daramjwi', 'l2-moja'], ['l3-namu', 'l3-beoseot'], ['l3-saja', 'l3-kokkiri']] },
+  { id: 'gwaja', wordIds: ['l2-sagwa', 'l3-gwaja', 'l3-jadongcha'], wrongIds: [['l3-saja', 'l3-chijeu'], ['l2-gicha', 'l3-yeonpil']] },
+  { id: 'usan', wordIds: ['l3-yeou', 'l3-usan', 'l2-san'], wrongIds: [['l3-yeonpil', 'l2-moja'], ['l2-sagwa', 'l3-gureum']] },
+  { id: 'jiugae', wordIds: ['l3-dwaeji', 'l3-jiugae', 'l3-gaemi'], wrongIds: [['l3-yeonpil', 'l2-chaek'], ['l2-nabi', 'l3-goyangi']] },
+  { id: 'gongchaek', wordIds: ['l2-gong', 'l3-gongchaek', 'l3-chaekgabang'], wrongIds: [['l3-usan', 'l2-bit'], ['l3-chilpan', 'l3-yeonpil']] },
+  { id: 'chijeu', wordIds: ['l3-gimchi', 'l3-chijeu'], wrongIds: [['l3-gimbap', 'l2-pija']] },
+  { id: 'chima', wordIds: ['l3-gimchi', 'l2-chima'], wrongIds: [['l3-gimbap', 'l2-moja']] },
+  { id: 'tokki', wordIds: ['l3-tomato', 'l3-tokki'], wrongIds: [['l2-podo', 'l3-goyangi']] },
+  { id: 'dalgyal', wordIds: ['l2-dal', 'l3-dalgyal'], wrongIds: [['l2-byeol', 'l3-tteok']] },
+  { id: 'gureum', wordIds: ['l3-chingu', 'l3-gureum'], wrongIds: [['l3-dongsaeng', 'l3-haebaragi']] },
+  { id: 'bap', wordIds: ['l3-gimbap', 'l2-bap'], wrongIds: [['l3-gimchi', 'l3-ppang']] },
+  { id: 'gicha', wordIds: ['l3-ttalgi', 'l2-gicha'], wrongIds: [['l3-jadongcha', 'l2-dal']] },
+  { id: 'girin', wordIds: ['l3-haebaragi', 'l3-girin'], wrongIds: [['l3-horangi', 'l3-beoseot']] },
+  { id: 'uyu', wordIds: ['l3-yeou', 'l2-uyu'], wrongIds: [['l3-yeonpil', 'l2-gyul']] },
+  { id: 'gangaji', wordIds: ['l3-gangaji', 'l3-jiugae'], wrongIds: [['l3-janggap', 'l3-gongchaek']] },
+  { id: 'jadongcha', wordIds: ['l2-moja', 'l3-jadongcha'], wrongIds: [['l3-bihaenggi', 'l2-ot']] },
+];
+
+/**
+ * 한 판에 쓸 기차를 골라요. 이을 곳이 모두 count곳이 되고, 같은 낱말이 두 번 나오지 않아요.
+ * 긴 기차(이을 곳 2곳 넘게)부터 나오고, 기차는 많아야 3대예요.
+ */
+export function pickWordTrains(count = 5): WordTrain[] {
+  const links = (train: WordTrain) => train.wordIds.length - 1;
+  const search = (picked: WordTrain[], pool: WordTrain[], left: number): WordTrain[] | null => {
+    if (left === 0) return picked;
+    if (picked.length === 3) return null;
+    for (const train of pool) {
+      if (links(train) > left) continue;
+      const used = new Set(picked.flatMap((t) => t.wordIds));
+      if (train.wordIds.some((id) => used.has(id))) continue;
+      const found = search([...picked, train], pool.filter((t) => t !== train), left - links(train));
+      if (found) return found;
+    }
+    return null;
+  };
+  const shuffled = shuffleArray(WORD_TRAINS);
+  const longFirst = shuffled.filter((t) => links(t) >= 2);
+  for (const first of longFirst) {
+    const found = search([first], shuffled.filter((t) => t !== first), count - links(first));
+    if (found) return [...found].sort((a, b) => links(b) - links(a));
+  }
+  return shuffled.slice(0, 1);
+}
