@@ -1,8 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, PanInfo } from 'motion/react';
-import { AlertCircle, CheckCircle2, Volume2 } from 'lucide-react';
-import { BatchimPuzzle, getWordById, shuffleArray } from '../data/hangulData';
-import { playCorrectSound, playPopSound, playWrongSound, speakKorean, stopSpeaking } from '../utils/audio';
+import { AnimatePresence, motion, PanInfo } from 'motion/react';
+import { AlertCircle, CheckCircle2, Eye, Volume2 } from 'lucide-react';
+import {
+  BatchimPuzzle,
+  batchimSuccessText,
+  batchimWrongText,
+  getWordById,
+  shuffleArray,
+} from '../data/hangulData';
+import {
+  playCorrectSound,
+  playPopSound,
+  playWrongSound,
+  speakKorean,
+  stopSpeaking,
+  unlockAudio,
+} from '../utils/audio';
 import { WordIllustration } from './WordIllustration';
 
 interface Level4BatchimProps {
@@ -10,6 +23,10 @@ interface Level4BatchimProps {
   isAudioMuted: boolean;
   onSuccess: () => void;
 }
+
+const PEEK_DURATION_MS = 2000;
+const NORMAL_ADVANCE_MS = 1250;
+const SOUND_DIFF_ADVANCE_MS = 3200;
 
 /** Removes the final consonant (종성/받침) from a Hangul syllable character */
 function stripBatchim(syllable: string): string {
@@ -22,14 +39,27 @@ function stripBatchim(syllable: string): string {
 export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4BatchimProps) {
   const wordItem = useMemo(() => getWordById(puzzle.wordId), [puzzle.wordId]);
   const shuffledChoices = useMemo(() => shuffleArray(puzzle.choices), [puzzle]);
+  const hasDiffSound = Boolean(puzzle.sound);
 
   const dropZoneRef = useRef<HTMLDivElement | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
+  const peekTimerRef = useRef<number | null>(null);
+  const peekNudgeTimerRef = useRef<number | null>(null);
+  const speakFeedbackTimerRef = useRef<number | null>(null);
+  const wrongTimerRef = useRef<number | null>(null);
+  const visualPulseTimerRef = useRef<number | null>(null);
   const isDraggingRef = useRef<boolean>(false);
+  const isMutedRef = useRef<boolean>(isAudioMuted);
+
+  useEffect(() => {
+    isMutedRef.current = isAudioMuted;
+  }, [isAudioMuted]);
 
   const [isOverDropZone, setIsOverDropZone] = useState<boolean>(false);
   const [solved, setSolved] = useState<boolean>(false);
   const [wrongJamo, setWrongJamo] = useState<string | null>(null);
+  const [isPeeking, setIsPeeking] = useState<boolean>(false);
+  const [nudgePeekBtn, setNudgePeekBtn] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ type: 'idle' | 'error' | 'success'; text: string }>({
     type: 'idle',
     text: '알맞은 받침 블록을 빈칸으로 끌어다 놓거나 터치하세요',
@@ -43,35 +73,95 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
   const targetSyllable = wordChars[puzzle.syllableIndex] ?? '';
   const baseSyllable = stripBatchim(targetSyllable);
 
-  const triggerSpeak = useCallback(
-    (text: string) => {
-      speakKorean(text, {
-        muted: isAudioMuted,
-        rate: 0.85,
-        onStart: () => setIsSpeaking(true),
-        onEnd: () => setIsSpeaking(false),
-        onVisualFallback: () => {
-          setVisualPulse(true);
-          window.setTimeout(() => setVisualPulse(false), 700);
-        },
-      });
-    },
-    [isAudioMuted]
-  );
+  const clearAllTimers = useCallback(() => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    if (peekTimerRef.current !== null) {
+      window.clearTimeout(peekTimerRef.current);
+      peekTimerRef.current = null;
+    }
+    if (peekNudgeTimerRef.current !== null) {
+      window.clearTimeout(peekNudgeTimerRef.current);
+      peekNudgeTimerRef.current = null;
+    }
+    if (speakFeedbackTimerRef.current !== null) {
+      window.clearTimeout(speakFeedbackTimerRef.current);
+      speakFeedbackTimerRef.current = null;
+    }
+    if (wrongTimerRef.current !== null) {
+      window.clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = null;
+    }
+    if (visualPulseTimerRef.current !== null) {
+      window.clearTimeout(visualPulseTimerRef.current);
+      visualPulseTimerRef.current = null;
+    }
+  }, []);
+
+  const triggerSpeak = useCallback((text: string) => {
+    speakKorean(text, {
+      muted: isMutedRef.current,
+      rate: 0.85,
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+      onVisualFallback: () => {
+        setVisualPulse(true);
+        if (visualPulseTimerRef.current !== null) {
+          window.clearTimeout(visualPulseTimerRef.current);
+        }
+        visualPulseTimerRef.current = window.setTimeout(() => {
+          setVisualPulse(false);
+          visualPulseTimerRef.current = null;
+        }, 700);
+      },
+    });
+  }, []);
+
+  const hidePeek = useCallback(() => {
+    if (peekTimerRef.current !== null) {
+      window.clearTimeout(peekTimerRef.current);
+      peekTimerRef.current = null;
+    }
+    setIsPeeking(false);
+  }, []);
+
+  const handlePeekShape = useCallback(() => {
+    if (solved || !hasDiffSound) return;
+
+    unlockAudio();
+    if (peekNudgeTimerRef.current !== null) {
+      window.clearTimeout(peekNudgeTimerRef.current);
+      peekNudgeTimerRef.current = null;
+    }
+    setNudgePeekBtn(false);
+    setIsPeeking(true);
+
+    if (word) {
+      triggerSpeak(word);
+    }
+
+    if (peekTimerRef.current !== null) {
+      window.clearTimeout(peekTimerRef.current);
+    }
+    peekTimerRef.current = window.setTimeout(() => {
+      setIsPeeking(false);
+      peekTimerRef.current = null;
+    }, PEEK_DURATION_MS);
+  }, [hasDiffSound, solved, triggerSpeak, word]);
 
   useEffect(() => {
+    clearAllTimers();
     setSolved(false);
     setWrongJamo(null);
     setIsOverDropZone(false);
+    setIsPeeking(false);
+    setNudgePeekBtn(false);
     setFeedback({
       type: 'idle',
       text: '알맞은 받침 블록을 빈칸으로 끌어다 놓거나 터치하세요',
     });
-
-    if (advanceTimerRef.current) {
-      window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
 
     const speakTimer = window.setTimeout(() => {
       if (word) {
@@ -81,12 +171,10 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
 
     return () => {
       window.clearTimeout(speakTimer);
+      clearAllTimers();
       stopSpeaking();
-      if (advanceTimerRef.current) {
-        window.clearTimeout(advanceTimerRef.current);
-      }
     };
-  }, [puzzle.wordId, puzzle.syllableIndex, word, triggerSpeak]);
+  }, [puzzle.wordId, puzzle.syllableIndex, word, triggerSpeak, clearAllTimers]);
 
   const isPointInDropZone = (clientX: number, clientY: number): boolean => {
     const el = dropZoneRef.current;
@@ -104,30 +192,61 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
   const evaluateChoice = (chosenJamo: string) => {
     if (solved) return;
 
+    if (isPeeking) {
+      hidePeek();
+    }
+
     if (chosenJamo === puzzle.answer) {
+      if (peekNudgeTimerRef.current !== null) {
+        window.clearTimeout(peekNudgeTimerRef.current);
+        peekNudgeTimerRef.current = null;
+      }
+      setNudgePeekBtn(false);
       setSolved(true);
       setWrongJamo(null);
       setFeedback({
         type: 'success',
-        text: `정답이에요! '${targetSyllable}' 글자가 완성되었어요`,
+        text: batchimSuccessText(puzzle),
       });
       playCorrectSound(isAudioMuted);
-      window.setTimeout(() => {
+
+      if (speakFeedbackTimerRef.current !== null) {
+        window.clearTimeout(speakFeedbackTimerRef.current);
+      }
+      speakFeedbackTimerRef.current = window.setTimeout(() => {
         triggerSpeak(word);
+        speakFeedbackTimerRef.current = null;
       }, 220);
 
       advanceTimerRef.current = window.setTimeout(() => {
+        advanceTimerRef.current = null;
         onSuccess();
-      }, 1250);
+      }, hasDiffSound ? SOUND_DIFF_ADVANCE_MS : NORMAL_ADVANCE_MS);
     } else {
       setWrongJamo(chosenJamo);
       setFeedback({
         type: 'error',
-        text: `'${chosenJamo}' 말고 다른 받침을 골라볼까요?`,
+        text: batchimWrongText(puzzle, chosenJamo),
       });
       playWrongSound(isAudioMuted);
-      window.setTimeout(() => {
+
+      if (hasDiffSound && chosenJamo === puzzle.sameSound) {
+        if (peekNudgeTimerRef.current !== null) {
+          window.clearTimeout(peekNudgeTimerRef.current);
+        }
+        setNudgePeekBtn(true);
+        peekNudgeTimerRef.current = window.setTimeout(() => {
+          setNudgePeekBtn(false);
+          peekNudgeTimerRef.current = null;
+        }, 560);
+      }
+
+      if (wrongTimerRef.current !== null) {
+        window.clearTimeout(wrongTimerRef.current);
+      }
+      wrongTimerRef.current = window.setTimeout(() => {
         setWrongJamo((prev) => (prev === chosenJamo ? null : prev));
+        wrongTimerRef.current = null;
       }, 520);
     }
   };
@@ -193,8 +312,11 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
 
         <button
           type="button"
-          onClick={() => triggerSpeak(word)}
-          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap  sm:px-4"
+          onClick={() => {
+            unlockAudio();
+            triggerSpeak(word);
+          }}
+          className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 btn-tactile-orange whitespace-nowrap sm:px-4"
           aria-label="낱말 소리 듣기"
         >
           <Volume2 className={`h-5 w-5 ${isSpeaking ? 'animate-bounce' : ''}`} />
@@ -203,9 +325,19 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
       </div>
 
       {/* Center Word Syllable Board */}
-      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 py-4 card-tactile sm:px-6">
-        <div className="mb-3 text-sm font-medium text-slate-500 sm:mb-5 sm:text-sm">
-          소리를 잘 듣고 빠진 받침을 채워 낱말을 완성해요
+      <div
+        className={`flex min-h-0 w-full flex-1 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white px-3 card-tactile sm:px-6 ${
+          hasDiffSound ? 'py-2.5 sm:py-4' : 'py-4'
+        }`}
+      >
+        <div
+          className={`text-center text-sm font-medium text-slate-500 sm:text-sm ${
+            hasDiffSound ? 'mb-2 sm:mb-4' : 'mb-3 sm:mb-5'
+          }`}
+        >
+          {hasDiffSound
+            ? '소리와 쓰는 글자가 달라요. 글자 모양을 잘 보세요'
+            : '소리를 잘 듣고 빠진 받침을 채워 낱말을 완성해요'}
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
@@ -244,7 +376,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
             return (
               <div
                 key={idx}
-                className="flex items-center gap-1.5 rounded-3xl bg-violet-100 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+                className="relative flex items-center gap-1.5 rounded-3xl bg-violet-100 px-2.5 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5"
               >
                 <div className="flex flex-col items-center gap-1">
                   <div className="tile flex items-center justify-center bg-white font-display text-slate-900">
@@ -273,14 +405,62 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                   </motion.div>
                   <span className="text-sm font-bold text-violet-700">받침</span>
                 </div>
+
+                {/* Peek Overlay: covers [글자 + 받침] box without moving any layout */}
+                <AnimatePresence>
+                  {hasDiffSound && isPeeking && (
+                    <motion.div
+                      key="peek-overlay"
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.92 }}
+                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                      className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-3xl bg-violet-600 text-white"
+                      aria-live="polite"
+                    >
+                      <span className="l4-peek-char font-display select-none">
+                        {targetSyllable}
+                      </span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
 
+        {/* Peek Shape Button (only for puzzles where sound differs from spelling) */}
+        {hasDiffSound && (
+          <motion.button
+            type="button"
+            onClick={handlePeekShape}
+            disabled={solved}
+            tabIndex={solved ? -1 : 0}
+            aria-hidden={solved}
+            animate={
+              nudgePeekBtn
+                ? { scale: [1, 1.12, 0.97, 1.07, 1] }
+                : { scale: 1 }
+            }
+            transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
+            className={`mt-2.5 flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-2 text-sm font-bold transition-colors btn-tactile-slate whitespace-nowrap sm:mt-4 sm:px-5 sm:text-base ${
+              solved
+                ? 'invisible pointer-events-none'
+                : nudgePeekBtn || isPeeking
+                ? 'border-violet-500 bg-violet-100 text-violet-900'
+                : 'border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100'
+            }`}
+          >
+            <Eye className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>글자 모양 보기</span>
+          </motion.button>
+        )}
+
         {/* Inline accessible state message (color + icon + text) */}
         <div
-          className={`mt-4 flex items-center gap-1.5 text-center text-sm font-medium ${
+          className={`flex items-center justify-center gap-1.5 text-center text-sm font-medium ${
+            hasDiffSound ? 'mt-2 sm:mt-3.5' : 'mt-4'
+          } ${
             feedback.type === 'success'
               ? 'text-emerald-700'
               : feedback.type === 'error'
@@ -333,7 +513,7 @@ export function Level4Batchim({ puzzle, isAudioMuted, onSuccess }: Level4Batchim
                   }}
                   style={{ touchAction: 'none' }}
                   disabled={solved}
-                  className={`flex min-h-[64px] w-full max-w-[112px] cursor-grab select-none items-center justify-center rounded-2xl font-display text-4xl active:cursor-grabbing sm:min-h-[84px] sm:text-5xl  ${
+                  className={`flex min-h-[64px] w-full max-w-[112px] cursor-grab select-none items-center justify-center rounded-2xl font-display text-4xl active:cursor-grabbing sm:min-h-[84px] sm:text-5xl ${
                     isWrong
                       ? 'jamo jamo-wrong'
                       : 'jamo jamo-c'

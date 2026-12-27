@@ -176,6 +176,7 @@
   font-size: 24px;
   line-height: var(--t);
 }
+.l4-peek-char { font-size: clamp(54px, 11dvh, 92px); line-height: 1; }
 .game-pic { width: clamp(88px, 22dvh, 220px); height: clamp(88px, 22dvh, 220px); }
 /* 첫 자음 찾기: 화면 높이에 맞춰 자음 블록과 그림 크기를 줄여요 */
 .initial-block { --s: clamp(76px, 15dvh, 148px); width: var(--s); height: var(--s); padding-top: calc(var(--s) * 0.05); border-radius: calc(var(--s) * 0.2); font-size: calc(var(--s) * 0.74); }
