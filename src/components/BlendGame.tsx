@@ -68,7 +68,7 @@ export function BlendGame({
   const promptText =
     currentPuzzle?.kind === 'batchim'
       ? '받침을 더하면 무슨 글자일까요?'
-      : '두 글자를 더하면 무슨 글자일까요?';
+      : '자음과 모음을 더하면 무슨 글자일까요?';
 
   const clearAllTimers = useCallback(() => {
     if (speakTimerRef.current !== null) {
@@ -308,8 +308,8 @@ export function BlendGame({
                       className="blend-eq flex items-center justify-center select-none"
                       aria-label={
                         currentPuzzle.kind === 'batchim'
-                          ? `${currentPuzzle.base} 더하기 받침 ${currentPuzzle.add}는 무엇일까요`
-                          : `${currentPuzzle.base} 더하기 ${currentPuzzle.add}는 무엇일까요`
+                          ? `${currentPuzzle.base} 더하기 받침 ${currentPuzzle.add}`
+                          : `${currentPuzzle.base} 더하기 ${currentPuzzle.add}`
                       }
                     >
                       {/* Base Block */}
@@ -333,7 +333,7 @@ export function BlendGame({
                         className="relative flex flex-col items-center"
                       >
                         {currentPuzzle.kind === 'batchim' && (
-                          <span className="blend-batchim-label pointer-events-none absolute -top-4.5 left-1/2 -translate-x-1/2 text-xs font-bold leading-none text-violet-700 whitespace-nowrap sm:-top-5">
+                          <span className="blend-batchim-label pointer-events-none absolute left-1/2 -translate-x-1/2 font-bold leading-none text-violet-700 whitespace-nowrap">
                             받침
                           </span>
                         )}
