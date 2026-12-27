@@ -46,7 +46,7 @@ function createCircleStroke(cx: number, cy: number, r: number, steps = 16): Poin
 }
 
 /**
- * 111 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
+ * 119 curated elementary school (Grades 1-2) Hangul learning items across 3 levels.
  */
 export const HANGUL_WORDS: WordItem[] = [
   // ===== Level 1: 자음·모음 친해지기 (40 items) =====
@@ -124,7 +124,7 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l2-ot', level: 2, word: '옷', jamo: ['ㅇ', 'ㅗ', 'ㅅ'], emoji: '👕', hintText: '아침에 갈아입고 학교에 가요' },
   { id: 'l2-bit', level: 2, word: '빗', jamo: ['ㅂ', 'ㅣ', 'ㅅ'], emoji: '🪮', hintText: '헝클어진 머리를 가지런히 정리해요' },
 
-  // ===== Level 3: 낱말 맞추기 퀴즈 (35 items) =====
+  // ===== Level 3: 낱말 맞추기 퀴즈 (48 items) =====
   { id: 'l3-namu', level: 3, word: '나무', jamo: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ'], emoji: '🌳', hintText: '초록 잎이 무성하게 자라요' },
   { id: 'l3-gureum', level: 3, word: '구름', jamo: ['ㄱ', 'ㅜ', 'ㄹ', 'ㅡ', 'ㅁ'], emoji: '☁️', hintText: '하늘에 둥실둥실 떠다녀요' },
   { id: 'l3-subak', level: 3, word: '수박', jamo: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'], emoji: '🍉', hintText: '여름에 먹는 시원하고 빨간 과일' },
@@ -165,6 +165,14 @@ export const HANGUL_WORDS: WordItem[] = [
   { id: 'l3-ppang', level: 3, word: '빵', jamo: ['ㅃ', 'ㅏ', 'ㅇ'], emoji: '🍞', hintText: '밀가루를 부풀려 폭신하게 구워요' },
   { id: 'l3-tteok', level: 3, word: '떡', jamo: ['ㄸ', 'ㅓ', 'ㄱ'], emoji: '🍡', hintText: '쌀로 만들어 쫄깃해요. 추석에 많이 먹어요' },
   { id: 'l3-dalgyal', level: 3, word: '달걀', jamo: ['ㄷ', 'ㅏ', 'ㄹ', 'ㄱ', 'ㅑ', 'ㄹ'], emoji: '🥚', hintText: '닭이 낳아요. 깨면 노른자가 나와요' },
+  { id: 'l3-gaemi', level: 3, word: '개미', jamo: ['ㄱ', 'ㅐ', 'ㅁ', 'ㅣ'], emoji: '🐜', hintText: '몸이 아주 작고 줄을 지어 기어가요' },
+  { id: 'l3-gwaja', level: 3, word: '과자', jamo: ['ㄱ', 'ㅘ', 'ㅈ', 'ㅏ'], emoji: '🍪', hintText: '바삭바삭하고 달콤한 간식이에요' },
+  { id: 'l3-yeou', level: 3, word: '여우', jamo: ['ㅇ', 'ㅕ', 'ㅇ', 'ㅜ'], emoji: '🦊', hintText: '귀와 입이 뾰족하고 꼬리털이 풍성해요' },
+  { id: 'l3-kokkiri', level: 3, word: '코끼리', jamo: ['ㅋ', 'ㅗ', 'ㄲ', 'ㅣ', 'ㄹ', 'ㅣ'], emoji: '🐘', hintText: '몸집이 크고 긴 코로 물을 뿜어요' },
+  { id: 'l3-tomato', level: 3, word: '토마토', jamo: ['ㅌ', 'ㅗ', 'ㅁ', 'ㅏ', 'ㅌ', 'ㅗ'], emoji: '🍅', hintText: '빨갛고 동그란 채소예요. 케첩을 만들어요' },
+  { id: 'l3-dwaeji', level: 3, word: '돼지', jamo: ['ㄷ', 'ㅙ', 'ㅈ', 'ㅣ'], emoji: '🐷', hintText: '코가 납작하고 꿀꿀 소리를 내요' },
+  { id: 'l3-wonsungi', level: 3, word: '원숭이', jamo: ['ㅇ', 'ㅝ', 'ㄴ', 'ㅅ', 'ㅜ', 'ㅇ', 'ㅇ', 'ㅣ'], emoji: '🐒', hintText: '나무를 잘 타고 바나나를 좋아해요' },
+  { id: 'l3-chijeu', level: 3, word: '치즈', jamo: ['ㅊ', 'ㅣ', 'ㅈ', 'ㅡ'], emoji: '🧀', hintText: '우유로 만들어요. 피자에 넣으면 쭉 늘어나요' },
 ];
 
 export const JAMO_STROKE_DATA: Record<string, JamoStrokeInfo> = {

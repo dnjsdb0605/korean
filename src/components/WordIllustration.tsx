@@ -10,7 +10,7 @@ const STROKE = '#334155';
 
 function renderIllustration(wordId: string): React.ReactNode {
   switch (wordId) {
-    // ===== LEVEL 3: 낱말 퀴즈 (40) =====
+    // ===== LEVEL 3: 낱말 퀴즈 (48) =====
     case 'l3-namu': // 나무
       return (
         <g>
@@ -2057,6 +2057,197 @@ function renderIllustration(wordId: string): React.ReactNode {
           <circle cx="86" cy="70" r="13" fill="#FBBF24" stroke="#D97706" strokeWidth="2.4" />
           <circle cx="82" cy="66" r="3.4" fill="#FEF3C7" />
           <path d="M62 74 L70 81 L77 74 L86 82 L95 74 L102 81 L110 74 C111 90 101 101 86 101 C71 101 61 90 62 74 Z" fill="#FCD9B0" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'l3-gaemi': // 개미 (세 마디 몸, 다리 여섯 개, 더듬이)
+      return (
+        <g>
+          <ellipse cx="60" cy="99" rx="48" ry="7" fill="#FEF3C7" />
+          <g fill="none" stroke={STROKE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M54 70 L42 82 L34 97" />
+            <path d="M60 72 L60 84 L57 98" />
+            <path d="M66 70 L77 81 L82 97" />
+            <path d="M50 66 L36 72 L22 96" />
+            <path d="M58 72 L51 85 L47 98" />
+            <path d="M68 68 L82 76 L94 95" />
+            <path d="M87 38 C86 27 91 20 99 18" />
+            <path d="M95 39 C97 30 103 26 111 27" />
+          </g>
+          <circle cx="99" cy="18" r="3.4" fill={STROKE} />
+          <circle cx="111" cy="27" r="3.4" fill={STROKE} />
+          <ellipse cx="29" cy="56" rx="21" ry="17" fill="#7C2D12" stroke={STROKE} strokeWidth="3.2" transform="rotate(-12 29 56)" />
+          <path d="M18 48 C22 43 29 41 35 43" fill="none" stroke="#C2714F" strokeWidth="3.6" strokeLinecap="round" />
+          <ellipse cx="60" cy="62" rx="14" ry="11.5" fill="#92400E" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="88" cy="54" r="18" fill="#7C2D12" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="93" cy="50" r="6.2" fill="#FFFFFF" />
+          <circle cx="94.6" cy="50.6" r="3.4" fill={STROKE} />
+          <path d="M91 62 Q96 65 101 60" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-gwaja': // 과자 (접시에 담긴 초콜릿 쿠키)
+      return (
+        <g>
+          <ellipse cx="60" cy="90" rx="53" ry="15" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="60" cy="87" rx="41" ry="9" fill="#E0F2FE" />
+          <circle cx="60" cy="41" r="25" fill="#F0B35E" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="37" cy="66" r="25" fill="#E9A34A" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="83" cy="66" r="25" fill="#F5BE70" stroke={STROKE} strokeWidth="3.2" />
+          <g fill="#5B2C0F">
+            <ellipse cx="53" cy="29" rx="4.4" ry="3.6" transform="rotate(-20 53 29)" />
+            <ellipse cx="69" cy="32" rx="4" ry="3.4" transform="rotate(24 69 32)" />
+            <ellipse cx="60" cy="42" rx="4.2" ry="3.4" />
+            <ellipse cx="27" cy="57" rx="4.2" ry="3.6" transform="rotate(-24 27 57)" />
+            <ellipse cx="43" cy="59" rx="4.2" ry="3.4" transform="rotate(18 43 59)" />
+            <ellipse cx="30" cy="74" rx="4" ry="3.4" transform="rotate(14 30 74)" />
+            <ellipse cx="46" cy="77" rx="4.2" ry="3.4" transform="rotate(-16 46 77)" />
+            <ellipse cx="77" cy="54" rx="4.2" ry="3.4" transform="rotate(-14 77 54)" />
+            <ellipse cx="94" cy="60" rx="4.2" ry="3.6" transform="rotate(26 94 60)" />
+            <ellipse cx="78" cy="72" rx="4.2" ry="3.4" transform="rotate(20 78 72)" />
+            <ellipse cx="93" cy="77" rx="4" ry="3.4" transform="rotate(-20 93 77)" />
+          </g>
+        </g>
+      );
+
+    case 'l3-yeou': // 여우 (큰 세모 귀, 흰 볼, 뾰족한 주둥이)
+      return (
+        <g>
+          <path d="M19 58 C14 40 15 22 21 12 C35 17 46 27 52 38 Z" fill="#F97316" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M101 58 C106 40 105 22 99 12 C85 17 74 27 68 38 Z" fill="#F97316" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M26 42 C23 33 24 26 26 21 C33 25 39 30 43 36 Z" fill="#451A03" />
+          <path d="M94 42 C97 33 96 26 94 21 C87 25 81 30 77 36 Z" fill="#451A03" />
+          <path
+            d="M60 32 C80 30 97 40 105 60 C98 66 92 72 86 80 C78 91 68 104 60 104 C52 104 42 91 34 80 C28 72 22 66 15 60 C23 40 40 30 60 32 Z"
+            fill="#F97316"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path d="M18.5 60.5 C32 57 47 63 55 82 C57 88 58 92 60 92 C62 92 63 88 65 82 C73 63 88 57 101.5 60.5 C96 65.5 90 71 84.5 78.5 C77 89 67.5 102.2 60 102.2 C52.5 102.2 43 89 35.5 78.5 C30 71 24 65.5 18.5 60.5 Z" fill="#FFFFFF" />
+          <circle cx="43" cy="60" r="4.8" fill={STROKE} />
+          <circle cx="77" cy="60" r="4.8" fill={STROKE} />
+          <circle cx="41.4" cy="58.3" r="1.6" fill="#FFFFFF" />
+          <circle cx="75.4" cy="58.3" r="1.6" fill="#FFFFFF" />
+          <ellipse cx="60" cy="96" rx="7.5" ry="6" fill={STROKE} />
+          <ellipse cx="58" cy="94" rx="2.2" ry="1.4" fill="#FFFFFF" opacity="0.7" />
+        </g>
+      );
+
+    case 'l3-kokkiri': // 코끼리 (넓은 귀와 길게 말린 코)
+      return (
+        <g>
+          <path d="M42 30 C26 16 7 24 7 47 C7 68 20 82 38 76 Z" fill="#94A3B8" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M78 30 C94 16 113 24 113 47 C113 68 100 82 82 76 Z" fill="#94A3B8" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M36 37 C26 29 15 34 15 48 C15 60 23 69 34 67 Z" fill="#FBC4CF" />
+          <path d="M84 37 C94 29 105 34 105 48 C105 60 97 69 86 67 Z" fill="#FBC4CF" />
+          <path
+            d="M60 16 C78 16 89 29 89 46 C89 58 83 67 74 71 C73 80 72 86 73 91 C74 96 80 97 83 92 L92 97 C87 110 68 112 61 101 C55 92 55 82 51 73 C39 70 31 60 31 46 C31 29 42 16 60 16 Z"
+            fill="#A9B8CC"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <g fill="none" stroke="#7C8DA5" strokeWidth="2.8" strokeLinecap="round">
+            <path d="M54 66 Q62 69 70 66" />
+            <path d="M57 76 Q64 79 70 76" />
+            <path d="M59 86 Q65 88 70 86" />
+          </g>
+          <path d="M43 68 C41 77 38 82 33 85 C41 88 49 84 51 74 Z" fill="#FFFBEB" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M81 67 C83 76 86 81 91 84 C83 87 75 83 73 73 Z" fill="#FFFBEB" stroke={STROKE} strokeWidth="2.6" strokeLinejoin="round" />
+          <circle cx="46" cy="46" r="4.6" fill={STROKE} />
+          <circle cx="74" cy="46" r="4.6" fill={STROKE} />
+          <circle cx="44.5" cy="44.4" r="1.6" fill="#FFFFFF" />
+          <circle cx="72.5" cy="44.4" r="1.6" fill="#FFFFFF" />
+          <ellipse cx="40" cy="56" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.8" />
+          <ellipse cx="80" cy="56" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.8" />
+        </g>
+      );
+
+    case 'l3-tomato': // 토마토 (초록 별 모양 꼭지)
+      return (
+        <g>
+          <ellipse cx="60" cy="105" rx="38" ry="6" fill="#E2E8F0" />
+          <path
+            d="M60 34 C72 24 108 28 108 64 C108 90 86 105 60 105 C34 105 12 90 12 64 C12 28 48 24 60 34 Z"
+            fill="#EF4444"
+            stroke={STROKE}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path d="M92 52 C100 72 90 90 72 97" fill="none" stroke="#DC2626" strokeWidth="5" strokeLinecap="round" />
+          <path d="M24 62 C24 52 29 45 36 42" fill="none" stroke="#FECACA" strokeWidth="6" strokeLinecap="round" />
+          <path d="M60 32 C59 24 62 17 68 12" fill="none" stroke={STROKE} strokeWidth="10" strokeLinecap="round" />
+          <path d="M60 32 C59 24 62 17 68 12" fill="none" stroke="#16A34A" strokeWidth="5" strokeLinecap="round" />
+          <path
+            d="M60 30 C68 24 80 24 88 30 C82 36 76 38 71 38 C75 43 77 49 76 56 C69 54 64 50 60 44 C56 50 51 54 44 56 C43 49 45 43 49 38 C44 38 38 36 32 30 C40 24 52 24 60 30 Z"
+            fill="#22C55E"
+            stroke={STROKE}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+        </g>
+      );
+
+    case 'l3-dwaeji': // 돼지 (접힌 귀와 납작한 코)
+      return (
+        <g>
+          <path d="M28 52 C16 42 14 24 22 14 C36 14 48 22 52 32 Z" fill="#F472B6" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M92 52 C104 42 106 24 98 14 C84 14 72 22 68 32 Z" fill="#F472B6" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <ellipse cx="60" cy="64" rx="46" ry="40" fill="#FBB6CE" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="38" cy="53" r="4.8" fill={STROKE} />
+          <circle cx="82" cy="53" r="4.8" fill={STROKE} />
+          <circle cx="36.4" cy="51.3" r="1.6" fill="#FFFFFF" />
+          <circle cx="80.4" cy="51.3" r="1.6" fill="#FFFFFF" />
+          <ellipse cx="28" cy="70" rx="7" ry="4.6" fill="#F472B6" opacity="0.7" />
+          <ellipse cx="92" cy="70" rx="7" ry="4.6" fill="#F472B6" opacity="0.7" />
+          <ellipse cx="60" cy="68" rx="19" ry="13.5" fill="#F472B6" stroke={STROKE} strokeWidth="3" />
+          <ellipse cx="53" cy="68" rx="3.4" ry="5.2" fill="#831843" />
+          <ellipse cx="67" cy="68" rx="3.4" ry="5.2" fill="#831843" />
+          <path d="M50 88 Q60 96 70 88" fill="none" stroke={STROKE} strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'l3-wonsungi': // 원숭이 (옆으로 난 둥근 귀와 살구색 얼굴)
+      return (
+        <g>
+          <circle cx="18" cy="58" r="14" fill="#92552B" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="102" cy="58" r="14" fill="#92552B" stroke={STROKE} strokeWidth="3.2" />
+          <circle cx="19" cy="58" r="7.5" fill="#FCD5B0" />
+          <circle cx="101" cy="58" r="7.5" fill="#FCD5B0" />
+          <path d="M52 20 C50 12 55 7 62 8 C60 11 62 13 68 12 C68 17 66 20 62 22 Z" fill="#92552B" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="60" cy="60" r="42" fill="#92552B" stroke={STROKE} strokeWidth="3.2" />
+          <path d="M60 41 C66 32 87 34 87 52 C87 58 85 62 82 65 C90 70 92 76 90 82 C85 94 73 99 60 99 C47 99 35 94 30 82 C28 76 30 70 38 65 C35 62 33 58 33 52 C33 34 54 32 60 41 Z" fill="#FCD5B0" />
+          <circle cx="47" cy="54" r="4.8" fill={STROKE} />
+          <circle cx="73" cy="54" r="4.8" fill={STROKE} />
+          <circle cx="45.4" cy="52.3" r="1.6" fill="#FFFFFF" />
+          <circle cx="71.4" cy="52.3" r="1.6" fill="#FFFFFF" />
+          <ellipse cx="56" cy="69" rx="2.2" ry="1.7" fill={STROKE} />
+          <ellipse cx="64" cy="69" rx="2.2" ry="1.7" fill={STROKE} />
+          <path d="M43 79 Q60 95 77 79" fill="none" stroke={STROKE} strokeWidth="3.2" strokeLinecap="round" />
+          <ellipse cx="38" cy="75" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.8" />
+          <ellipse cx="82" cy="75" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.8" />
+        </g>
+      );
+
+    case 'l3-chijeu': // 치즈 (구멍 난 세모 치즈)
+      return (
+        <g>
+          <ellipse cx="60" cy="102" rx="50" ry="7" fill="#E2E8F0" />
+          <path d="M10 60 L82 22 C98 26 108 38 110 54 Z" fill="#FDE68A" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <path d="M10 60 L110 54 L110 92 L10 100 Z" fill="#FACC15" stroke={STROKE} strokeWidth="3.2" strokeLinejoin="round" />
+          <g fill="#CA8A04">
+            <circle cx="32" cy="79" r="9" />
+            <circle cx="62" cy="70" r="6" />
+            <circle cx="87" cy="78" r="10" />
+            <circle cx="58" cy="89" r="5" />
+            <ellipse cx="78" cy="40" rx="9" ry="5" transform="rotate(-14 78 40)" />
+            <ellipse cx="48" cy="50" rx="6.5" ry="3.2" transform="rotate(-10 48 50)" />
+          </g>
+          <g fill="#A16207">
+            <path d="M23 79 A9 9 0 0 1 41 79 A10.5 10.5 0 0 0 23 79 Z" />
+            <path d="M77 78 A10 10 0 0 1 97 78 A11.5 11.5 0 0 0 77 78 Z" />
+          </g>
         </g>
       );
 
