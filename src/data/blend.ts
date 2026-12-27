@@ -82,16 +82,16 @@ export function blendRewardText(puzzle: BlendPuzzle): string {
   return puzzle.kind === 'vowel' ? `${word}의 ${puzzle.answer}` : word;
 }
 
-/** 틀린 글자를 골랐을 때, 그 글자가 어떻게 만들어졌는지 알려 줘요 */
-export function blendHelpText(choice: string): string {
+/** 틀린 글자를 골랐을 때, 그 글자가 어떻게 만들어졌는지 알려 줘요. spoken이면 자음과 모음을 이름으로 바꿔 소리 내기 좋게 해요 */
+export function blendHelpText(choice: string, spoken = false): string {
   const code = choice.charCodeAt(0) - 0xac00;
   const final = code % 28;
   if (final === 0) {
     const consonant = CONSONANTS[Math.floor(code / 588)];
     const vowel = VOWELS[Math.floor((code % 588) / 28)];
-    return `‘${choice}’는 ${consonant}과 ${vowel}를 더한 글자예요`;
+    return `‘${choice}’는 ${spoken ? INITIAL_NAMES[consonant] : consonant}과 ${spoken ? vowelSound(vowel) : vowel}를 더한 글자예요`;
   }
-  return `‘${choice}’은 ${String.fromCharCode(0xac00 + code - final)}에 받침 ${FINALS[final]}을 더한 글자예요`;
+  return `‘${choice}’은 ${String.fromCharCode(0xac00 + code - final)}에 받침 ${spoken ? INITIAL_NAMES[FINALS[final]] : FINALS[final]}을 더한 글자예요`;
 }
 
 /** 한 판 5문제: 자음과 모음 더하기 3문제 뒤에 받침 더하기 2문제. 방금 푼 문제는 피해요 */
