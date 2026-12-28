@@ -258,7 +258,7 @@ export function OppositeGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
+                className="play flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
               >
                 {/* Side-by-Side Opposite Picture Pair Card */}
                 <div className="grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-3xl border-2 border-slate-200 bg-white px-3 py-4 text-center card-tactile sm:gap-4 sm:px-6 sm:py-6">

@@ -276,7 +276,7 @@ export function CounterGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
+                className="play flex h-full min-h-0 w-full flex-col items-center justify-center gap-5 py-1"
               >
                 {/* Illustration & Fill-in-the-Blank Sentence Card */}
                 <div className="flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-3xl border-2 border-slate-200 bg-white px-4 py-4 text-center card-tactile sm:gap-4 sm:px-7 sm:py-6">

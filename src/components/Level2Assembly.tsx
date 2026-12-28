@@ -153,7 +153,7 @@ export function Level2Assembly({ item, isAudioMuted, onSuccess }: Level2Assembly
   const hasBatchim = config.slots.length === 3;
 
   return (
-    <div className="flex h-full min-h-0 w-full max-w-2xl flex-col items-center justify-between gap-3 py-1">
+    <div className="jamo-stage flex h-full min-h-0 w-full max-w-2xl flex-col items-center justify-between gap-3 py-1">
       {/* Top Picture & Word Hint Card */}
       <div className="flex w-full shrink-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 card-tactile sm:px-6 sm:py-4">
         <div className="flex items-center gap-3.5 sm:gap-5">

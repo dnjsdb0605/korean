@@ -286,7 +286,7 @@ export function ReadingGame({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex w-full flex-col items-center justify-center gap-2.5 sm:gap-4"
+                  className="play flex w-full flex-col items-center justify-center gap-2.5 sm:gap-4"
                 >
                   {/* Passage & Question White Card */}
                   <div className="flex w-full max-w-xl flex-col gap-2 rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 card-tactile sm:gap-3 sm:px-6 sm:py-4">

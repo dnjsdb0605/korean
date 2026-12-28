@@ -463,7 +463,7 @@ export function Level1Tracing({ item, isAudioMuted, onSuccess }: Level1TracingPr
   };
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col items-center justify-between gap-3 md:flex-row md:items-center md:justify-center md:gap-8">
+    <div className="trace-stage flex h-full min-h-0 w-full flex-col items-center justify-between gap-3 md:flex-row md:items-center md:justify-center md:gap-8">
       {/* Left / Top Info Card */}
       <div className="flex w-full max-w-md shrink-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 card-tactile md:w-72 md:flex-col md:items-center md:p-6 md:text-center">
         <div className="flex items-center gap-3 md:flex-col md:gap-2">

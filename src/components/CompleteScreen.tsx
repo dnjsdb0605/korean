@@ -75,7 +75,7 @@ export function CompleteScreen({
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="flex w-full max-w-lg flex-col items-center gap-4 rounded-3xl border-2 border-amber-200 bg-white p-6 text-center card-tactile sm:gap-5 sm:p-8"
+        className="done-card flex w-full max-w-lg flex-col items-center gap-4 rounded-3xl border-2 border-amber-200 bg-white p-6 text-center card-tactile sm:gap-5 sm:p-8"
       >
         <p className="text-sm font-bold text-amber-600 sm:text-sm">
           {LEVEL_NAMES[level]} 완료

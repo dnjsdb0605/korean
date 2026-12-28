@@ -96,7 +96,7 @@ export function Level3Quiz({
   };
 
   return (
-    <div className="flex h-full min-h-0 w-full max-w-3xl flex-col items-center justify-between gap-3 py-1 sm:gap-5">
+    <div className="quiz3 flex h-full min-h-0 w-full max-w-3xl flex-col items-center justify-between gap-3 py-1 sm:gap-5">
       {/* Top Audio Prompt Card */}
       <div className="flex w-full shrink-0 flex-col items-center gap-2.5 rounded-3xl border border-slate-200 bg-white px-3 py-3 text-center card-tactile sm:gap-3 sm:py-5">
         <div className="flex flex-wrap items-center justify-center gap-3">

@@ -180,6 +180,7 @@
 .l4-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
 @media (min-width: 640px) and (max-height: 700px) {
   .l4-board { flex-direction: row; gap: 18px; }
+  .jamo-stage > :nth-child(2) > :first-child:has(+ .l4-board) { display: none; }
   .l4-board > button { width: 108px; flex-direction: column; gap: 4px; padding: 10px 8px; line-height: 1.3; white-space: normal; word-break: keep-all; }
 }
 .l4-peek { background: var(--z-deep); }
@@ -289,7 +290,13 @@
 .chain-pic { --s: min(clamp(72px, 19dvh, 148px), 24vw); width: var(--s); height: var(--s); }
 /* 휴대폰을 눕힌 낮은 화면에서는 칸을 줄이고 보기의 그림과 이름을 옆으로 놓아요 */
 @media (max-height: 460px) {
-  .chain-stage { gap: 6px; }
+  /* 맞음·도움말은 물음 자리에 겹쳐 보여 줘서 화면 아래로 밀리지 않아요 */
+  .chain-stage { display: grid; max-width: 720px; grid-template-columns: minmax(0, 1fr) auto; justify-items: center; gap: 6px 12px; margin-inline: auto; }
+  .chain-stage > .train, .chain-stage > .chain-choices { grid-column: 1 / 3; max-width: none; }
+  .chain-stage > :nth-child(2) { display: contents; }
+  .chain-stage > :nth-child(2) > p { grid-column: 1; grid-row: 2; align-self: center; }
+  .chain-stage > .say { grid-column: 1; grid-row: 2; align-self: center; }
+  .chain-stage:has(> .say > *) > :nth-child(2) > p { visibility: hidden; }
   .train { --car: min(104px, calc((100vw - 32px - var(--gap) * (var(--cars) - 1)) / var(--cars))); }
   .car { height: 68px; }
   .car-body { gap: 0; padding-bottom: 8px; }
@@ -453,6 +460,143 @@
 }
 @media (min-width: 1160px) {
   .games:has(li:nth-child(8):last-child) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+/* ===== 눕힌 전화기 (가로로 길고 높이가 460px 이하) =====
+   왼쪽에 문제, 오른쪽에 보기를 놓아 밀지 않고 한눈에 보이게 해요.
+   놀이 화면은 .play 안에 [문제 카드, 안내, 보기] 세 덩이를 차례로 둬요.
+   이보다 더 낮으면 잘리지 않고 위아래로 밀 수 있어요. */
+@media (min-width: 500px) and (max-height: 460px) {
+  .zone > header { max-width: 1000px; padding-block: 5px; }
+  .zone > header > div:nth-child(2) { flex-direction: row; gap: 14px; }
+  .zone > header h1 { font-size: 24px; }
+  .zone > main {
+    max-width: 1000px;
+    align-items: safe center;
+    overflow: hidden auto;
+    padding-block: 3px 9px;
+  }
+
+  .play {
+    display: grid;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 8px 16px;
+    padding-block: 0;
+  }
+  .play > * { max-width: none; }
+  .play > :first-child { grid-row: 1 / 3; align-self: center; gap: 8px; padding: 10px 14px; }
+  .play > :nth-child(2) { align-self: end; }
+  .play > .say { min-height: 60px; }
+  .play > :last-child { align-self: start; gap: 9px; }
+  .play > .say + * > button { min-height: 52px; padding: 6px; font-size: clamp(22px, 3.5vw, 30px); }
+  .play p.font-display { font-size: 24px; line-height: 1.35; }
+  .play > .say p.font-display { font-size: 18px; }
+  .play > :nth-child(2) > .say { min-height: 36px; }
+  .play > :nth-child(2) > .say-line { min-height: 32px; }
+  .play .game-pic { width: clamp(88px, calc(60dvh - 100px), 160px); height: clamp(88px, calc(60dvh - 100px), 160px); }
+
+  .zone-dictation .play { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .zone-sentence .play { grid-template-columns: minmax(158px, 0.55fr) minmax(0, 1.45fr); }
+  .zone-dictation .play .h-16, .zone-dictation .play .h-20 { height: 56px; }
+  .zone-dictation .play .w-16 { width: 56px; }
+  .zone-sentence .play > :nth-child(n + 2) > button,
+  .zone-sentence .play > :nth-child(2) > :first-child > div { min-width: 60px; min-height: 48px; padding: 6px 11px; font-size: 20px; }
+  .zone-sentence .play > :nth-child(2) > :first-child, .zone-sentence .play > :last-child { gap: 8px; }
+
+  /* 그림과 듣기 버튼을 나란히, 문장은 그 아래에 */
+  .zone-spelling .play > :first-child { flex-flow: row wrap; gap: 8px 16px; }
+  .zone-spelling .play > :first-child > p { order: 3; flex-basis: 100%; }
+
+  .zone-opposite .play > :first-child svg { width: clamp(84px, 30dvh, 124px); height: clamp(84px, 30dvh, 124px); }
+  .zone-opposite .play > :first-child > div { gap: 6px; }
+  .zone-initial .play .initial-pic { --s: clamp(60px, 22dvh, 92px); }
+  .zone-initial .play > .say + * > button { min-height: 104px; }
+
+  .zone-reading .play { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .zone-reading .play > :first-child { gap: 6px; padding: 8px 14px; }
+  .zone-reading .play .reading-pic { --s: 46px; }
+  .zone-reading .play .font-sans { font-size: 18px; line-height: 1.45; }
+  .zone-reading .play .font-sans p { margin: 0; }
+  .zone-reading .play > :first-child p.font-display { font-size: 20px; }
+  .zone-reading .play > :last-child, .zone-time .play > :last-child { grid-template-columns: minmax(0, 1fr); }
+  .zone-reading .play, .zone-time .play { row-gap: 5px; }
+  .zone-reading .play > .say, .zone-time .play > .say { min-height: 64px; }
+  .zone-reading .play > :last-child, .zone-time .play > :last-child { gap: 8px; }
+  .zone-reading .play > .say + * > button, .zone-time .play > .say + * > button { min-height: 45px; font-size: 20px; }
+  .zone-time .play .time-pic { --s: clamp(48px, calc(50dvh - 102px), 116px); }
+
+  /* 1단계: 왼쪽 글자 안내, 오른쪽 쓰기 칸 */
+  .trace-stage { flex-direction: row; justify-content: center; gap: 16px; }
+  .trace-stage > :first-child { width: clamp(190px, 30vw, 260px); flex-direction: column; gap: 10px; padding: 12px; text-align: center; }
+  .trace-stage > :first-child > div { flex-direction: column; gap: 6px; }
+  .trace-stage > :first-child > div > :last-child > * { justify-content: center; }
+  .trace-stage > :first-child > button { width: 100%; margin-top: 0; }
+  .trace-stage > :last-child { height: 100%; max-width: none; flex-direction: row; gap: 14px; }
+  .trace-stage > :last-child > :first-child { height: 100%; }
+  .trace-stage > :last-child > :last-child { width: 150px; gap: 12px; }
+  .trace-stage > :last-child > :last-child > div { flex-direction: column; align-items: stretch; gap: 12px; }
+  .trace-stage > :last-child > :last-child button { flex: none; }
+
+  /* 2·4단계: 왼쪽 그림과 글자판, 오른쪽 블록 네 개 */
+  .jamo-stage {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 24vw, 216px);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px 12px;
+    padding-block: 0;
+  }
+  .jamo-stage > :first-child { padding: 5px 14px; }
+  .jamo-stage > :first-child .h-16 { width: 48px; height: 48px; padding: 2px; }
+  .jamo-stage > :first-child .font-display { font-size: 24px; line-height: 1.2; }
+  .jamo-stage > :first-child > button > span { display: none; }
+  .jamo-stage > :nth-child(2) { padding: 6px 10px; }
+  .jamo-stage > :nth-child(2) > :first-child:not(.l4-board) { display: none; }
+  .jamo-stage > :nth-child(2) > :last-child { margin-top: 6px; }
+  .jamo-stage > :last-child { grid-column: 2; grid-row: 1 / 3; display: grid; align-content: center; height: 100%; padding: 10px; }
+  .jamo-stage > :last-child > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .jamo-stage .tile, .jamo-stage .tile-op { --t: clamp(50px, min(calc((100vw - 420px) / var(--tiles, 4)), 20dvh), 84px); }
+  .jamo-stage .l4-board { flex-direction: row; gap: 10px; }
+  .jamo-stage .l4-board > div { gap: 8px; }
+  .jamo-stage .l4-board .tile, .jamo-stage .l4-board .tile-op { --t: clamp(46px, min(calc((100vw - 460px) / 4), 20dvh), 84px); }
+  .jamo-stage .l4-board > button { width: 84px; padding: 8px 6px; font-size: 14px; line-height: 1.3; flex-direction: column; gap: 4px; white-space: normal; }
+
+  /* 3단계: 왼쪽 버튼, 오른쪽 낱말 카드 세 장 */
+  .quiz3 { flex-direction: row; max-width: none; align-items: stretch; gap: 12px; padding-block: 0; }
+  .quiz3 > :first-child { width: clamp(168px, 26vw, 220px); justify-content: center; gap: 8px; padding: 8px 12px; }
+  .quiz3 > :first-child > :first-child { width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 9px; }
+  .quiz3 > :first-child button { min-height: 44px; padding-block: 4px; }
+  .quiz3 > :first-child p { font-size: 15px; line-height: 1.4; }
+  .quiz3 > :first-child > div:last-child > p:first-child { display: none; }
+  .quiz3 > :last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .quiz3 > :last-child > button { flex-direction: column; justify-content: center; gap: 6px; padding: 8px; text-align: center; }
+  .quiz3 > :last-child > button > div:first-child:not(:only-child), .quiz3 > :last-child > button > div:only-child { flex-direction: column; gap: 8px; }
+  .quiz3 > :last-child > button > div > div { width: clamp(84px, 32dvh, 132px); height: clamp(84px, 32dvh, 132px); padding: 6px; }
+
+  /* 다 했어요 화면 */
+  .zone > main section[aria-live] { display: grid; max-width: 580px; grid-template-columns: auto minmax(0, 1fr); gap: 4px 28px; padding: 18px 28px 22px; }
+  .zone > main section[aria-live] > * { grid-column: 2; margin-top: 0; }
+  .zone > main section[aria-live] > :first-child { grid-column: 1; grid-row: 1 / 7; width: 104px; height: 104px; }
+  .zone > main section[aria-live] > :first-child svg { width: 64px; height: 64px; }
+  .zone > main section[aria-live] > :last-child { flex-direction: row; margin-top: 12px; }
+  .done-card { display: grid; max-width: 720px; grid-template-columns: auto minmax(0, 1fr); gap: 4px 24px; padding: 8px 24px; }
+  .zone:has(> .done-card) { padding-block: 8px; overflow-y: auto; align-items: safe center; justify-content: safe center; }
+  .done-card > * { grid-column: 2; }
+  .done-card > :nth-child(2) { grid-column: 1; grid-row: 1 / 7; width: clamp(120px, 40dvh, 176px); height: clamp(120px, 40dvh, 176px); }
+  .done-card > :nth-child(4) svg { width: 24px; height: 24px; }
+  .done-card > :nth-child(4) { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 14px; padding: 6px 12px; }
+  .done-card > :nth-child(5) { flex-direction: row; }
+  .done-card > :nth-child(5) > button { min-height: 48px; padding-block: 6px; }
+}
+/* 폭이 좁은 눕힌 전화기에서는 머리줄 버튼에 그림만 보여요 */
+@media (min-width: 500px) and (max-width: 779px) and (max-height: 460px) {
+  .zone > header .pill { padding: 0; }
+  .zone > header .pill > span { display: none; }
 }
 
 /* ===== 2학년 학습지 (A4 세로, 여백 10mm) =====

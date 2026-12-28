@@ -333,7 +333,7 @@ export function InitialGame({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-4 py-1 sm:gap-5"
+                className="play flex h-full min-h-0 w-full flex-col items-center justify-center gap-4 py-1 sm:gap-5"
               >
                 {/* Target Initial Consonant Block & Listen Button Card */}
                 <div className="flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-3xl border-2 border-slate-200 bg-white px-4 py-4 text-center card-tactile sm:gap-4 sm:px-7 sm:py-6">
