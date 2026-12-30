@@ -156,6 +156,20 @@ const ACTIVITY_ROWS: ActivityRowMeta[] = [
     accentText: 'text-sky-800',
     symbol: '때',
   },
+  {
+    key: 'feeling',
+    label: '마음을 나타내는 말',
+    accentBg: 'bg-orange-50',
+    accentText: 'text-orange-800',
+    symbol: '맘',
+  },
+  {
+    key: 'confusing',
+    label: '헷갈리는 말',
+    accentBg: 'bg-slate-100',
+    accentText: 'text-slate-700',
+    symbol: '헷',
+  },
 ];
 
 export function MyRecords({

@@ -19,6 +19,8 @@ export type ScreenView =
   | 'initial'
   | 'blend'
   | 'time'
+  | 'feeling'
+  | 'confusing'
   | 'chain'
   | 'worksheet'
   | 'sheets'
@@ -45,6 +47,8 @@ export type ActivityKey =
   | 'initial'
   | 'blend'
   | 'time'
+  | 'feeling'
+  | 'confusing'
   | 'chain';
 
 export interface ActivityRecords {

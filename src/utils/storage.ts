@@ -20,6 +20,8 @@ export const ACTIVITY_KEYS: ActivityKey[] = [
   'initial',
   'blend',
   'time',
+  'feeling',
+  'confusing',
   'chain',
 ];
 
@@ -51,6 +53,8 @@ export function createEmptyRecords(): ActivityRecords {
       initial: 0,
       blend: 0,
       time: 0,
+      feeling: 0,
+      confusing: 0,
       chain: 0,
     },
     rounds: {
@@ -71,6 +75,8 @@ export function createEmptyRecords(): ActivityRecords {
       initial: 0,
       blend: 0,
       time: 0,
+      feeling: 0,
+      confusing: 0,
       chain: 0,
     },
     todayDate: '',

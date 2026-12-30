@@ -28,6 +28,8 @@ interface HomeScreenProps {
   onOpenInitial: () => void;
   onOpenBlend: () => void;
   onOpenTime: () => void;
+  onOpenFeeling: () => void;
+  onOpenConfusing: () => void;
   onOpenChain: () => void;
   onOpenRecords: () => void;
 }
@@ -65,6 +67,8 @@ export function HomeScreen({
   onOpenInitial,
   onOpenBlend,
   onOpenTime,
+  onOpenFeeling,
+  onOpenConfusing,
   onOpenChain,
   onOpenRecords,
 }: HomeScreenProps) {
@@ -117,6 +121,8 @@ export function HomeScreen({
         { art: 'punctuation', name: '문장 부호', open: onOpenPunctuation },
         { art: 'reading', name: '짧은 글 읽기', open: onOpenReading },
         { art: 'time', name: '어제와 내일', open: onOpenTime },
+        { art: 'feeling', name: '마음을 나타내는 말', open: onOpenFeeling },
+        { art: 'confusing', name: '헷갈리는 말', open: onOpenConfusing },
       ],
     },
   ];

@@ -4,8 +4,10 @@ import { Printer, Star } from 'lucide-react';
 import { PlayHeader } from './components/PlayHeader';
 import { BlendGame } from './components/BlendGame';
 import { CompleteScreen } from './components/CompleteScreen';
+import { ConfusingGame } from './components/ConfusingGame';
 import { CounterGame } from './components/CounterGame';
 import { DictationGame } from './components/DictationGame';
+import { FeelingGame } from './components/FeelingGame';
 import { GanadaChart } from './components/GanadaChart';
 import { HomeScreen } from './components/HomeScreen';
 import { HonorificGame } from './components/HonorificGame';
@@ -504,6 +506,38 @@ export default function App() {
     setRecords((prev) => recordRoundCompletion(prev, 'time', true));
   }, []);
 
+  const handleOpenFeeling = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('feeling');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleFeelingComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'feeling', true));
+  }, []);
+
+  const handleOpenConfusing = useCallback(() => {
+    clearQuestionAdvanceTimer();
+    unlockAudio();
+    stopSpeaking();
+    setShowStarBurst(false);
+    setScreen('confusing');
+  }, [clearQuestionAdvanceTimer]);
+
+  const handleConfusingComplete = useCallback(() => {
+    setAppState((prev) => ({
+      ...prev,
+      stars: prev.stars + 1,
+    }));
+    setRecords((prev) => recordRoundCompletion(prev, 'confusing', true));
+  }, []);
+
   const handleOpenChain = useCallback(() => {
     clearQuestionAdvanceTimer();
     unlockAudio();
@@ -573,6 +607,8 @@ export default function App() {
         onOpenInitial={handleOpenInitial}
         onOpenBlend={handleOpenBlend}
         onOpenTime={handleOpenTime}
+        onOpenFeeling={handleOpenFeeling}
+        onOpenConfusing={handleOpenConfusing}
         onOpenChain={handleOpenChain}
         onOpenRecords={handleOpenRecords}
       />
@@ -785,6 +821,28 @@ export default function App() {
         isAudioMuted={appState.isAudioMuted}
         onToggleMute={handleToggleMute}
         onComplete={handleTimeComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'feeling') {
+    return (
+      <FeelingGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleFeelingComplete}
+        onGoHome={handleGoHome}
+      />
+    );
+  }
+
+  if (screen === 'confusing') {
+    return (
+      <ConfusingGame
+        isAudioMuted={appState.isAudioMuted}
+        onToggleMute={handleToggleMute}
+        onComplete={handleConfusingComplete}
         onGoHome={handleGoHome}
       />
     );
