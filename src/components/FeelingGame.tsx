@@ -295,7 +295,7 @@ export function FeelingGame({
                 <div className="flex w-full max-w-xl flex-col items-center justify-center gap-2.5 rounded-3xl border-2 border-slate-200 bg-white px-3.5 py-3.5 text-center card-tactile sm:gap-3.5 sm:px-6 sm:py-5">
                   <FeelingFace word={currentPuzzle.answer} className="face-pic" />
 
-                  <p className="text-lg font-bold leading-snug text-slate-700 sm:text-xl">
+                  <p className="text-lg font-bold leading-snug text-balance break-keep text-slate-700 sm:text-2xl">
                     {currentPuzzle.story}
                   </p>
 
@@ -319,12 +319,12 @@ export function FeelingGame({
                         <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                         <span>{feedbackMsg}</span>
                       </span>
-                      <p className="font-display text-base text-slate-900 sm:text-xl">
+                      <p className="font-display text-base text-balance break-keep text-slate-900 sm:text-xl">
                         {feelingHelpText(currentPuzzle.answer)}
                       </p>
                     </>
                   ) : feedbackMsg ? (
-                    <span className="text-sm font-bold text-amber-700 sm:text-base">
+                    <span className="text-base font-bold text-balance break-keep text-amber-700">
                       {feedbackMsg}
                     </span>
                   ) : (

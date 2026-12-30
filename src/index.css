@@ -469,6 +469,10 @@
 @media (min-width: 640px) {
   .games:has(li:nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+@media (min-width: 640px) and (max-width: 719px) {
+  .games:has(li:nth-child(9)) .game-art { width: 84px; height: 68px; }
+  .games:has(li:nth-child(9)) .game { font-size: 18px; }
+}
 
 /* ===== 눕힌 전화기 (가로로 길고 높이가 460px 이하) =====
    왼쪽에 문제, 오른쪽에 보기를 놓아 밀지 않고 한눈에 보이게 해요.
@@ -536,6 +540,16 @@
   .zone-reading .play > :last-child, .zone-time .play > :last-child { gap: 8px; }
   .zone-reading .play > .say + * > button, .zone-time .play > .say + * > button { min-height: 45px; font-size: 20px; }
   .zone-time .play .time-pic { --s: clamp(48px, calc(50dvh - 102px), 116px); }
+  .zone-feeling .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 5px; }
+  .zone-feeling .play > .say p.font-display { font-size: 17px; line-height: 1.25; }
+  .zone-feeling .play > :first-child > p:not(.font-display) { font-size: 18px; }
+  .zone-confusing .play { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .zone-confusing .play > .say { min-height: 40px; }
+  .zone-confusing .play > .say + * > button > :first-child { font-size: clamp(20px, 3.1vw, 28px); }
+  .zone-feeling .play > .say { min-height: 64px; }
+  .zone-feeling .play > .say + * { gap: 8px; }
+  .zone-feeling .play > .say + * > button { min-height: 45px; font-size: 20px; }
+  .zone-feeling .play .face-pic { --s: clamp(76px, calc(62dvh - 104px), 160px); }
 
   /* 1단계: 왼쪽 글자 안내, 오른쪽 쓰기 칸 */
   .trace-stage { flex-direction: row; justify-content: center; gap: 16px; }

@@ -381,12 +381,16 @@ export function ConfusingGame({
                             : 'border-slate-200 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50/80 btn-tactile-slate'
                         }`}
                       >
-                        <span className="font-display text-2xl leading-tight sm:text-3xl [@media(min-width:500px)_and_(max-height:460px)]:text-xl">
+                        <span
+                          className={`font-display text-2xl leading-tight whitespace-nowrap transition-transform duration-200 sm:text-3xl ${
+                            showWhen ? '' : 'translate-y-[25px]'
+                          }`}
+                        >
                           {choice}
                         </span>
                         <span
                           aria-hidden={!showWhen}
-                          className={`flex min-h-[44px] items-center justify-center text-base font-medium leading-snug transition-opacity ${
+                          className={`flex min-h-[44px] items-center justify-center text-base font-medium leading-snug text-balance break-keep transition-opacity ${
                             showWhen
                               ? isCorrectChoice
                                 ? 'text-emerald-700 opacity-100'

@@ -16,6 +16,8 @@ https://dnjsdb0605.github.io/korean/ · s.1you.kr/한글 · 만든 사람 1you (
    - 글자 더하기 문제는 `src/data/blend.ts`의 `BLEND_PUZZLES`에 있어요. 틀린 보기는 자음·모음·받침 가운데 한 군데만 달라야 하고, 그림 낱말은 답으로 시작하거나(모음 문제) 답과 똑같아야 해요(받침 문제).
    - 4단계 받침 더하기: `hangulData.ts`의 `BATCHIM_PUZZLES`. 소리와 쓰는 글자가 다른 받침(숲 → 숩)은 `sound`와 `sameSound`를 같이 쓰고, 보기에 소리가 같은 받침을 딱 하나 넣어요. 그러면 '글자 모양 보기' 버튼이 저절로 나와요. 여기에만 나오는 낱말은 `level: 4`, id는 `l4-`로 시작해요. 한 판은 쉬운 3문제 + 소리가 다른 2문제예요.
    - 흉내 내는 말 더하기: 보기는 다른 문제의 답에서 아무거나 뽑혀요. 그래서 새 말은 다른 모든 문장에 넣어도 답이 되지 않아야 해요('둥실둥실'은 나비에도 어울려서 뺐어요).
+   - 마음을 나타내는 말 더하기: `src/data/feeling.ts`의 `FEELING_PUZZLES`. 한 일에 함께 어울릴 수 있는 마음(기뻐요·고마워요, 슬퍼요·화나요 등)은 같은 보기에 넣지 않아요. 새 마음은 `FEELING_WHEN`과 `FeelingFace.tsx`의 얼굴도 함께 더해요.
+   - 헷갈리는 말 더하기: `src/data/confusing.ts`의 `makePair`로 짝마다 두 문제를 만들어요. 문장은 답이 하나뿐이어야 하고, 그림은 문제마다 달라야 해요.
    - 새 놀이는 문제를 `shuffleArray(...).slice(0, 5)`로 고르지 말고 `hangulData.ts`의 `pickFresh('놀이 이름', ...)`로 골라요. 그래야 방금 푼 문제가 다음 판에 안 나와요. 조건이 있으면 `shuffleFresh`로 섞고 `rememberRound`로 기억해요.
    - 새 놀이·자료: 필요한 컴포넌트를 새로 만들고, 처음 화면에 들어가는 길만 더해요.
 3. 바꾸지 않는 것: `.github/`, `index.html`의 OG 태그, `public/og.png`, `vite.config.ts`, 저장 키 `hangul_playground_state_v1`와 저장 형식(새 값은 더하기만, 예전 기록이 그대로 읽혀야 해요).
