@@ -59,6 +59,8 @@
 .zone-reading { --z: #dfe486; --z-edge: #b3b84e; --z-deep: #5c6312; }
 .zone-initial { --z: #ffab9e; --z-edge: #d97c6e; --z-deep: #a8321f; }
 .zone-time { --z: #9bdcf2; --z-edge: #62aec8; --z-deep: #0d5f80; }
+.zone-feeling { --z: #ffc2a3; --z-edge: #dd9169; --z-deep: #a63d12; }
+.zone-confusing { --z: #c9d3e6; --z-edge: #94a3c0; --z-deep: #34507f; }
 .zone-chain { --z: #aebcff; --z-edge: #7d8edb; --z-deep: #3a47b8; }
 .zone-blend { --z: #b9f0cd; --z-edge: #7cc497; --z-deep: #14663a; }
 .zone-record { --z: #ffd75e; --z-edge: #d9a81f; --z-deep: #1660c9; }
@@ -310,6 +312,7 @@
 .reading-pic { --s: clamp(52px, calc(22dvh - 80px), 96px); width: var(--s); height: var(--s); }
 /* 어제와 내일: 화면이 높을수록 그림을 크게, 낮은 화면에서는 보기까지 한눈에 보이게 */
 .time-pic { --s: clamp(60px, calc(32dvh - 124px), 200px); width: var(--s); height: var(--s); }
+.face-pic { --s: clamp(84px, calc(34dvh - 100px), 216px); width: var(--s); height: var(--s); }
 .match-back { border-color: transparent; background: #2f6fe4; box-shadow: 0 5px 0 #1d4ba6; }
 .match-back:hover { background: #2864d3; }
 
@@ -460,6 +463,11 @@
 }
 @media (min-width: 1160px) {
   .games:has(li:nth-child(8):last-child) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+/* 놀이 9~10개는 640px 이상에서 5칸 두 줄 */
+@media (min-width: 640px) {
+  .games:has(li:nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* ===== 눕힌 전화기 (가로로 길고 높이가 460px 이하) =====

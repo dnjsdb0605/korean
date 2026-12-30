@@ -2478,6 +2478,69 @@ function renderIllustration(wordId: string): React.ReactNode {
         </g>
       );
 
+    // ===== 헷갈리는 말(2학년)에만 쓰는 그림 =====
+    case 'cf-quiz': // 수수께끼 (물음표가 있는 말풍선과 전구)
+      return (
+        <g>
+          <path d="M20 14 H86 C95 14 101 20 101 29 V63 C101 72 95 78 86 78 H56 L36 98 V78 H20 C11 78 5 72 5 63 V29 C5 20 11 14 20 14 Z" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M39 37 C39 21 66 21 66 37 C66 47 53 46 53 57" fill="none" stroke="#7C3AED" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="53" cy="68.5" r="4.8" fill="#7C3AED" />
+          <path d="M91 66 C104 66 112 75 112 85 C112 94 105 97 103 104 H79 C77 97 70 94 70 85 C70 75 78 66 91 66 Z" fill="#FDE047" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M80 104 H102 V110 C102 114 98 116 91 116 C84 116 80 114 80 110 Z" fill="#CBD5E1" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M85 103 V90 L91 95 L97 90 V103" fill="none" stroke="#D97706" strokeWidth="2.8" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'cf-puzzle': // 퍼즐 조각 네 개 중 하나가 떨어져 있어요
+      return (
+        <g stroke={STROKE} strokeWidth="3" strokeLinejoin="round">
+          <path d="M10 14 H54 V28 C46 24 40 30 40 36 C40 42 46 48 54 44 V58 H40 C44 66 38 72 32 72 C26 72 20 66 24 58 H10 Z" fill="#60A5FA" />
+          <path d="M10 58 H24 C20 66 26 72 32 72 C38 72 44 66 40 58 H54 V72 C62 68 68 74 68 80 C68 86 62 92 54 88 V102 H10 Z" fill="#FACC15" />
+          <path d="M54 58 H98 V102 H54 V88 C62 92 68 86 68 80 C68 74 62 68 54 72 Z" fill="#4ADE80" />
+          <path d="M68 6 H112 V50 H98 C102 42 96 36 90 36 C84 36 78 42 82 50 H68 V36 C60 40 54 34 54 28 C54 22 60 16 68 20 Z" fill="#F87171" transform="rotate(12 90 28)" />
+        </g>
+      );
+
+    case 'cf-letter': // 편지 (우표와 하트가 붙은 봉투)
+      return (
+        <g>
+          <ellipse cx="60" cy="104" rx="44" ry="5" fill="#E2E8F0" />
+          <rect x="8" y="24" width="104" height="74" rx="8" fill="#FFFBEB" stroke={STROKE} strokeWidth="3" />
+          <path d="M10 94 L46 60 M110 94 L74 60" fill="none" stroke={STROKE} strokeWidth="3" strokeLinecap="round" />
+          <path d="M9 29 L54 67 C58 70 62 70 66 67 L111 29 C110 26 108 24 104 24 H16 C12 24 10 26 9 29 Z" fill="#FDE68A" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M60 80 C46 71 46 57 54 57 C58 57 60 60 60 63 C60 60 62 57 66 57 C74 57 74 71 60 80 Z" fill="#F43F5E" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+        </g>
+      );
+
+    case 'cf-cold': // 감기 (이불 덮고 물수건 올린 아이)
+      return (
+        <g>
+          <rect x="6" y="30" width="108" height="62" rx="18" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" />
+          <circle cx="60" cy="50" r="30" fill="#FED7AA" stroke={STROKE} strokeWidth="3" />
+          <path d="M30 50 C28 28 44 17 60 17 C76 17 92 28 90 50 C84 44 80 40 78 35 H42 C40 40 36 44 30 50 Z" fill="#44403C" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="37" y="27" width="46" height="15" rx="5" fill="#BAE6FD" stroke={STROKE} strokeWidth="3" />
+          <path d="M43 53 Q48 57 53 53 M67 53 Q72 57 77 53 M55 67 Q60 63 65 67" fill="none" stroke={STROKE} strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="43" cy="62" rx="6" ry="4" fill="#F87171" />
+          <ellipse cx="77" cy="62" rx="6" ry="4" fill="#F87171" />
+          <path d="M8 84 C24 74 40 82 60 77 C80 82 96 74 112 84 V106 C112 111 109 114 104 114 H16 C11 114 8 111 8 106 Z" fill="#60A5FA" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="32" cy="97" r="4.4" fill="#DBEAFE" />
+          <circle cx="60" cy="95" r="4.4" fill="#DBEAFE" />
+          <circle cx="88" cy="97" r="4.4" fill="#DBEAFE" />
+        </g>
+      );
+
+    case 'cf-shoe': // 운동화 (끈이 길게 풀린 신발)
+      return (
+        <g>
+          <ellipse cx="60" cy="104" rx="50" ry="5" fill="#E2E8F0" />
+          <path d="M14 34 C24 40 38 40 48 32 L70 56 C84 62 104 62 108 78 V88 H12 C8 70 10 50 14 34 Z" fill="#38BDF8" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M84 61 C98 64 107 68 108 80 H88 C82 76 80 68 84 61 Z" fill="#E0F2FE" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M10 82 H110 V92 C110 97 107 100 102 100 H18 C13 100 10 97 10 92 Z" fill="#FFFFFF" stroke={STROKE} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M42 48 L56 42 M50 56 L64 50 M59 64 L73 58" stroke="#F43F5E" strokeWidth="5" strokeLinecap="round" />
+          <path d="M50 36 C58 14 78 10 82 22 C85 32 70 34 72 22 C74 10 96 8 104 20 M48 36 C36 22 28 10 14 16 C4 20 8 30 16 26" fill="none" stroke="#F43F5E" strokeWidth="5" strokeLinecap="round" />
+        </g>
+      );
+
     default:
       return (
         <g>

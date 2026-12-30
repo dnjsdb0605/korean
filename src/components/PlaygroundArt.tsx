@@ -1,4 +1,5 @@
 import React from 'react';
+import { FeelingFace } from './FeelingFace';
 import { WordIllustration } from './WordIllustration';
 
 /** 앱의 낱말 그림과 같은 선 색이에요. 새 그림도 이 색을 써요. */
@@ -201,7 +202,7 @@ export function StageArt({ level, className }: { level: 1 | 2 | 3 | 4; className
   );
 }
 
-export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'blend' | 'time' | 'chain';
+export type GameArtName = 'match' | 'dictation' | 'mimetic' | 'sentence' | 'spelling' | 'opposite' | 'counter' | 'honorific' | 'punctuation' | 'reading' | 'initial' | 'blend' | 'time' | 'chain' | 'feeling' | 'confusing';
 
 /** '더 놀기' 그림 */
 export function GameArt({ name, className }: { name: GameArtName; className?: string }) {
@@ -346,6 +347,26 @@ export function GameArt({ name, className }: { name: GameArtName; className?: st
           <text x="92" y="55" textAnchor="middle" fontSize="19" fill={INK} className="font-display">내일</text>
           <path d="M55 74Q60 79 65 72" fill="none" {...thin} />
           <path d="M61 71L66 72L64 77" fill="none" {...thin} />
+        </>
+      )}
+      {name === 'feeling' && (
+        <>
+          <svg x="2" y="8" width="62" height="62" overflow="visible">
+            <FeelingFace word="기뻐요" />
+          </svg>
+          <svg x="56" y="28" width="62" height="62" overflow="visible">
+            <FeelingFace word="슬퍼요" />
+          </svg>
+        </>
+      )}
+      {name === 'confusing' && (
+        <>
+          <rect x="4" y="10" width="58" height="42" rx="10" fill="#fff" {...thin} />
+          <text x="33" y="40" textAnchor="middle" fontSize="25" fill={INK} className="font-display">메다</text>
+          <rect x="58" y="46" width="58" height="42" rx="10" fill={YELLOW} {...thin} />
+          <text x="87" y="76" textAnchor="middle" fontSize="25" fill={INK} className="font-display">매다</text>
+          <path d="M81 13C81 3 98 3 98 12C98 19 89.5 18 89.5 25" fill="none" {...thin} stroke="#7A35A8" strokeWidth="5" />
+          <circle cx="89.5" cy="35" r="3.2" fill="#7A35A8" />
         </>
       )}
     </svg>
