@@ -242,6 +242,7 @@ export function HomeScreen({
               </button>
             ))}
           </div>
+          <a className="home-privacy" href="https://www.1you.kr/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
         </div>
       </footer>
     </div>

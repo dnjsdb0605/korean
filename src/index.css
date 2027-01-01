@@ -407,6 +407,7 @@
 
 .home-teacher { padding-block: 24px 32px; color: #e9eef6; }
 .home-teacher .home-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.home-privacy { display: inline-flex; align-items: center; min-height: 44px; color: #c3ccda; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .home-teacher h2 { font-size: 16px; font-weight: 700; color: #a3aec0; }
 .teacher-tools { display: flex; flex-wrap: wrap; gap: 10px; }
 .teacher-tools button {
